@@ -1,0 +1,155 @@
+// Every script of the page, in the order they run: index.html loads only
+// this file. A new app adds its own here, and its stylesheets to
+// css/index.css.
+//
+// Added from here rather than written as <script> tags, they still run one
+// after the other in this order (async = false), once the page's markup is
+// in, and before its load event - which the preview waits for to boot
+// (main/09-input.js).
+const PHONE_SCRIPTS = [
+  // Leaflet, for the GTA map (main/17-gta-map.js).
+  'vendor/leaflet/leaflet.js',
+  // The shell: the game seen through the camera, the nav bar's gestures, the sounds.
+  'gameview/01-gl.js',
+  'gameview/02-view.js',
+  'nav.js',
+  'nav-bubble.js',
+  'drag-scroll.js',
+  'sounds/01-synth.js',
+  'sounds/02-player.js',
+
+  // The phone itself: texts, state, requests, the apps' frame, opening, notifications.
+  'main/00-i18n.js',
+  'main/01-core.js',
+  'main/02-demo-state.js',
+  'main/03-labels.js',
+  'main/04-demo-request.js',
+  'main/05-helpers-nui.js',
+  'main/06-apps.js',
+  'main/07-photos.js',
+  'main/08-boot.js',
+  'main/09-input.js',
+  'main/10-image-import.js',
+  'main/11-notify.js',
+  'main/12-notif-center.js',
+  'main/13-wallpaper.js',
+  'main/14-home.js',
+  'main/15-control-center.js',
+  'main/16-control-center-2.js',
+  'main/17-gta-map.js',
+  'main/18-external-apps.js',
+  'main/19-app-art.js',
+  'main/20-app-art-2.js',
+  'main/21-phone-keys.js',
+  'main/22-phone-frame.js',
+  'main/23-phone-lock.js',
+
+  // The preview's stand-in for the server; not used in game.
+  'flux-demo/01-data.js',
+  'flux-demo/02-views.js',
+  'flux-demo/03-actions-account.js',
+  'flux-demo/04-actions-feed.js',
+  'flux-demo/05-actions-posts.js',
+  'flux-demo/06-actions-messages.js',
+  'flux-demo/07-request.js',
+  'ember-demo/01-data.js',
+  'ember-demo/02-request.js',
+  'mail-demo/01-request.js',
+
+  // Pieces several apps share.
+  'hold.js',
+  'chat.js',
+  'airdrop.js',
+
+  // The apps. A folder's files come before the file that registers its app.
+  'apps/contacts/01-setup.js',
+  'apps/contacts/02-editor.js',
+  'apps/contacts/03-list.js',
+  'apps/contacts/04-card.js',
+  'apps/contacts.js',
+  'apps/messages/01-setup.js',
+  'apps/messages/02-list.js',
+  'apps/messages/03-thread.js',
+  'apps/messages/04-start.js',
+  'apps/messages/05-actions.js',
+  'apps/messages/06-group.js',
+  'apps/messages/07-group-info.js',
+  'apps/messages.js',
+  'apps/phone/01-call-state.js',
+  'apps/phone/02-video.js',
+  'apps/phone/03-dtmf-call.js',
+  'apps/phone/04-setup.js',
+  'apps/phone/05-call.js',
+  'apps/phone/06-call-screen.js',
+  'apps/phone/07-tabs.js',
+  'apps/phone/08-tabs-more.js',
+  'apps/phone.js',
+  'apps/bank.js',
+  'apps/maps.js',
+  'apps/camera/01-view.js',
+  'apps/camera/02-crop.js',
+  'apps/camera/03-gameview.js',
+  'apps/camera/04-shot.js',
+  'apps/camera/05-events.js',
+  'apps/camera.js',
+  'apps/gallery-photo.js',
+  'apps/gallery.js',
+  'apps/flux/00-icons.js',
+  'apps/flux/01-core.js',
+  'apps/flux/02-markup.js',
+  'apps/flux/03-loaders.js',
+  'apps/flux/04-shell.js',
+  'apps/flux/05-pages-nav.js',
+  'apps/flux/06-page-timeline.js',
+  'apps/flux/07-page-search.js',
+  'apps/flux/08-page-messages.js',
+  'apps/flux/09-page-account.js',
+  'apps/flux/10-auth.js',
+  'apps/flux/11-layers.js',
+  'apps/flux/12-compose.js',
+  'apps/flux/13-actions.js',
+  'apps/flux/14-clicks.js',
+  'apps/flux.js',
+  'apps/ember/01-core.js',
+  'apps/ember/02-shell.js',
+  'apps/ember/03-cards.js',
+  'apps/ember/04-deck.js',
+  'apps/ember/05-profile.js',
+  'apps/ember/06-explore-likes.js',
+  'apps/ember/07-messages.js',
+  'apps/ember/08-chat.js',
+  'apps/ember/09-me.js',
+  'apps/ember/10-editor.js',
+  'apps/ember/11-settings-live.js',
+  'apps/ember.js',
+  'apps/market.js',
+  'apps/services.js',
+  'apps/announces.js',
+  'apps/asset-sheet.js',
+  'apps/home.js',
+  'apps/garage.js',
+  'apps/darkchat.js',
+  'apps/appstore.js',
+  'apps/calculator.js',
+  'apps/notes.js',
+  'apps/clock/01-engine.js',
+  'apps/clock/02-alarms.js',
+  'apps/clock/03-timers.js',
+  'apps/clock.js',
+  'apps/mail/01-setup.js',
+  'apps/mail/02-list.js',
+  'apps/mail/03-read.js',
+  'apps/mail/04-compose.js',
+  'apps/mail.js',
+  'apps/settings.js',
+  'apps/settings-lock.js'
+];
+
+PHONE_SCRIPTS.forEach(src => {
+  const script = document.createElement('script');
+  script.src = src;
+  script.async = false;
+  // A file renamed or forgotten: said plainly in the F8 console.
+  script.onerror = () => console.error(`[phone] script not found: html/${src}`);
+  document.body.appendChild(script);
+});

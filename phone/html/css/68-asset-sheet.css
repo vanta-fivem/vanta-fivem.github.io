@@ -1,0 +1,146 @@
+/* The detail sheet of Garage and Maison (apps/asset-sheet.js): over the whole
+   app, header included. */
+
+.asset-sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  color: var(--ios-text);
+  background: radial-gradient(130% 55% at 50% -12%, var(--asset-glow), transparent 62%), rgba(12, 13, 18, .97);
+  backdrop-filter: blur(24px);
+  animation: asset-rise .34s cubic-bezier(.2, .8, .3, 1);
+}
+
+.theme-light .asset-sheet {
+  background: radial-gradient(130% 55% at 50% -12%, var(--asset-glow), transparent 62%), rgba(242, 242, 247, .98);
+}
+
+.asset-sheet.is-leaving { animation: asset-drop .18s ease-in forwards; }
+
+@keyframes asset-rise { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes asset-drop { to { transform: translateY(100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .asset-sheet,
+  .asset-sheet.is-leaving { animation-duration: .01s; }
+}
+
+.asset-sheet__scroll {
+  flex: 1;
+  overflow: auto;
+  padding: 58px 16px 44px;
+  scrollbar-width: none;
+}
+
+.asset-sheet__scroll::-webkit-scrollbar { width: 0; }
+
+.asset-sheet__head { display: flex; align-items: flex-start; gap: 12px; }
+.asset-sheet__name { flex: 1; min-width: 0; display: grid; gap: 9px; }
+
+.asset-sheet__name h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -.01em;
+  overflow-wrap: anywhere;
+}
+
+.asset-sheet__chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.asset-sheet__close {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--ios-text-2);
+  background: var(--ios-fill-strong);
+  cursor: pointer;
+}
+
+.asset-sheet__close svg { width: 14px; height: 14px; }
+
+.asset-sheet__hero {
+  height: 112px;
+  margin-top: 16px;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(150deg, rgba(255, 255, 255, .22), rgba(0, 0, 0, .3)), var(--asset-tint);
+  box-shadow: 0 12px 30px var(--asset-glow);
+}
+
+.asset-sheet__hero svg { width: 58px; height: 58px; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .25)); }
+
+.asset-sheet__title { margin: 22px 2px 10px; font-size: 19px; font-weight: 750; }
+
+/* Actions: two big tiles, the icon on top, the name and a line under it. */
+.asset-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.asset-tile {
+  position: relative;
+  min-height: 132px;
+  min-width: 0;
+  border: 0;
+  border-radius: 20px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 2px;
+  color: var(--ios-text);
+  background: var(--ios-card);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform .12s ease;
+}
+
+.asset-tile:active:not(:disabled) { transform: scale(.97); }
+.asset-tile:disabled { cursor: default; }
+
+.asset-tile__icon {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--asset-tint);
+  background: var(--asset-soft);
+}
+
+.asset-tile__icon { position: absolute; top: 14px; left: 14px; width: 40px; height: 40px; }
+.asset-tile__icon svg { width: 20px; height: 20px; }
+.asset-tile:disabled .asset-tile__icon { color: var(--ios-faint); background: var(--ios-fill); }
+.asset-tile strong { font-size: 16px; font-weight: 700; }
+
+.asset-tile small {
+  max-width: 100%;
+  min-height: 1.3em;
+  font-size: 13px;
+  color: var(--ios-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Infos: label on the left, value on the right, like iOS settings. */
+.asset-infos { padding: 0 14px; border-radius: 16px; background: var(--ios-card); }
+
+.asset-infos div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--ios-line);
+  font-size: 15px;
+}
+
+.asset-infos div:last-child { border-bottom: 0; }
+.asset-infos span { color: var(--ios-muted); }
+.asset-infos strong { font-weight: 600; text-align: right; overflow-wrap: anywhere; }

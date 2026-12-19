@@ -1,0 +1,52 @@
+/* --- Store --------------------------------------------------------------- */
+
+.store-list { display: grid; }
+
+.store-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 2px;
+  border-bottom: 1px solid var(--ios-line);
+}
+
+.store-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 750;
+  font-size: 20px;
+  flex-shrink: 0;
+  box-shadow: 0 3px 9px rgba(0, 0, 0, .14);
+}
+
+.store-icon svg { width: 26px; height: 26px; }
+
+.store-row__main { flex: 1; display: grid; gap: 2px; min-width: 0; }
+.store-row__main strong { font-size: 15.5px; font-weight: 650; }
+
+.store-row__main small {
+  font-size: 12.5px;
+  color: var(--ios-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.store-get {
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 999px;
+  padding: 7px 17px;
+  font-size: 13px;
+  font-weight: 750;
+  color: #fff;
+  background: var(--blue);
+}
+
+.store-get.installed { color: var(--ios-muted); background: rgba(120, 120, 128, .18); }
+.store-get[disabled] { color: var(--ios-muted); background: transparent; }
+

@@ -1,0 +1,26 @@
+/* --- No scrollbar anywhere in the phone (20/11/2026) -------------------------
+   A text field, a list or a sheet that overflows still scrolls with the wheel
+   or a drag, as on an iPhone, but draws no bar - the game's browser showed a
+   wide one with arrows in Messages' field (screenshot 20/11) although it was
+   asked to hide it there with display: none. Here it is given no width at
+   all and no arrow buttons, for every element of the phone. */
+
+.phone,
+.phone * {
+  scrollbar-width: none;
+}
+
+.phone::-webkit-scrollbar,
+.phone *::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent;
+}
+
+.phone *::-webkit-scrollbar-button,
+.phone *::-webkit-scrollbar-thumb,
+.phone *::-webkit-scrollbar-track {
+  display: none;
+  width: 0;
+  height: 0;
+}

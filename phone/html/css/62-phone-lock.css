@@ -1,0 +1,252 @@
+/* --- Face ID and passcode (main/23-phone-lock.js, apps/settings-lock.js) ----
+   iOS's passcode screen and Face ID glyph over the lock screen (or over
+   Settings, when the code is asked there), and the Settings page.
+
+   What is behind is blurred with a filter on the screens themselves while
+   the overlay shows (.phone.is-passcode), not with a backdrop-filter: the
+   game's browser draws those badly (56-dock-glass.css). */
+
+.phone.is-passcode .lock-screen,
+.phone.is-passcode .home-screen,
+.phone.is-passcode .app-screen {
+  filter: blur(18px) brightness(.62) saturate(1.15);
+  transition: filter 220ms ease;
+}
+
+.passcode {
+  position: absolute;
+  inset: 3px;
+  z-index: 32;
+  border-radius: var(--screen-radius);
+  overflow: hidden;
+  background: rgba(8, 8, 12, .28);
+  color: #fff;
+  animation: passcode-in 200ms ease both;
+}
+
+.passcode[hidden],
+.passcode__pad[hidden],
+.passcode__face[hidden] { display: none; }
+
+@keyframes passcode-in { from { opacity: 0; } }
+
+/* --- The keypad ------------------------------------------------------------ */
+.passcode__pad {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 118px;
+}
+
+.passcode__title {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: .01em;
+  text-align: center;
+  padding: 0 28px;
+}
+
+.passcode__dots {
+  display: flex;
+  gap: 24px;
+  margin-top: 22px;
+}
+
+.passcode__dots span {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.4px rgba(255, 255, 255, .92);
+  transition: background-color 90ms ease;
+}
+
+.passcode__dots span.is-on { background: #fff; }
+
+.passcode__error {
+  min-height: 18px;
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffd2cf;
+  text-align: center;
+  padding: 0 28px;
+}
+
+.passcode__keys {
+  display: grid;
+  grid-template-columns: repeat(3, 78px);
+  gap: 16px 26px;
+  margin-top: 30px;
+}
+
+.passcode__keys button {
+  width: 78px;
+  height: 78px;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  background: rgba(255, 255, 255, .17);
+  color: #fff;
+  font: inherit;
+  font-size: 35px;
+  font-weight: 350;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.passcode__keys button small {
+  margin-top: 2px;
+  font-size: 9.5px;
+  font-weight: 650;
+  letter-spacing: .2em;
+  line-height: 1;
+  padding-left: .2em;
+}
+
+/* 1 and 0 carry no letters: centred alone, as on an iPhone. */
+.passcode__keys button small:empty { display: none; }
+
+.passcode__keys button:active { background: rgba(255, 255, 255, .5); transition: none; }
+.passcode__keys button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* Cancel, then Delete once a digit is typed: words, no circle. */
+.passcode__keys .passcode__corner {
+  background: none;
+  font-size: 17px;
+  font-weight: 450;
+  letter-spacing: 0;
+}
+
+.passcode__keys .passcode__corner:active { background: none; opacity: .5; }
+
+/* A wrong code: the dots shake, as iOS's do. */
+.passcode__pad.is-wrong .passcode__dots { animation: passcode-shake 480ms cubic-bezier(.36, .07, .19, .97); }
+
+@keyframes passcode-shake {
+  12% { transform: translateX(-14px); }
+  28% { transform: translateX(12px); }
+  44% { transform: translateX(-9px); }
+  60% { transform: translateX(6px); }
+  76% { transform: translateX(-3px); }
+  100% { transform: none; }
+}
+
+/* --- Face ID ----------------------------------------------------------------- */
+.passcode__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding-bottom: 40px;
+}
+
+.passcode__glyph {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+}
+
+.passcode__glyph .i {
+  position: absolute;
+  width: 76px;
+  height: 76px;
+  transition: opacity 200ms ease, transform 260ms cubic-bezier(.2, .9, .3, 1.2), color 200ms ease;
+}
+
+.passcode__okIcon { opacity: 0; transform: scale(.6); }
+
+.passcode__faceText {
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, .9);
+}
+
+/* Looking: the glyph breathes. */
+.passcode__face.is-scanning .passcode__faceIcon { animation: passcode-scan 1100ms ease-in-out infinite; }
+
+@keyframes passcode-scan {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(.9); opacity: .6; }
+}
+
+/* Recognised: the face gives way to a green tick. */
+.passcode__face.is-ok .passcode__faceIcon { opacity: 0; transform: scale(1.25); }
+.passcode__face.is-ok .passcode__okIcon { opacity: 1; transform: none; color: #34c759; }
+.passcode__face.is-ok .passcode__faceText { opacity: 0; }
+
+/* Not them: the glyph shakes sideways and goes red, then the keypad. */
+.passcode__face.is-fail .passcode__faceIcon { color: #ff6961; animation: passcode-shake 520ms cubic-bezier(.36, .07, .19, .97); }
+
+/* --- Settings > Face ID et code ----------------------------------------------- */
+.lock-page {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  overflow-y: auto;
+  padding: 50px 16px 28px;
+  background: var(--ios-bg);
+  color: var(--ios-text);
+  animation: lock-page-in 260ms cubic-bezier(.2, .8, .25, 1) both;
+}
+
+@keyframes lock-page-in { from { transform: translateX(28%); opacity: 0; } }
+
+.lock-page__back {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  margin-left: -6px;
+  padding: 0 8px 0 0;
+  border: 0;
+  background: none;
+  color: var(--ios-blue);
+  font: inherit;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.lock-page__back svg { width: 24px; height: 24px; }
+.lock-page__back:active { opacity: .55; }
+
+.lock-page .ios-large-title { margin: 2px 4px 16px; }
+
+/* iOS's footnotes under a group. */
+.lock-page__hint {
+  margin: 7px 16px 24px;
+  font-size: 13px;
+  line-height: 1.38;
+  color: var(--ios-muted);
+}
+
+.lock-page__action strong { color: var(--ios-blue); font-weight: 500; }
+.lock-page__action.is-danger strong { color: var(--ios-bad); }
+.lock-page__action { width: 100%; text-align: left; cursor: pointer; }
+
+.lock-page .settings-row.is-off { opacity: .45; }
+.lock-page .settings-glyph .i,
+#lockRow .settings-glyph .i { width: 19px; height: 19px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .passcode,
+  .lock-page,
+  .passcode__face.is-scanning .passcode__faceIcon,
+  .passcode__face.is-fail .passcode__faceIcon,
+  .passcode__pad.is-wrong .passcode__dots { animation: none; }
+  .phone.is-passcode .lock-screen,
+  .phone.is-passcode .home-screen,
+  .phone.is-passcode .app-screen { transition: none; }
+}

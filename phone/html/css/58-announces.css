@@ -1,0 +1,134 @@
+/* Annonces (apps/announces.js): chips to sort by heading, then a card per
+   announcement, its heading's colour on the badge. */
+.ann-app {
+  --ann-business: #ff9500;
+  --ann-police: #0a84ff;
+  --ann-ems: #ff3b30;
+  --ann-government: #8e5cf7;
+}
+
+.ann-new svg { width: 19px; height: 19px; }
+
+/* --- The headings ----------------------------------------------------------- */
+
+.ann-filters {
+  display: flex;
+  gap: 8px;
+  margin: 2px -16px 12px;
+  padding: 0 16px 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.ann-filters::-webkit-scrollbar { display: none; }
+
+.ann-chip {
+  flex: 0 0 auto;
+  min-height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ios-fill);
+  color: var(--ios-text-2);
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, transform 120ms ease;
+}
+
+.ann-chip:active { transform: scale(.95); }
+.ann-chip.active { background: var(--ios-blue); color: #fff; }
+.ann-chip:focus-visible { outline: 2px solid var(--ios-blue); outline-offset: 2px; }
+
+/* --- An announcement -------------------------------------------------------- */
+
+.ann-list { display: grid; gap: 10px; padding-bottom: 24px; }
+
+.ann-card {
+  --ann-color: var(--ann-business);
+  padding: 13px 14px 14px;
+  border-radius: 16px;
+  background: var(--ios-elevated);
+  box-shadow: 0 1px 3px var(--ios-shadow);
+  animation: ann-in 220ms cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.ann-card--police { --ann-color: var(--ann-police); }
+.ann-card--ems { --ann-color: var(--ann-ems); }
+.ann-card--government { --ann-color: var(--ann-government); }
+
+.ann-card__head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+
+.ann-card__badge {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--ann-color);
+  color: #fff;
+}
+
+.ann-card__badge svg { width: 19px; height: 19px; }
+
+.ann-card__who { min-width: 0; display: grid; gap: 1px; }
+.ann-card__who strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15.5px; font-weight: 700; }
+.ann-card__who small { color: var(--ios-muted); font-size: 12.5px; font-weight: 550; }
+
+.ann-card__text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@keyframes ann-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+/* --- Writing one ------------------------------------------------------------ */
+
+.ann-sheet__as { margin: -4px 2px 10px; color: var(--ios-muted); font-size: 13px; }
+
+.ann-sheet__text {
+  width: 100%;
+  min-height: 120px;
+  padding: 12px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--ios-card-2);
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.4;
+  resize: none;
+}
+
+.ann-sheet__text:focus { outline: 2px solid var(--ios-blue); outline-offset: 0; }
+
+.ann-sheet__foot { display: flex; justify-content: space-between; gap: 10px; margin: 6px 2px 12px; font-size: 12.5px; }
+.ann-sheet__left { color: var(--ios-muted); flex-shrink: 0; }
+.ann-sheet__error { margin: 0; color: var(--ios-bad); font-weight: 600; text-align: right; }
+
+.ann-sheet__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.ann-sheet__btn {
+  min-height: 46px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--ios-fill);
+  color: var(--ios-text);
+  font-size: 16px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.ann-sheet__btn.primary { background: var(--ios-blue); color: #fff; }
+.ann-sheet__btn:disabled { opacity: .45; cursor: default; }
+.ann-sheet__btn:active:not(:disabled) { transform: scale(.97); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ann-card { animation: none; }
+}

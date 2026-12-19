@@ -1,0 +1,40 @@
+.rich-text {
+  font-size: 15px;
+  line-height: 1.42;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+.rich-mention,
+.rich-tag,
+.rich-link { color: #1d9bf0; }
+
+.chat .rich-mention,
+.chat .rich-tag,
+.chat .rich-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* --- Thread rows ---------------------------------------------------------- */
+
+/* One line of preview, ellipsised, with the stamp pinned to the right - a
+   thread list should never reflow because someone sent a paragraph. */
+.row-preview {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.row-stamp {
+  align-self: flex-start;
+  margin-top: 3px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ios-muted);
+  white-space: nowrap;
+  text-transform: capitalize;
+}
+

@@ -1,0 +1,253 @@
+/* ==========================================================================
+   Text blocks
+   Every conversation surface (Messages, DarkChat, Ember) used to be a plain
+   rounded div per message. They share one structure now - day separators,
+   grouped runs, one timestamp per run, a tail only on the last bubble - and
+   differ only in skin, the way the real apps do.
+   ========================================================================== */
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 6px 6px;
+}
+
+/* --- Day separator -------------------------------------------------------- */
+
+.chat-day {
+  display: flex;
+  justify-content: center;
+  margin: 16px 0 6px;
+}
+
+.chat-day:first-child { margin-top: 4px; }
+
+.chat-day span {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .3px;
+  text-transform: capitalize;
+  color: var(--ios-muted);
+  background: rgba(120, 120, 128, .14);
+  border-radius: 999px;
+  padding: 3px 11px;
+}
+
+/* --- Rows and runs -------------------------------------------------------- */
+
+/* Full width, so the percentage cap below has a definite width to resolve
+   against - see the note on .chat-line. */
+.chat-row {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.chat-row--me { align-items: flex-end; }
+.chat-row--them { align-items: flex-start; }
+.chat-row + .chat-row { margin-top: 2px; }
+.chat-row--start { margin-top: 9px; }
+.chat-day + .chat-row { margin-top: 2px; }
+
+.chat-author {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .2px;
+  margin: 0 0 3px 8px;
+}
+
+/* The width cap lives here, not on the bubble. A percentage max-width on the
+   bubble resolved against a shrink-to-fit .chat-line, and that circular
+   dependency is what made short messages break mid-word ("Nic / kel."). */
+.chat-line {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  max-width: 80%;
+}
+
+.chat-row--me .chat-line { flex-direction: row-reverse; }
+
+/* Keeps the bubble column straight whether or not this row shows the avatar. */
+.chat-avatar-slot {
+  flex: 0 0 26px;
+  width: 26px;
+  align-self: flex-end;
+}
+
+.chat-meta {
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: .2px;
+  color: var(--ios-muted);
+  margin: 4px 5px 0;
+}
+
+.chat-row--them .chat-meta { margin-left: 8px; }
+
+/* --- The bubble itself ---------------------------------------------------- */
+
+.chat .bubble {
+  max-width: 100%;
+  margin: 0;
+  padding: 8px 13px;
+  border-radius: 18px;
+  font-size: 15.5px;
+  line-height: 1.34;
+  box-shadow: none;
+  /* break-word, not anywhere: `anywhere` also collapses the intrinsic width,
+     which had short messages breaking mid-word ("Nic / kel."). This still
+     breaks a pasted link that genuinely doesn't fit. */
+  overflow-wrap: break-word;
+}
+
+.chat-row--them .bubble--tail { border-bottom-left-radius: 6px; }
+.chat-row--me .bubble--tail { border-bottom-right-radius: 6px; }
+
+.bubble__text { display: block; }
+
+/* --- Skin: Messages ------------------------------------------------------- */
+
+.chat[data-variant="sms"] .bubble {
+  background: var(--ios-fill-strong);
+  color: var(--ios-text);
+}
+
+.chat[data-variant="sms"] .bubble.me {
+  background: linear-gradient(180deg, #2b8cff, #0a7cff);
+  color: #fff;
+}
+
+/* A shared position is a place, not the words "Position GPS": the map around
+   it with the pin in the middle (gtaTileStyle), the caption under it. Grey on
+   both sides, as on an iPhone - a small square of map inside a blue bubble
+   read as an icon, not a place (08/11). */
+.chat .bubble--location {
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  width: 230px;
+}
+
+.chat[data-variant="sms"] .bubble--location.me { background: var(--ios-fill-strong); color: var(--ios-text); }
+
+.bubble-card { display: flex; flex-direction: column; }
+
+.bubble-card__map {
+  position: relative;
+  height: 120px;
+  background: linear-gradient(150deg, #4f9d69, #2f7fb5);
+}
+
+/* The tip of the pin on the place. */
+.bubble-card__pin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 32px;
+  height: 32px;
+  transform: translate(-50%, -92%);
+  color: #ff453a;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .45));
+}
+
+.bubble-card__body {
+  display: grid;
+  gap: 2px;
+  padding: 8px 12px 10px;
+  min-width: 0;
+}
+
+.bubble-card__body strong { font-size: 14px; font-weight: 700; }
+.bubble-card__body small { font-size: 12px; color: var(--ios-muted); }
+
+/* --- Skin: Ember ---------------------------------------------------------- */
+
+.chat[data-variant="ember"] .bubble {
+  background: var(--ios-fill);
+  color: var(--ios-text);
+}
+
+.chat[data-variant="ember"] .bubble.me {
+  background: linear-gradient(120deg, #ff4f6d, #d4318f);
+  color: #fff;
+}
+
+.chat[data-variant="ember"] .chat-day span {
+  background: rgba(255, 79, 109, .12);
+  color: #b7325a;
+}
+
+/* --- Skin: DarkChat ------------------------------------------------------- */
+
+/* Closer to an IRC client than to a texting app: flat blocks, a coloured
+   handle per speaker, and a monospaced feel so codes and links stay readable. */
+.chat[data-variant="dark"] { padding: 4px 4px 6px; }
+
+.chat[data-variant="dark"] .chat-line { max-width: 90%; }
+
+.chat[data-variant="dark"] .bubble {
+  border-radius: 10px;
+  background: #17171a;
+  color: #e8e8ea;
+  border: 1px solid rgba(84, 84, 88, .38);
+  border-left: 2px solid rgba(120, 120, 128, .5);
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.chat[data-variant="dark"] .bubble.me {
+  background: #10231a;
+  border-color: rgba(52, 199, 89, .32);
+  border-left-color: #34c759;
+  color: #d8f5e2;
+}
+
+.chat[data-variant="dark"] .bubble--tail,
+.chat[data-variant="dark"] .bubble--joined { border-radius: 10px; }
+
+.chat[data-variant="dark"] .chat-day span {
+  background: rgba(84, 84, 88, .3);
+  color: rgba(235, 235, 245, .6);
+}
+
+.chat[data-variant="dark"] .chat-meta {
+  color: rgba(235, 235, 245, .38);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* --- Empty conversation --------------------------------------------------- */
+
+.chat-empty {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 46px 24px;
+  text-align: center;
+}
+
+.chat-empty__glyph {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(120, 120, 128, .13);
+  color: var(--ios-muted);
+  margin-bottom: 4px;
+}
+
+.chat-empty__glyph .i { width: 25px; height: 25px; }
+.chat-empty strong { font-size: 16.5px; font-weight: 750; }
+.chat-empty span { font-size: 13px; color: var(--ios-muted); max-width: 220px; line-height: 1.4; }
+
+.chat[data-variant="dark"] .chat-empty strong { color: #f2f2f7; }
+.chat[data-variant="dark"] .chat-empty span { color: rgba(235, 235, 245, .5); }
+.chat[data-variant="dark"] .chat-empty__glyph {
+  background: rgba(84, 84, 88, .3);
+  color: rgba(235, 235, 245, .6);
+}
+
+/* --- Free text anywhere else ---------------------------------------------- */
+

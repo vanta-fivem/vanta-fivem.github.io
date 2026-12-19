@@ -1,0 +1,202 @@
+/* The camera's controls (apps/camera/01-view.js), laid out as an iPhone's:
+   close, the format and the tools along the top; the filters as words, then
+   the last photo, the shutter and the lens flip along the bottom. Every round
+   button is the same size, and each row is three columns, so what sits in the
+   middle is in the middle (17/11/2026: they were small, of three different
+   shapes, and the empty thumbnail could not be seen). */
+
+.camview__top,
+.camview__bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  transition: opacity 180ms ease;
+}
+
+.camview__top {
+  top: 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 20px 10px;
+}
+
+.camview__top > .camview__icon { justify-self: start; }
+.camview__tools { justify-self: end; display: flex; gap: 10px; }
+
+.camview__bottom {
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 8px 26px 20px;
+}
+
+/* --- Round buttons ---------------------------------------------------------- */
+
+.camview__icon {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: rgba(255, 255, 255, .14);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, transform 120ms ease;
+}
+
+.camview__icon svg { width: 19px; height: 19px; }
+.camview__icon:hover { background: rgba(255, 255, 255, .22); }
+.camview__icon:active { transform: scale(.92); }
+.camview__icon.is-on { color: #ffd60a; }
+
+.camview__icon:focus-visible,
+.camview__seg button:focus-visible,
+.camview__chip:focus-visible,
+.camview__thumb:focus-visible,
+.camview__shutter:focus-visible {
+  outline: 2px solid #ffd60a;
+  outline-offset: 2px;
+}
+
+/* --- The format: the classic segmented control ------------------------------ */
+
+.camview__seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .14);
+}
+
+.camview__seg button {
+  min-width: 78px;
+  height: 30px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, .78);
+  background: transparent;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.camview__seg button.active {
+  color: #111;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .3);
+}
+
+/* --- The filters, as iOS writes its modes: words, the chosen one yellow ----- */
+
+.camview__filters {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.camview__filters::-webkit-scrollbar { height: 0; }
+
+.camview__chip {
+  flex-shrink: 0;
+  padding: 5px 2px;
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, .72);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 140ms ease;
+}
+
+.camview__chip.active { color: #ffd60a; }
+
+/* --- The last photo, the shutter, the lens ---------------------------------- */
+
+.camview__controls {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.camview__controls > .camview__thumb { justify-self: start; }
+
+.camview__controls > .camview__flip {
+  justify-self: end;
+  width: 46px;
+  height: 46px;
+}
+
+.camview__controls > .camview__flip svg { width: 23px; height: 23px; }
+.camview__flip svg { transition: transform 280ms var(--ease-nav); }
+.camview__flip.is-flipped svg { transform: rotateY(180deg); }
+
+.camview__thumb {
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1.5px solid rgba(255, 255, 255, .3);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, .1) center / cover no-repeat;
+  cursor: pointer;
+}
+
+.camview__thumb.filled { border-color: rgba(255, 255, 255, .9); }
+
+.camview__shutter {
+  width: 70px;
+  height: 70px;
+  padding: 0;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  cursor: pointer;
+}
+
+.camview__shutter span {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 120ms var(--ease-nav);
+}
+
+.camview__shutter:active span { transform: scale(.88); }
+
+/* Held down for the length of the capture, so a second tap is obviously not
+   going to do anything. */
+.camview__shutter.busy { pointer-events: none; }
+.camview__shutter.busy span { transform: scale(.7); opacity: .55; }
+
+/* --- Landscape: the filters beside the controls, everything a little smaller */
+
+body.camera-landscape .camview__top { padding: 10px 18px 6px; }
+
+body.camera-landscape .camview__bottom {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 28px 12px;
+}
+
+body.camera-landscape .camview__filters { justify-content: flex-start; }
+body.camera-landscape .camview__controls { grid-template-columns: auto auto auto; gap: 24px; }
+body.camera-landscape .camview__shutter { width: 60px; height: 60px; }
+body.camera-landscape .camview__shutter span { width: 46px; height: 46px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .camview__flip svg { transition: none; }
+}

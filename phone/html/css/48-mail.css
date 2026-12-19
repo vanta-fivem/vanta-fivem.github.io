@@ -1,0 +1,223 @@
+/* Mail (apps/mail*): the boxes and the first-time address. Blue like the
+   system app: bright on the icon, a darker blue for text and controls on the
+   light app screen, where the bright one would not read (6.4:1 on white). */
+
+.app-screen[data-app="mail"] {
+  --mail-accent: #0058d0;
+  --mail-accent-soft: rgba(0, 88, 208, .1);
+  --mail-danger: #c2161b;
+}
+
+/* Dark appearance: the bright blue reads on black. */
+.theme-dark .app-screen[data-app="mail"] {
+  --mail-accent: #0a84ff;
+  --mail-accent-soft: rgba(10, 132, 255, .18);
+  --mail-danger: #ff453a;
+}
+
+.glyph-mail { background: linear-gradient(180deg, #1fb5ff, #0a6cff); }
+
+.mail-app { gap: 10px; }
+
+.mail-app .mail-new { background: var(--mail-accent); }
+.mail-app .mail-new svg { width: 19px; height: 19px; }
+
+.mail-me {
+  margin: -8px 4px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Inbox / Sent: the shared segmented control, two wide, drawn for the light
+   screen whatever the phone's theme. */
+.mail-boxes { grid-template-columns: repeat(2, 1fr); background: rgba(118, 118, 128, .14); }
+.mail-boxes button { min-height: 34px; font-size: 13px; cursor: pointer; }
+.mail-boxes button.active { background: var(--ios-elevated); color: var(--text); box-shadow: 0 1px 4px rgba(0, 0, 0, .14); }
+.mail-boxes button:focus-visible { outline: 2px solid var(--mail-accent); outline-offset: 1px; }
+
+.mail-flash {
+  min-height: 0;
+  margin: -4px 4px 0;
+  color: var(--ios-good);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.mail-flash:empty { display: none; }
+
+/* --- A row ------------------------------------------------------------------ */
+
+.mail-row {
+  align-items: flex-start;
+  gap: 6px;
+  padding-left: 6px;
+  cursor: pointer;
+}
+
+.mail-row__dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-top: 6px;
+  border-radius: 50%;
+}
+
+.mail-row.is-unread .mail-row__dot { background: var(--mail-accent); }
+
+.mail-row__top {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mail-row__top strong {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.mail-row.is-unread .mail-row__top strong { font-weight: 800; }
+
+.mail-row__top time {
+  flex: none;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.mail-row__subject {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 14px;
+}
+
+.mail-row.is-unread .mail-row__subject { font-weight: 650; }
+.mail-row__subject svg { flex: none; width: 15px; height: 15px; color: var(--muted); }
+
+.mail-row .ios-row-main small {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  white-space: normal;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.mail-row:focus-visible { outline: 2px solid var(--mail-accent); outline-offset: -2px; }
+
+/* --- The first time: picking the address -------------------------------------- */
+
+.mail-setup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 26px 8px 12px;
+  text-align: center;
+}
+
+.mail-setup__glyph {
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #1fb5ff, #0a6cff);
+  color: #fff;
+}
+
+.mail-setup__glyph svg { width: 40px; height: 40px; }
+
+.mail-setup h2 { margin: 6px 0 0; font-size: 24px; font-weight: 800; }
+
+.mail-setup p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.mail-setup__field {
+  width: 100%;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  margin-top: 8px;
+  padding: 0 14px;
+  border-radius: 13px;
+  background: var(--ios-card);
+  box-shadow: inset 0 0 0 1px var(--ios-line);
+}
+
+.mail-setup__field:focus-within { box-shadow: inset 0 0 0 2px var(--mail-accent); }
+
+.mail-setup__name {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 17px;
+  text-align: right;
+}
+
+.mail-setup__domain { color: var(--muted); font-size: 17px; }
+.mail-setup__help, .mail-setup__note { color: var(--muted); font-size: 13px; line-height: 1.4; }
+
+.mail-error {
+  min-height: 18px;
+  margin: 0;
+  color: var(--mail-danger);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mail-setup .mail-error { text-align: center; }
+
+.mail-setup__go {
+  width: 100%;
+  min-height: 50px;
+  border-radius: 13px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.mail-app .ios-btn.primary { background: var(--mail-accent); }
+.mail-setup__go:focus-visible { outline: 2px solid var(--mail-accent); outline-offset: 2px; }
+
+/* A resource's mail with a button ("Accept the delivery"), pressed once. */
+.mail-read__action {
+  display: block;
+  width: calc(100% - 8px);
+  min-height: 44px;
+  margin: 0 4px 14px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--mail-accent);
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity .15s ease;
+}
+
+.mail-read__action:active { opacity: .7; }
+.mail-read__action:disabled { opacity: .5; cursor: default; }
+.mail-read__action:focus-visible { outline: 2px solid var(--mail-accent); outline-offset: 2px; }
+.mail-read__done { margin: 0 4px 14px; color: var(--muted); font-size: 14px; }

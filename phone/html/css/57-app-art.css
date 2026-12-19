@@ -1,0 +1,26 @@
+/* The app icons drawn in full (main/19-app-art.js): the drawing is the whole
+   tile, so none of the old tile's sheen, inner shading or sign sizes apply. A
+   shadow under it, as iOS lays its icons on the wallpaper. */
+.app-icon__glyph.has-art,
+.store-icon.has-art {
+  box-shadow: 0 6px 14px rgba(0, 0, 0, .26);
+}
+
+.banner__icon.has-art { box-shadow: none; }
+
+/* The Store's tile did not cut what is drawn in it: the drawing showed its
+   square corners. Cut, and rounded as on the home screen (15px on 58px). */
+.store-icon.has-art {
+  overflow: hidden;
+  border-radius: 13.5px;
+}
+
+.app-icon__glyph.has-art::before { display: none; }
+
+.has-art > svg.art,
+.banner__icon.has-art > svg.art {
+  width: 100%;
+  height: 100%;
+  filter: none;
+  display: block;
+}

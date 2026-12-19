@@ -1,0 +1,249 @@
+/* --- Ember: conversations, my profile, the editor, the settings, the welcome --- */
+
+.sk-talks { margin: 0; padding: 0; list-style: none; }
+
+.sk-talk {
+  width: 100%;
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--sk-line);
+}
+
+.sk-talk__main { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.sk-talk__name { display: flex; align-items: center; gap: 5px; font-size: 16px; font-weight: 800; }
+.sk-talk__name .i { width: 16px; height: 16px; }
+.sk-talk__last { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--sk-muted); font-size: 14px; }
+.sk-talk__last i { font-style: normal; }
+.sk-talk.is-unread .sk-talk__last { color: var(--sk-text); font-weight: 700; }
+.sk-talk__side { display: grid; justify-items: end; gap: 6px; }
+.sk-talk__side small { color: var(--sk-muted); font-size: 12px; }
+.sk-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--sk-pink); }
+.sk-turn { padding: 2px 8px; border-radius: 999px; background: var(--sk-surface); color: var(--sk-muted); font-size: 11px; font-weight: 800; }
+
+.sk-chat { position: relative; height: 100%; display: flex; flex-direction: column; }
+.sk-chat__who { min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.sk-chat__who strong { font-size: 16px; }
+.sk-chat__who .i { width: 16px; height: 16px; }
+.sk-chat__body { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 12px 8px; }
+
+.sk-chat__compose {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px 30px;
+  border-top: 1px solid var(--sk-line);
+}
+
+.sk-chat__photo { width: 44px; height: 44px; display: grid; place-items: center; color: var(--sk-muted); }
+
+.sk-chat__input {
+  flex: 1;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid var(--sk-line);
+  border-radius: 999px;
+  background: var(--sk-surface);
+  color: var(--sk-text);
+  font: inherit;
+}
+
+.sk-chat__send { min-height: 44px; padding: 0 6px; color: var(--sk-pink); font-weight: 800; }
+.sk-chat__intro { display: grid; justify-items: center; gap: 6px; padding: 30px 20px; text-align: center; }
+.sk-chat__intro strong { font-size: 17px; }
+.sk-chat__intro span, .sk-chat__intro small { color: var(--sk-muted); }
+.sk-chat__intro small { max-width: 250px; }
+
+/* Theirs in grey, mine in blue. */
+.sk .chat[data-variant="ember"] .bubble { background: var(--sk-bubble); color: var(--sk-text); }
+.sk .chat[data-variant="ember"] .bubble.me { background: var(--sk-sent); color: #fff; }
+.sk .chat[data-variant="ember"] .chat-day span { background: transparent; color: var(--sk-muted); }
+
+.sk-photo-full { position: absolute; inset: 0; display: grid; place-items: center; background: #000; }
+.sk-photo-full img { max-width: 100%; max-height: 100%; }
+
+/* --- My profile ------------------------------------------------------------------ */
+
+.sk-me__head { display: grid; justify-items: center; gap: 8px; padding: 12px 0 20px; text-align: center; }
+
+/* The ring fills with how complete the profile is. */
+.sk-me__pic {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(var(--sk-pink) var(--done), var(--sk-line) 0);
+}
+
+.sk-me__pct {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--sk-grad);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  transform: translateX(-50%);
+}
+
+.sk-me__head h1 { margin: 12px 0 0; display: flex; align-items: center; gap: 6px; font-size: 24px; font-weight: 800; }
+.sk-me__done { max-width: 270px; margin: 0; color: var(--sk-muted); font-size: 13.5px; }
+.sk-me__buttons { display: flex; align-items: flex-start; gap: 28px; margin-top: 10px; }
+.sk-round { display: grid; justify-items: center; gap: 6px; color: var(--sk-muted); font-size: 12px; font-weight: 700; }
+
+.sk-round .i {
+  box-sizing: content-box;
+  width: 24px;
+  height: 24px;
+  padding: 14px;
+  border: 1px solid var(--sk-line);
+  border-radius: 50%;
+  background: var(--sk-raised);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .14);
+}
+
+.sk-round--main .i { width: 28px; height: 28px; padding: 18px; border: 0; background: var(--sk-grad); color: #fff; }
+
+.sk-perks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sk-perk { padding: 14px 10px; border-radius: 16px; display: grid; justify-items: center; gap: 4px; background: var(--sk-surface); text-align: center; }
+.sk-perk .i { width: 28px; height: 28px; }
+.sk-perk--boost .i { color: var(--sk-purple); }
+.sk-perk--super .i { color: #d77bff; }
+.sk-perk strong { font-size: 15px; font-weight: 800; }
+.sk-perk small { color: var(--sk-muted); font-size: 12px; }
+.sk-perk--boost.is-on { background: var(--sk-purple); color: #fff; }
+.sk-perk--boost.is-on .i, .sk-perk--boost.is-on small { color: #fff; }
+
+.sk-list { margin: 0 0 12px; padding: 0; list-style: none; border-radius: 16px; overflow: hidden; background: var(--sk-surface); }
+.sk-list__row { min-height: 62px; padding: 9px 12px; display: flex; align-items: center; gap: 12px; }
+.sk-list__row + .sk-list__row { border-top: 1px solid var(--sk-line); }
+.sk-list__main { flex: 1; min-width: 0; display: grid; }
+.sk-list__main .is-danger { color: var(--sk-red); font-weight: 700; }
+.sk-tag { color: var(--sk-pink); font-size: 12px; font-weight: 800; }
+
+/* --- Editor and settings ---------------------------------------------------------- */
+
+.sk-editor { position: relative; height: 100%; display: flex; flex-direction: column; }
+.sk-editor__scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 6px 16px 40px; scrollbar-width: none; }
+.sk-editor__error { min-height: 1.2em; margin: 14px 0 0; color: var(--sk-red); font-weight: 700; }
+.sk-edit { padding: 14px 0; border-bottom: 1px solid var(--sk-line); display: grid; gap: 10px; }
+.sk-edit--row { grid-template-columns: 1fr 96px; }
+
+.sk-edit h2,
+.sk-field > span,
+.sk-group-title {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  color: var(--sk-muted);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.sk-edit em, .sk-field em { font-style: normal; font-weight: 700; letter-spacing: 0; }
+.sk-hint { margin: 0; color: var(--sk-muted); font-size: 13px; }
+.sk-hint--center { margin-top: 18px; text-align: center; }
+.sk-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+.sk-slot {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  border: 2px dashed var(--sk-line);
+  border-radius: 12px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--sk-surface);
+}
+
+.sk-slot .i { width: 30px; height: 30px; padding: 6px; border-radius: 50%; background: var(--sk-grad); color: #fff; }
+.sk-slot.is-filled { border: 0; }
+.sk-slot__img { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.sk-slot__main { position: absolute; left: 6px; bottom: 6px; padding: 2px 8px; border-radius: 999px; background: rgba(0, 0, 0, .6); color: #fff; font-size: 10.5px; font-weight: 800; }
+
+.sk-field { display: grid; gap: 6px; }
+
+.sk-field input,
+.sk-field textarea,
+.sk-field select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--sk-line);
+  border-radius: 10px;
+  background: var(--sk-surface);
+  color: var(--sk-text);
+  font: inherit;
+}
+
+.sk-field textarea { resize: none; line-height: 1.45; }
+.sk-chips--pick .sk-chip { min-height: 34px; }
+.sk-chip.is-on { border-color: transparent; background: var(--sk-grad); color: #fff; }
+.sk-options { display: grid; gap: 8px; }
+.sk-option { min-height: 44px; padding: 0 14px; border: 1px solid var(--sk-line); border-radius: 10px; font-weight: 700; }
+.sk-option[aria-pressed="true"] { border-color: var(--sk-pink); background: rgba(155, 92, 255, .1); color: var(--sk-pink); }
+.sk-segment { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; border-radius: 12px; background: var(--sk-surface); }
+.sk-segment button { min-height: 40px; border-radius: 9px; color: var(--sk-muted); font-size: 14px; font-weight: 700; text-align: center; }
+.sk-segment [aria-pressed="true"] { background: var(--sk-raised); color: var(--sk-text); box-shadow: 0 1px 4px rgba(0, 0, 0, .16); }
+
+.sk-group-title { margin: 20px 4px 8px; }
+.sk-group { padding: 8px 14px 14px; border-radius: 16px; display: grid; gap: 10px; background: var(--sk-surface); }
+.sk-group .sk-segment { background: var(--sk-bg); }
+.sk-group__row { min-height: 40px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 700; }
+.sk-range { display: grid; grid-template-columns: 82px 1fr; align-items: center; gap: 10px; color: var(--sk-muted); font-size: 13px; }
+.sk-range input { width: 100%; height: 28px; accent-color: var(--sk-pink); }
+.sk-toggle span { display: grid; gap: 2px; }
+.sk-toggle small { color: var(--sk-muted); font-size: 12.5px; font-weight: 500; }
+
+.sk-switch {
+  appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  width: 51px;
+  height: 31px;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--sk-line);
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+.sk-switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(0, 0, 0, .2); transition: transform .2s ease; }
+.sk-switch:checked { background: var(--sk-pink); }
+.sk-switch:checked::after { transform: translateX(20px); }
+
+/* --- Before a profile: the welcome; and when Ember cannot be used ----------------- */
+
+.sk-welcome,
+.sk-blocked {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 32px;
+  text-align: center;
+}
+
+.sk-welcome { background: var(--sk-grad); color: #fff; }
+.sk-welcome__logo .i { width: 84px; height: 84px; }
+.sk-welcome h1 { margin: 0; font-size: 54px; font-weight: 800; letter-spacing: -.05em; }
+.sk-welcome p { margin: 0 0 18px; font-size: 17px; font-weight: 600; }
+.sk-welcome .sk-btn { width: 100%; }
+.sk-welcome small { margin-top: 6px; font-size: 12px; opacity: .9; }
+.sk-blocked h3 { margin: 8px 0 0; font-size: 20px; font-weight: 800; }
+.sk-blocked p { margin: 0 0 8px; color: var(--sk-muted); }
+.sk-blocked .sk-btn { width: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sk *, .sk *::before, .sk *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,92 @@
+/* ==========================================================================
+   Ember - the buttons under the cards and the marks on a dragged card.
+   Pass and like are two wide buttons with their word; rewind and the Coup de
+   coeur stay small and round on each side. While a card is dragged, a round
+   badge with the same icon shows which way it goes.
+   ========================================================================== */
+
+.sk-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px 4px;
+}
+
+.sk-act {
+  position: relative;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--sk-raised);
+  border: 1px solid var(--sk-line);
+  transition: transform .12s ease, opacity .2s ease;
+}
+
+.sk-act .i { width: 22px; height: 22px; }
+.sk-act--undo { color: var(--sk-muted); }
+.sk-act--super { color: #d77bff; }
+
+.sk-pill {
+  flex: 1;
+  min-width: 0;
+  height: 52px;
+  border-radius: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  transition: transform .12s ease, opacity .2s ease;
+}
+
+.sk-pill .i { width: 22px; height: 22px; }
+.sk-pill--pass { background: var(--sk-raised); border: 1px solid var(--sk-line); color: var(--sk-text); }
+.sk-pill--like { background: var(--sk-grad); color: #fff; box-shadow: 0 6px 18px rgba(124, 58, 237, .32); }
+
+.sk-act:active:not(:disabled),
+.sk-pill:active:not(:disabled) { transform: scale(.94); }
+
+.sk-act:disabled,
+.sk-pill:disabled { opacity: .4; cursor: default; }
+
+/* Over a whole profile: the same buttons, floating at the bottom. */
+.sk-actions--float { padding: 0 18px; }
+.sk-actions--float .sk-pill { pointer-events: auto; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); }
+
+/* --- Which way a dragged card goes ----------------------------------------- */
+
+.sk-stamp {
+  position: absolute;
+  top: 40px;
+  z-index: 2;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
+}
+
+.sk-stamp .i { width: 36px; height: 36px; }
+.sk-stamp--like { left: 24px; background: var(--sk-grad); }
+.sk-stamp--nope { right: 24px; background: rgba(20, 22, 28, .85); }
+
+.sk-stamp--super {
+  top: auto;
+  bottom: 190px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #d77bff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-act, .sk-pill { transition: none; }
+}

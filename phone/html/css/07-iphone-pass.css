@@ -1,0 +1,139 @@
+/* iPhone reference pass */
+:root {
+  --phone-w: 392px;
+  --phone-h: 812px;
+  --screen-radius: 55px;
+  --ios-bg: #f2f2f7;
+  --ios-card: #ffffff;
+  --ios-card-soft: rgba(255,255,255,.92);
+  --ios-line: rgba(60,60,67,.14);
+  --ios-text: #111113;
+  --ios-muted: rgba(60,60,67,.62);
+  /* Light appearance, the rest of the set: apps use these names rather than
+     colours, so that the dark appearance below reaches them. */
+  --ios-elevated: #ffffff;              /* sheets, menus, cards over cards */
+  --ios-card-2: #f2f2f7;                /* a field or row inside a card */
+  --ios-fill: rgba(118,118,128,.12);    /* grey buttons, chips, search */
+  --ios-fill-strong: rgba(118,118,128,.2);
+  --ios-text-2: rgba(60,60,67,.85);     /* secondary text that must stay readable */
+  --ios-faint: rgba(60,60,67,.3);       /* placeholders, disabled */
+  --ios-sep: rgba(60,60,67,.29);        /* hairline separators */
+  --ios-blue: #007aff;
+  --ios-bar: rgba(249,249,249,.94);     /* tab bars, headers over content */
+  --ios-shadow: rgba(0,0,0,.08);
+  --ios-sheet: rgba(248,249,252,.96);   /* panels sliding up over an app */
+  --ios-good: #0f9d58;                  /* money in, open, call */
+  --ios-bad: #d93b30;                   /* money out */
+  --ios-warn: #b26a00;
+}
+
+/* Dark appearance (Settings: "Mode clair" off). Same names, iOS's dark
+   values: everything drawn from them follows. The theme class sits on the
+   phone (setTheme, main/06-apps.js). */
+.phone.theme-dark {
+  --ios-bg: #000000;
+  --ios-card: #1c1c1e;
+  --ios-card-soft: rgba(28,28,30,.92);
+  --ios-line: rgba(84,84,88,.48);
+  --ios-text: #ffffff;
+  --ios-muted: rgba(235,235,245,.6);
+  --ios-elevated: #2c2c2e;
+  --ios-card-2: #2c2c2e;
+  --ios-fill: rgba(118,118,128,.24);
+  --ios-fill-strong: rgba(118,118,128,.32);
+  --ios-text-2: rgba(235,235,245,.8);
+  --ios-faint: rgba(235,235,245,.3);
+  --ios-sep: rgba(84,84,88,.65);
+  --ios-blue: #0a84ff;
+  --ios-bar: rgba(22,22,24,.94);
+  --ios-shadow: rgba(0,0,0,.5);
+  --ios-sheet: rgba(28,28,30,.97);
+  --ios-good: #30d158;
+  --ios-bad: #ff6961;
+  --ios-warn: #ffb340;
+  color-scheme: dark;
+}
+
+/* The frame of a recent iPhone Pro (17/11/2026): a titanium band round a
+   thin black border, the antenna lines across the band, and its buttons -
+   on the left the Action button and the volume, on the right the side
+   button and the flush Camera Control. The band is drawn outside the phone's
+   box (::before) and the black border inside it, so the screen keeps its
+   size to the pixel. --frame-radius: the box's corner; the band follows. */
+.phone {
+  --frame-radius: 58px;
+  --band: 5px;
+  /* Titane noir; Settings sets others (main/22-phone-frame.js). */
+  --fr-shine: #aeb1ba;
+  --fr-key: #7a7d87;
+  --fr-light: #5f6169;
+  --fr-base: #45474f;
+  --fr-dark: #2c2d32;
+  --fr-deep: #1f2024;
+  --fr-antenna: #17181c;
+  border: 3px solid #000;
+  border-radius: var(--frame-radius);
+  background: #000;
+  box-shadow:
+    0 0 0 calc(var(--band) + .6px) rgba(0,0,0,.6),
+    0 36px 100px rgba(0,0,0,.66);
+}
+
+/* The band, brushed titanium: light catches the top left and bottom right
+   corners, and the long sides are lit along their edge. */
+.phone::before {
+  inset: calc(-3px - var(--band));
+  border-radius: calc(var(--frame-radius) + var(--band));
+  padding: var(--band);
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.22), transparent 2.5% 97.5%, rgba(255,255,255,.16)),
+    linear-gradient(180deg, rgba(255,255,255,.2), transparent 1.5% 98.5%, rgba(255,255,255,.12)),
+    linear-gradient(135deg, var(--fr-shine) 0%, var(--fr-light) 5%, var(--fr-dark) 16%, var(--fr-base) 38%, var(--fr-deep) 58%, var(--fr-base) 82%, var(--fr-light) 94%, var(--fr-shine) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 1;
+}
+
+/* The antenna lines, across the band as on the real one, and the polished
+   rim along its outer edge. */
+.phone::after {
+  content: "";
+  position: absolute;
+  inset: calc(-3px - var(--band));
+  border-radius: calc(var(--frame-radius) + var(--band));
+  pointer-events: none;
+  z-index: 0;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.14);
+  background:
+    linear-gradient(var(--fr-antenna), var(--fr-antenna)) left 0 top 74px / var(--band) 3px no-repeat,
+    linear-gradient(var(--fr-antenna), var(--fr-antenna)) right 0 top 74px / var(--band) 3px no-repeat,
+    linear-gradient(var(--fr-antenna), var(--fr-antenna)) left 0 bottom 74px / var(--band) 3px no-repeat,
+    linear-gradient(var(--fr-antenna), var(--fr-antenna)) right 0 bottom 74px / var(--band) 3px no-repeat,
+    linear-gradient(var(--fr-antenna), var(--fr-antenna)) left 70% top 0 / 3px var(--band) no-repeat,
+    linear-gradient(var(--fr-antenna), var(--fr-antenna)) left 74px bottom 0 / 3px var(--band) no-repeat,
+    linear-gradient(var(--fr-antenna), var(--fr-antenna)) right 74px bottom 0 / 3px var(--band) no-repeat;
+}
+
+/* Turned for a landscape photo (15-camera.css, which rounds it less). */
+body.camera-landscape .phone { --frame-radius: 40px; }
+
+/* Its buttons: css/60-phone-keys.css. */
+
+.screen {
+  inset: 3px;
+  padding: 16px 14px 14px;
+  border-radius: var(--screen-radius);
+  background: var(--ios-bg);
+  color: var(--ios-text);
+}
+
+.screen::after {
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.10), transparent 13% 88%, rgba(255,255,255,.08)),
+    linear-gradient(180deg, rgba(255,255,255,.10), transparent 18%);
+  mix-blend-mode: normal;
+}
+
+/* Continued in 07-iphone-pass-screens.css (imported right after): the
+   island, status bar, home and lock screens, dock and app screens. */

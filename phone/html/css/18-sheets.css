@@ -1,0 +1,126 @@
+/* ==========================================================================
+   Sheets and forms shared by several apps (Banque, Market, Photos, the image
+   import, the photo picker), and DarkChat's dark skin. They kept the ember-
+   names they were born with in the first Ember.
+   ========================================================================== */
+
+.ember-input,
+.ember-field input,
+.ember-field textarea,
+.ember-field select {
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ios-text);
+  background: rgba(120, 120, 128, .14);
+}
+
+.ember-field textarea { resize: none; line-height: 1.4; }
+
+.ember-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: auto;
+  scrollbar-width: none;
+}
+
+.ember-sheet::-webkit-scrollbar { width: 0; }
+
+.ember-sheet__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ember-sheet__head strong { font-size: 21px; font-weight: 750; }
+
+.ember-sheet__close {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--ios-muted);
+  background: rgba(120, 120, 128, .16);
+}
+
+.ember-sheet__close svg { width: 14px; height: 14px; }
+
+.ember-form { display: grid; gap: 10px; }
+
+.field-with-action { display: flex; gap: 7px; }
+.field-with-action input { flex: 1; min-width: 0; }
+
+.field-action {
+  flex-shrink: 0;
+  width: 44px;
+  border: 0;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: var(--blue);
+  background: rgba(120, 120, 128, .14);
+}
+
+.field-action svg { width: 19px; height: 19px; }
+
+.ember-field { display: grid; gap: 5px; }
+
+.ember-field > span {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--ios-muted);
+}
+
+.darkchat-app .ios-search,
+.darkchat-app .ios-list {
+  background: #1c1c1e;
+  color: white;
+}
+
+.darkchat-app .ios-row {
+  color: white;
+  border-bottom-color: rgba(84,84,88,.35);
+}
+
+.darkchat-app .bubble {
+  background: #1c1c1e;
+  color: white;
+}
+
+.darkchat-app {
+  min-height: 100%;
+  background: #000;
+  color: white;
+}
+
+.darkchat-app .ios-large-title {
+  color: white;
+}
+
+.darkchat-app .message-compose {
+  background: transparent;
+}
+
+.darkchat-app .message-input {
+  background: #1c1c1e;
+  color: white;
+  border: 1px solid rgba(84,84,88,.40);
+}
+
+.dark-modal {
+  text-align: center;
+  background: var(--ios-elevated);
+  color: var(--ios-text);
+}
+
+.dark-modal p {
+  margin: 0 12px 12px;
+}

@@ -1,0 +1,94 @@
+/* ==========================================================================
+   Flux
+   X on an iPhone: pure black (or white) background, hairline dividers, one
+   blue, pink for likes and green for reposts. It follows the phone's light
+   and dark setting. Its own header and tab bar replace the shell's.
+   ========================================================================== */
+
+.app-screen[data-app="flux"] {
+  --bx-bg: #000;
+  --bx-text: #e7e9ea;
+  --bx-muted: #71767b;
+  --bx-line: #2f3336;
+  --bx-blue: #1d9bf0;
+  --bx-blue-down: #1a8cd8;
+  --bx-pink: #f91880;
+  --bx-green: #00ba7c;
+  --bx-orange: #ffd400;
+  --bx-red: #f4212e;
+  --bx-press: rgba(231, 233, 234, .1);
+  --bx-raised: #16181c;
+  --bx-inverse: #eff3f4;
+  --bx-on-inverse: #0f1419;
+  --bx-scrim: rgba(91, 112, 131, .4);
+  --bx-them: #2f3336;
+  --bx-new: rgba(29, 155, 240, .1);
+  --bx-bar: rgba(0, 0, 0, .9);
+  background: var(--bx-bg);
+  color: var(--bx-text);
+}
+
+.theme-light .app-screen[data-app="flux"] {
+  --bx-bg: #fff;
+  --bx-text: #0f1419;
+  --bx-muted: #536471;
+  --bx-line: #eff3f4;
+  --bx-press: rgba(15, 20, 25, .08);
+  --bx-raised: #f7f9f9;
+  --bx-inverse: #0f1419;
+  --bx-on-inverse: #fff;
+  --bx-scrim: rgba(0, 0, 0, .4);
+  --bx-them: #eff3f4;
+  --bx-new: rgba(29, 155, 240, .08);
+  --bx-bar: rgba(255, 255, 255, .92);
+}
+
+.app-screen[data-app="flux"]::before { background: var(--bx-bg); }
+.app-screen[data-app="flux"] .app-header { display: none; }
+
+/* Edge to edge: the whole screen, not the padded box other apps sit in, and
+   cut to the screen's rounded corners - Flux paints its own background. */
+.app-screen[data-app="flux"] .app-content {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  padding: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.bx {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--bx-bg);
+  color: var(--bx-text);
+  font-size: 15px;
+  line-height: 20px;
+  --bx-tabbar: 74px;
+}
+
+/* Low specificity on purpose: every button class below sets its own size,
+   weight and colour over this reset. */
+:where(.bx) button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: inherit;
+}
+
+.bx button:focus-visible,
+.bx input:focus-visible,
+.bx textarea:focus-visible {
+  outline: 2px solid var(--bx-blue);
+  outline-offset: 2px;
+}
+
+.bx .i {
+  width: 20px;
+  height: 20px;
+}
+

@@ -1,0 +1,283 @@
+/* ==========================================================================
+   Home screen pages, jiggle mode, "remove app" alert (main/14-home.js)
+   ========================================================================== */
+
+/* The pages run edge to edge, past the screen's own padding, so a swipe
+   slides the whole width the way it does on a phone. */
+.home-pages {
+  margin: 0 -14px;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.home-track {
+  display: flex;
+  transition: transform 380ms cubic-bezier(.22, .8, .26, 1);
+  will-change: transform;
+}
+
+.home-track.is-still {
+  transition: none;
+}
+
+.home-track > .app-grid {
+  flex: 0 0 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 36px 21px 0;
+  align-content: start;
+}
+
+/* Just above the dock, only when there is more than one page. */
+.page-dots {
+  bottom: 148px;
+  z-index: 3;
+  padding: 4px 6px;
+  gap: 8px;
+}
+
+.page-dots[hidden] {
+  display: none;
+}
+
+.page-dots span {
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+
+.page-dots span:first-child {
+  background: rgba(255,255,255,.38);
+}
+
+.page-dots span.is-on {
+  background: rgba(255,255,255,.92);
+}
+
+/* What jiggles is the inside of the icon: the button itself is what slides
+   to a new place, and both are transforms. */
+.app-icon__body {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+
+.home-screen.is-editing .app-icon {
+  animation: none;
+}
+
+.home-screen.is-editing .app-icon:active {
+  transform: none;
+}
+
+.home-screen.is-editing .app-icon__body {
+  animation: icon-jiggle 250ms ease-in-out infinite alternate;
+  animation-delay: calc(var(--app-index) * -73ms);
+}
+
+.home-screen.is-editing .app-icon:nth-child(even) .app-icon__body {
+  animation-direction: alternate-reverse;
+}
+
+@keyframes icon-jiggle {
+  from { transform: rotate(-1.7deg) translateY(.4px); }
+  to { transform: rotate(1.7deg) translateY(-.4px); }
+}
+
+.app-icon.is-placeholder {
+  visibility: hidden;
+}
+
+/* The icon under the pointer, lifted above the others. */
+.app-icon--floating {
+  position: absolute;
+  z-index: 30;
+  margin: 0;
+  pointer-events: none;
+  animation: none;
+  transform: scale(1.12);
+  transition: transform 150ms ease;
+}
+
+.app-icon--floating .app-icon__body {
+  animation: none !important;
+}
+
+.app-icon--floating.is-landing {
+  transform: scale(1);
+  transition: left 220ms cubic-bezier(.2, .8, .3, 1), top 220ms cubic-bezier(.2, .8, .3, 1), transform 220ms ease;
+}
+
+/* The "-" on an app that can be taken off. */
+.app-remove {
+  position: absolute;
+  top: -8px;
+  left: calc(50% - 40px);
+  z-index: 3;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(72,72,74,.94);
+  color: #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,.35);
+  cursor: pointer;
+  animation: home-pop-in 180ms ease-out both;
+}
+
+.app-remove::before {
+  content: "";
+  width: 10px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.app-remove:hover {
+  background: rgba(99,99,102,.96);
+}
+
+.home-edit-done {
+  position: absolute;
+  top: 54px;
+  right: 18px;
+  z-index: 4;
+  padding: 6px 15px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255,255,255,.26);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  backdrop-filter: blur(18px) saturate(1.3);
+  animation: home-pop-in 180ms ease-out both;
+}
+
+.home-edit-done[hidden] {
+  display: none;
+}
+
+.home-edit-done:hover {
+  background: rgba(255,255,255,.34);
+}
+
+@keyframes home-pop-in {
+  from { opacity: 0; transform: scale(.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ---- "Remove this app?" ---------------------------------------------- */
+
+.home-alert {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  background: rgba(0,0,0,.32);
+  animation: home-alert-fade 160ms ease both;
+}
+
+.home-alert__box {
+  width: 270px;
+  border-radius: 14px;
+  overflow: hidden;
+  text-align: center;
+  color: #fff;
+  background: rgba(37,37,39,.9);
+  backdrop-filter: blur(30px) saturate(1.6);
+  box-shadow: 0 18px 50px rgba(0,0,0,.4);
+  animation: home-alert-pop 240ms cubic-bezier(.2, .9, .3, 1.15) both;
+}
+
+.home-alert__text {
+  padding: 19px 16px 17px;
+}
+
+.home-alert__text strong {
+  display: block;
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.home-alert__text p {
+  margin: 5px 0 0;
+  font-size: 13px;
+  line-height: 1.35;
+  color: rgba(255,255,255,.82);
+}
+
+.home-alert__btn {
+  display: block;
+  width: 100%;
+  padding: 11px 12px;
+  border: 0;
+  border-top: 1px solid rgba(255,255,255,.14);
+  background: transparent;
+  color: #0a84ff;
+  font: inherit;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.home-alert__btn:hover,
+.home-alert__btn:focus-visible {
+  background: rgba(255,255,255,.07);
+  outline: none;
+}
+
+.home-alert__btn.danger {
+  color: #ff453a;
+}
+
+.home-alert__btn.cancel {
+  font-weight: 650;
+}
+
+.theme-light .home-alert__box {
+  color: #000;
+  background: rgba(242,242,247,.93);
+}
+
+.theme-light .home-alert__text p {
+  color: rgba(0,0,0,.72);
+}
+
+.theme-light .home-alert__btn {
+  color: #007aff;
+  border-top-color: rgba(60,60,67,.2);
+}
+
+.theme-light .home-alert__btn.danger {
+  color: #ff3b30;
+}
+
+.theme-light .home-alert__btn:hover,
+.theme-light .home-alert__btn:focus-visible {
+  background: rgba(0,0,0,.05);
+}
+
+@keyframes home-alert-fade {
+  from { opacity: 0; }
+}
+
+@keyframes home-alert-pop {
+  from { opacity: 0; transform: scale(1.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-track,
+  .home-screen.is-editing .app-icon__body,
+  .app-icon--floating,
+  .home-alert,
+  .home-alert__box {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phone</title>
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <defs>
+      <symbol id="icon-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1v3.6c0 .6-.4 1-1 1C10.6 21.1 2.9 13.4 2.9 3.7c0-.6.4-1 1-1H7.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1L6.6 10.8Z"/></symbol>
+      <symbol id="icon-messages" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3C6.9 3 2.8 6.4 2.8 10.6c0 2.4 1.3 4.6 3.5 6.1-.2 1.1-.7 2.3-1.6 3.3 1.5.1 3.1-.3 4.4-1.1.9.2 1.9.4 2.9.4 5.1 0 9.2-3.4 9.2-7.7S17.1 3 12 3Z"/></symbol>
+      <symbol id="icon-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2.6v2.4M12 19v2.4M21.4 12h-2.4M5 12H2.6M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7M18.4 18.4l-1.7-1.7M7.3 7.3 5.6 5.6"/></symbol>
+      <symbol id="icon-bank" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 21 7v2H3V7l9-5Z"/><path fill="currentColor" d="M4 10h2v8H4zM8 10h2v8H8zM14 10h2v8h-2zM18 10h2v8h-2zM3 20h18v2H3z"/></symbol>
+      <symbol id="icon-pin" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M12 2c-4.1 0-7.4 3.3-7.4 7.4 0 5.6 7.4 12.6 7.4 12.6s7.4-7 7.4-12.6C19.4 5.3 16.1 2 12 2Zm0 10.2a2.8 2.8 0 1 0 0-5.6 2.8 2.8 0 0 0 0 5.6Z"/></symbol>
+      <symbol id="icon-camera" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M9 4h6l1.2 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2.8L9 4Zm3 6.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2Z"/></symbol>
+      <symbol id="icon-camera-flip" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M9 4h6l1.2 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2.8L9 4Z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M8.7 13a3.3 3.3 0 0 1 6.16-1.65M15.3 13a3.3 3.3 0 0 1-6.16 1.65"/><path fill="currentColor" d="m15.76 12.91.23-2.21-2.26 1.3 2.03.91ZM8.24 13.09l-.23 2.21 2.26-1.3-2.03-.91Z"/></symbol>
+      <symbol id="icon-gallery" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.2" cy="10" r="1.6" fill="currentColor"/><path fill="currentColor" d="M4.5 17 9 11.5l3.2 3.8 2.3-2.8L19.5 17H4.5Z"/></symbol>
+      <symbol id="icon-trash" viewBox="0 0 24 24"><path fill="currentColor" d="M9 3h6l1 1.5h4v2H4v-2h4L9 3Zm-3 5h12l-.9 12.1a2 2 0 0 1-2 1.9H8.9a2 2 0 0 1-2-1.9L6 8Zm3.6 2.4.4 8.6h1.4l-.4-8.6H9.6Zm3.4 0-.4 8.6h1.4l.4-8.6H13Z"/></symbol>
+      <symbol id="icon-flame" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c.3 2.7-1 4-2.3 5.4C8.3 8.9 7 10.6 7 13a5 5 0 0 0 10 0c0-1.8-.8-3-1.6-4.1-.2 1.4-1 2.2-1.8 2.2-1 0-1.4-.8-1.2-1.9.3-1.6.1-4.2-.4-7.2Z"/></symbol>
+      <symbol id="icon-car" viewBox="0 0 24 24"><path fill="currentColor" d="M5 16v-4.5L7 7h10l2 4.5V16h-1.6v1.4a1.2 1.2 0 0 1-2.4 0V16H9v1.4a1.2 1.2 0 0 1-2.4 0V16H5Zm2.4-4.6h9.2L15.4 8.4H8.6l-1.2 3Z"/></symbol>
+      <symbol id="icon-navigate" viewBox="0 0 24 24"><path fill="currentColor" d="M20.4 3.6 3.9 10.5c-.8.3-.7 1.5.1 1.7l6.6 1.6 1.6 6.6c.2.8 1.4.9 1.7.1l6.9-16.5c.2-.3-.1-.6-.4-.4Z"/></symbol>
+      <symbol id="icon-briefcase" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M9 4.4A1.6 1.6 0 0 1 10.6 3h2.8A1.6 1.6 0 0 1 15 4.4V6h-6V4.4ZM4 8h16a1 1 0 0 1 1 1v8.6A2.4 2.4 0 0 1 18.6 20H5.4A2.4 2.4 0 0 1 3 17.6V9a1 1 0 0 1 1-1Z"/></symbol>
+      <symbol id="icon-home" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3 3 10.5V21h6v-6h6v6h6V10.5L12 3Z"/></symbol>
+      <symbol id="icon-garage" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><text x="12" y="16.5" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor" font-family="-apple-system,sans-serif">P</text></symbol>
+      <symbol id="icon-terminal" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M6 9.5 9 12l-3 2.5"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M11.5 15h4"/></symbol>
+      <symbol id="icon-appstore" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 8v6m0 0-2.4-2.4M12 14l2.4-2.4M8 17h8"/></symbol>
+      <symbol id="icon-calculator" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="7.4" y="5.4" width="9.2" height="3.6" rx="1" fill="currentColor"/><g fill="currentColor"><circle cx="8.4" cy="12.4" r="1.15"/><circle cx="12" cy="12.4" r="1.15"/><circle cx="15.6" cy="12.4" r="1.15"/><circle cx="8.4" cy="16.4" r="1.15"/><circle cx="12" cy="16.4" r="1.15"/><circle cx="15.6" cy="16.4" r="1.15"/></g></symbol>
+      <symbol id="icon-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 3.2 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 3 1-6-4.4-4.4 6.1-.9L12 3.2Z"/></symbol>
+      <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 7.4V12l3.2 2"/></symbol>
+      <symbol id="icon-person" viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.6" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M4.6 19.4c1-3.6 4-5.6 7.4-5.6s6.4 2 7.4 5.6"/></symbol>
+      <symbol id="icon-info" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2a9.8 9.8 0 1 0 0 19.6 9.8 9.8 0 0 0 0-19.6Zm-1.15 8.1h2.3v7.6h-2.3v-7.6Zm1.15-4.3a1.45 1.45 0 1 1 0 2.9 1.45 1.45 0 0 1 0-2.9Z"/></symbol>
+      <symbol id="icon-grid" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="7" cy="7" r="1.5"/><circle cx="12" cy="7" r="1.5"/><circle cx="17" cy="7" r="1.5"/><circle cx="7" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="17" cy="12" r="1.5"/><circle cx="7" cy="17" r="1.5"/><circle cx="12" cy="17" r="1.5"/><circle cx="17" cy="17" r="1.5"/></g></symbol>
+      <symbol id="icon-voicemail" viewBox="0 0 24 24"><circle cx="7.4" cy="14" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="16.6" cy="14" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path stroke="currentColor" stroke-width="1.7" d="M7.4 10.8h9.2"/></symbol>
+      <symbol id="icon-backspace" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M9 6h10a1.4 1.4 0 0 1 1.4 1.4v9.2A1.4 1.4 0 0 1 19 18H9l-6-6 6-6Z"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M11 10l5 4m0-4-5 4"/></symbol>
+      <symbol id="icon-speaker" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9.5h3.4L12 6v12l-4.6-3.5H4v-5Z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M16 9c1 .9 1.6 2 1.6 3s-.6 2.1-1.6 3"/></symbol>
+      <symbol id="icon-mic-slash" viewBox="0 0 24 24"><path fill="currentColor" d="M12 4a2.6 2.6 0 0 1 2.6 2.6v5.4A2.6 2.6 0 0 1 12 14.6 2.6 2.6 0 0 1 9.4 12V6.6A2.6 2.6 0 0 1 12 4Z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M6.4 11.4c0 3.1 2.5 5.6 5.6 5.6s5.6-2.5 5.6-5.6M12 17v3"/><line x1="4" y1="4" x2="20" y2="20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="icon-video" viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="10" rx="2" fill="currentColor"/><path fill="currentColor" d="M15.5 10.4 20 8v8l-4.5-2.4Z"/></symbol>
+      <symbol id="icon-person-plus" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.2" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M4 19c.8-3.2 3.3-5 6-5s5.2 1.8 6 5"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M18 8v4m2-2h-4"/></symbol>
+      <symbol id="icon-pencil" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" d="M4 20l.9-3.8L15.6 5.5a1.5 1.5 0 0 1 2.1 0l.8.8a1.5 1.5 0 0 1 0 2.1L7.8 19.1 4 20Z"/></symbol>
+      <symbol id="icon-reply" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9.5 6.5 4.5 11.5l5 5M5 11.5h9a5.5 5.5 0 0 1 5.5 5.5V18.5"/></symbol>
+      <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M15.5 5.5v-.3a1.7 1.7 0 0 0-1.7-1.7H6.2a1.7 1.7 0 0 0-1.7 1.7v7.6a1.7 1.7 0 0 0 1.7 1.7h.3"/></symbol>
+      <symbol id="icon-send" viewBox="0 0 24 24"><path fill="currentColor" stroke="currentColor" stroke-linejoin="round" d="M4 12 20 4l-5.5 16-3.4-6.6L4 12Z"/></symbol>
+      <symbol id="icon-wifi" viewBox="0 0 24 24"><circle cx="12" cy="17.6" r="1.4" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M8.6 13.6a5 5 0 0 1 6.8 0"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M5.8 10.6a9.4 9.4 0 0 1 12.4 0"/></symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="6.1" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="15.2" y1="15.2" x2="20" y2="20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="icon-bell" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3a5 5 0 0 0-5 5v3.2c0 .8-.3 1.6-.9 2.2L5 14.6V16h14v-1.4l-1.1-1.2a3.2 3.2 0 0 1-.9-2.2V8a5 5 0 0 0-5-5Z"/><path fill="currentColor" d="M9.8 18a2.2 2.2 0 0 0 4.4 0h-4.4Z"/></symbol>
+      <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></symbol>
+      <symbol id="icon-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.2 4.7 13c-2-2-2-5.2 0-7.1 2-1.9 5-1.7 6.8.3l.5.6.5-.6c1.8-2 4.8-2.2 6.8-.3 2 1.9 2 5.1 0 7.1L12 20.2Z"/></symbol>
+      <symbol id="icon-refresh" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M19 10a7 7 0 1 0-1.6 7.4M19 5v5h-5"/></symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="icon-chevron-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M15 5 8 12l7 7"/></symbol>
+      <symbol id="icon-star-line" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="m12 3.2 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 3 1-6-4.4-4.4 6.1-.9L12 3.2Z"/></symbol>
+      <symbol id="icon-share" viewBox="0 0 24 24"><circle cx="12" cy="16.2" r="1.9" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8.6 12.6a4.8 4.8 0 0 1 6.8 0"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M5.6 9.6a9 9 0 0 1 12.8 0"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M2.8 6.6a13 13 0 0 1 18.4 0"/></symbol>
+      <symbol id="icon-airplane" viewBox="0 0 24 24"><path fill="currentColor" d="M21 15.6v-1.8l-7.6-4.6V4.3a1.4 1.4 0 0 0-2.8 0v4.9L3 13.8v1.8l7.6-2.3v4.9l-2 1.5V21l3.4-1 3.4 1v-1.3l-2-1.5v-4.9l7.6 2.3Z"/></symbol>
+      <!-- Flux. The logo is ours: a round-headed bird, not X's letter. -->
+      <symbol id="icon-flux" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M14.6 3.6a4.6 4.6 0 0 1 4.5 3.7l3.2 1.2-3.2 1.3a8.6 8.6 0 0 1-8.4 8.7H5.4l-3.6 2.8 1.7-4A8.2 8.2 0 0 1 10.2 7a4.6 4.6 0 0 1 4.4-3.4Zm1 2.5a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2ZM7.4 12.2c1.7 2.4 4.3 3.4 7.2 2.6-1.4-1.9-4.1-3-7.2-2.6Z"/></symbol>
+      <symbol id="icon-bell-slash" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3a5 5 0 0 0-5 5v3.2c0 .8-.3 1.6-.9 2.2L5 14.6V16h14v-1.4l-1.1-1.2a3.2 3.2 0 0 1-.9-2.2V8a5 5 0 0 0-5-5Z"/><path fill="currentColor" d="M9.8 18a2.2 2.2 0 0 0 4.4 0h-4.4Z"/><line x1="4" y1="4" x2="20" y2="20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    </defs>
+  </svg>
+  <div id="focusHint" class="focus-hint" data-i18n="shell.focusHint">Clic gauche pour reprendre la souris</div>
+
+  <main id="phone" class="phone hidden theme-dark locked">
+    <!-- The side buttons, as an iPhone Pro's (main/21-phone-keys.js). -->
+    <button type="button" class="phone-key phone-key--action" data-key="action" data-i18n-attr="aria-label:keys.action;title:keys.action"></button>
+    <button type="button" class="phone-key phone-key--vol-up" data-key="volumeUp" data-i18n-attr="aria-label:keys.volumeUp;title:keys.volumeUp"></button>
+    <button type="button" class="phone-key phone-key--vol-down" data-key="volumeDown" data-i18n-attr="aria-label:keys.volumeDown;title:keys.volumeDown"></button>
+    <button type="button" class="phone-key phone-key--side" data-key="side" data-i18n-attr="aria-label:keys.side;title:keys.side"></button>
+    <button type="button" class="phone-key phone-key--camera" data-key="camera" data-i18n-attr="aria-label:keys.camera;title:keys.camera"></button>
+
+    <section id="lockScreen" class="screen lock-screen">
+      <div class="dynamic-island"></div>
+      <div class="status-bar">
+        <span id="statusTime">12:00</span>
+        <span class="status-icons"><svg class="i silent-icon" viewBox="0 0 24 24" aria-label="Silencieux" data-i18n-attr="aria-label:shell.silent"><use href="#icon-bell-slash"></use></svg><svg class="i airplane-icon" viewBox="0 0 24 24" aria-label="Mode avion" data-i18n-attr="aria-label:shell.airplane"><use href="#icon-airplane"></use></svg><span class="signal-icon"></span><span class="net-label">5G</span><svg class="i wifi-icon" viewBox="0 0 24 24"><use href="#icon-wifi"></use></svg><span class="battery-icon"></span></span>
+      </div>
+      <div class="lock-content">
+        <div id="lockTime" class="lock-time">12:00</div>
+        <div id="lockDate" class="lock-date">lundi 1 janvier</div>
+        <!-- The notifications not seen yet (main/12-notif-center.js). -->
+        <div id="lockNotifs" class="lock-notifs"></div>
+      </div>
+      <button id="unlockBtn" class="home-indicator" aria-label="Déverrouiller" data-i18n-attr="aria-label:shell.unlock"></button>
+    </section>
+
+    <section id="homeScreen" class="screen home-screen hidden">
+      <div class="dynamic-island"></div>
+      <div class="status-bar">
+        <span id="homeTime">12:00</span>
+        <span class="status-icons"><svg class="i silent-icon" viewBox="0 0 24 24" aria-label="Silencieux" data-i18n-attr="aria-label:shell.silent"><use href="#icon-bell-slash"></use></svg><svg class="i airplane-icon" viewBox="0 0 24 24" aria-label="Mode avion" data-i18n-attr="aria-label:shell.airplane"><use href="#icon-airplane"></use></svg><span class="signal-icon"></span><span class="net-label">5G</span><svg class="i wifi-icon" viewBox="0 0 24 24"><use href="#icon-wifi"></use></svg><span class="battery-icon"></span></span>
+      </div>
+      <!-- Pages of icons, the dots, the jiggle mode's "OK" (main/14-home.js). -->
+      <div id="homePages" class="home-pages"><div id="homeTrack" class="home-track"></div></div>
+      <div id="pageDots" class="page-dots" role="tablist" hidden></div>
+      <button id="homeEditDone" class="home-edit-done" type="button" data-i18n="homescreen.done" hidden>OK</button>
+      <div id="dock" class="dock"></div>
+    </section>
+
+    <section id="appScreen" class="screen app-screen hidden">
+      <div class="dynamic-island"></div>
+      <div class="app-header">
+        <button id="backHome" class="back-btn" aria-label="Accueil" data-i18n-attr="aria-label:shell.home"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-chevron-left"></use></svg><span id="backLabel" class="back-btn__label"></span></button>
+        <div id="appTitle" class="app-title">App</div>      </div>
+      <div id="appContent" class="app-content"></div>
+      <button class="home-indicator app-home-indicator" aria-label="Accueil" data-i18n-attr="aria-label:shell.home"></button>
+    </section>
+
+    <!-- Notification banners, over whichever screen is showing (main/11-notify.js).
+         The pull-down list goes in before them (main/12-notif-center.js). -->
+    <div id="phoneBanners" class="phone-banners" aria-live="polite"></div>
+  </main>
+
+  <script src="scripts.js"></script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+/* ==========================================================================
+   Ember
+   Ember: the violet gradient, white (or near-black) background, pass and
+   like as two wide buttons (62-ember.css). It follows the
+   phone's light and dark setting. Its own header and tab bar replace the
+   shell's.
+   ========================================================================== */
+
+.app-screen[data-app="ember"] {
+  --sk-bg: #111418;
+  --sk-surface: #1d2129;
+  --sk-raised: #262b34;
+  --sk-text: #fff;
+  --sk-muted: #9aa3ae;
+  --sk-line: #2f3540;
+  --sk-bubble: #2b3039;
+  --sk-sent: #1673e0;
+  --sk-bar: rgba(17, 20, 24, .95);
+  --sk-scrim: rgba(0, 0, 0, .55);
+  --sk-inverse: #fff;
+  --sk-on-inverse: #21262e;
+  --sk-tab-off: #5f6874;
+  --sk-pink: #9b5cff;
+  --sk-grad: linear-gradient(45deg, #7c3aed, #d77bff);
+  --sk-blue: #3ca4ff;
+  --sk-green: #12d18e;
+  --sk-red: #ff4458;
+  --sk-gold: #f5b748;
+  --sk-purple: #a855f7;
+  background: var(--sk-bg);
+  color: var(--sk-text);
+}
+
+.theme-light .app-screen[data-app="ember"] {
+  --sk-bg: #fff;
+  --sk-surface: #f0f2f4;
+  --sk-raised: #fff;
+  --sk-text: #21262e;
+  --sk-muted: #656e7b;
+  --sk-line: #e2e5e9;
+  --sk-bubble: #eef0f3;
+  --sk-bar: rgba(255, 255, 255, .95);
+  --sk-scrim: rgba(0, 0, 0, .4);
+  --sk-inverse: #21262e;
+  --sk-on-inverse: #fff;
+  --sk-tab-off: #8b94a1;
+}
+
+.app-screen[data-app="ember"]::before { background: var(--sk-bg); }
+.app-screen[data-app="ember"] .app-header { display: none; }
+
+/* Edge to edge: the whole screen, cut to its rounded corners. */
+.app-screen[data-app="ember"] .app-content {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  padding: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.sk {
+  --sk-top: 96px;
+  --sk-tabbar: 78px;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--sk-bg);
+  color: var(--sk-text);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+/* Low specificity on purpose: every button class below sets its own look. */
+:where(.sk) button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: inherit;
+}
+
+.sk button:focus-visible,
+.sk input:focus-visible,
+.sk textarea:focus-visible,
+.sk select:focus-visible {
+  outline: 2px solid var(--sk-pink);
+  outline-offset: 2px;
+}
+
+/* Ember's own icons have no fill: they take their button's colour. */
+.sk .i { width: 22px; height: 22px; fill: currentColor; }
+
+/* --- Header ----------------------------------------------------------------- */
+
+.sk-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--sk-top);
+  padding: 50px 12px 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--sk-bg);
+  z-index: 3;
+}
+
+.sk-brand { display: flex; align-items: center; gap: 2px; }
+.sk-brand .i { width: 30px; height: 30px; fill: url(#sk-grad); }
+
+.sk-brand strong {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -.05em;
+  background: var(--sk-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sk-top__btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--sk-tab-off);
+}
+
+.sk-top__btn:active { background: var(--sk-surface); }
+.sk-top__btn .i { width: 26px; height: 26px; }
+
+/* --- Page and tab bar ------------------------------------------------------- */
+
+.sk-page {
+  position: absolute;
+  top: var(--sk-top);
+  left: 0;
+  right: 0;
+  bottom: var(--sk-tabbar);
+  overflow: hidden;
+}
+
+.sk.is-bare .sk-top,
+.sk.is-bare .sk-tabbar { display: none; }
+.sk.is-bare .sk-page { top: 0; bottom: 0; }
+
+.sk-scroll {
+  height: 100%;
+  overflow-y: auto;
+  padding: 2px 16px 28px;
+  scrollbar-width: none;
+}
+
+.sk-scroll::-webkit-scrollbar { width: 0; }
+
+.sk-tabbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--sk-tabbar);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: start;
+  padding-top: 6px;
+  border-top: 1px solid var(--sk-line);
+  background: var(--sk-bar);
+  z-index: 3;
+}
+
+.sk-tab {
+  height: 44px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  color: var(--sk-tab-off);
+}
+
+.sk-tab .i { width: 28px; height: 28px; transition: transform .15s ease; }
+.sk-tab:active .i { transform: scale(.88); }
+.sk-tab.is-active .i { fill: url(#sk-grad); }
+
+.sk-tabbadge {
+  position: absolute;
+  top: 1px;
+  left: calc(50% + 6px);
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: var(--sk-pink);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  box-shadow: 0 0 0 2px var(--sk-bar);
+}

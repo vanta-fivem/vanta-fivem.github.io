@@ -1,0 +1,62 @@
+/* --- Apps added by other resources (main/18-external-apps.js) -------------------
+   Their icon: an image of their own, or their initial on their colour, in the
+   same rounded square as the phone's apps. Their page: a frame filling the
+   app screen under its header. */
+
+/* Their colour, lit from the top left like the phone's own icons, which are
+   gradients: a flat square would look pasted on beside them. */
+.ext-glyph {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--ext-color, #8e8e93);
+  background-image: linear-gradient(145deg, rgba(255, 255, 255, .26), rgba(255, 255, 255, 0) 55%, rgba(0, 0, 0, .14));
+}
+
+/* The initial: large and rounded off by a soft shadow, as a glyph would be. */
+.ext-glyph > span {
+  position: relative;
+  z-index: 1;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.5px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .2);
+}
+
+.app-icon__glyph.ext-glyph { font-size: 31px; }
+.store-icon.ext-glyph { font-size: 26px; }
+/* In a banner or a notification the icon is smaller (42-notifications.css). */
+.banner__icon.ext-glyph { font-size: 19px; }
+
+/* A pale colour (externalGlyph): white would not read on it. */
+.ext-glyph.is-light { color: #1c1c1e; }
+.ext-glyph.is-light > span { text-shadow: none; }
+
+.ext-glyph img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* Its own image needs no light painted over it. */
+.ext-glyph.has-img { background-image: none; }
+.app-icon__glyph.ext-glyph.has-img::before { display: none; }
+
+/* The same room under the header arrow as the phone's own apps (08/11). */
+.app-content.is-external { padding: 12px 0 0; overflow: hidden; }
+
+/* The header's buttons reach a little under it: the frame starts below them,
+   or it would cut the title. */
+.ext-app { height: 100%; padding-top: 10px; }
+
+/* See-through: the page sits on the app screen's own background, with no
+   edge around it. A page that paints its own covers it. */
+.ext-app-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+}

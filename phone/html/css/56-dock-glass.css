@@ -1,0 +1,53 @@
+/* --- The dock's frosted glass ------------------------------------------------
+   It was a backdrop-filter, and the game's browser redraws those badly: a
+   pale band slid over half the dock, smeared downwards, when the pages
+   moved or even at rest (10/11). The only thing behind the dock is the home
+   wallpaper, so the dock now draws that wallpaper itself (--home-wall, 03 and
+   07-iphone-pass-screens), blurred with an ordinary filter - drawn once,
+   nothing to redraw.
+
+   ::before is the whole home screen (380 x 800) laid exactly under it. A
+   blur fades out at the edges of what it blurs, and the dock is only 17 px
+   from the screen's sides: the layer is scaled up from the dock's top middle
+   so those faded edges fall well outside the dock (the picture behind moves
+   a little, unseen once blurred). Then it is cut to the dock: clip-path comes
+   after the filter, in the layer's own unscaled measures - the dock's inner
+   box divided by the 1.25 scale. The dock's height is fixed for that.
+
+   ::after is the white tint over it, and the dock keeps its own border. */
+
+.dock {
+  height: 112px;
+  background: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.dock::before,
+.dock::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.dock::before {
+  left: -18px;
+  bottom: -25px;
+  width: 380px;
+  height: 800px;
+  background-image: var(--home-wall);
+  background-size: cover, auto, auto, auto;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform: scale(1.25);
+  transform-origin: 190px 664px;
+  filter: blur(19.2px) saturate(1.45);
+  clip-path: inset(664.8px 52.4px 47.2px 52.4px round 23.2px);
+}
+
+.dock::after {
+  inset: 0;
+  border-radius: 29px;
+  background: rgba(255, 255, 255, .30);
+}

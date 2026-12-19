@@ -1,0 +1,179 @@
+/* iPhone reference pass, continued from 07-iphone-pass.css (split there at
+   255 lines; imported right after it, so the rules keep their order): the
+   island, status bar, home and lock screens, dock and app screens. */
+
+.dynamic-island {
+  top: 13px;
+  width: 132px;
+  height: 38px;
+  border-radius: 23px;
+  background: #000;
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,.12),
+    0 1px 0 rgba(255,255,255,.12),
+    0 6px 16px rgba(0,0,0,.32);
+}
+
+.dynamic-island::after {
+  right: 19px;
+  top: 12px;
+  width: 13px;
+  height: 13px;
+  background:
+    radial-gradient(circle at 35% 35%, #213b73, #060711 70%);
+}
+
+.status-bar {
+  height: 34px;
+  margin-top: 6px;
+  padding: 0 18px;
+  color: inherit;
+  text-shadow: none;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.home-screen,
+.lock-screen {
+  color: white;
+  background: #171329;
+}
+
+.lock-screen::before,
+.home-screen::before {
+  background-image:
+    var(--lock-wallpaper-image),
+    radial-gradient(ellipse at 24% 18%, rgba(143,117,255,.64), transparent 31%),
+    radial-gradient(ellipse at 84% 76%, rgba(18,167,176,.40), transparent 32%),
+    linear-gradient(130deg, #17122c, #453275 44%, #0d2136 76%, #06070b);
+  background-size: cover, auto, auto, auto;
+  background-position: center, center, center, center;
+}
+
+/* The home wallpaper, as a variable: the dock draws it again, blurred, as
+   its glass (56-dock-glass.css). The bright theme has its own (03). */
+.home-screen {
+  --home-wall:
+    var(--home-wallpaper-image),
+    radial-gradient(ellipse at 24% 18%, rgba(143,117,255,.64), transparent 31%),
+    radial-gradient(ellipse at 84% 76%, rgba(18,167,176,.40), transparent 32%),
+    linear-gradient(130deg, #17122c, #453275 44%, #0d2136 76%, #06070b);
+}
+
+.home-screen::before {
+  background-image: var(--home-wall);
+}
+
+.lock-time {
+  font-size: 82px;
+  font-weight: 820;
+}
+
+.lock-date {
+  color: rgba(255,255,255,.88);
+  font-size: 18px;
+}
+
+.app-grid {
+  gap: 20px 16px;
+  padding: 36px 7px 0;
+}
+
+.dock {
+  left: 17px;
+  right: 17px;
+  bottom: 24px;
+  padding: 12px 11px;
+  border-radius: 30px;
+  background: rgba(255,255,255,.30);
+  border-color: rgba(255,255,255,.28);
+}
+
+.app-icon__glyph {
+  width: 62px;
+  height: 62px;
+  border-radius: 16px;
+  font-size: 13px;
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.36),
+    inset 0 -12px 20px rgba(0,0,0,.14),
+    0 12px 24px rgba(0,0,0,.24);
+}
+
+.app-icon__label {
+  color: white;
+  text-shadow: 0 1px 7px rgba(0,0,0,.48);
+}
+
+.app-screen {
+  --text: var(--ios-text);
+  --muted: var(--ios-muted);
+  --panel: rgba(120,120,128,.16);
+  --panel-strong: rgba(120,120,128,.22);
+  --hairline: var(--ios-line);
+  background: var(--ios-bg);
+  color: var(--ios-text);
+}
+
+.app-screen::before {
+  background: var(--ios-bg);
+}
+
+.app-screen[data-app="darkchat"] {
+  --text: #f5f5f7;
+  --muted: rgba(235,235,245,.55);
+  --panel: rgba(28,28,30,.86);
+  --panel-strong: rgba(44,44,46,.88);
+  --hairline: rgba(84,84,88,.36);
+  background: #000;
+  color: #f5f5f7;
+}
+
+.app-screen[data-app="darkchat"]::before {
+  background: #000;
+}
+
+.app-screen[data-app="calculator"],
+.app-screen[data-app="camera"] {
+  --text: #fff;
+  --muted: rgba(235,235,245,.6);
+  --panel: rgba(255,255,255,.12);
+  --hairline: rgba(255,255,255,.14);
+  background: #000;
+  color: #fff;
+}
+
+.app-screen[data-app="calculator"]::before,
+.app-screen[data-app="camera"]::before {
+  background: #000;
+}
+
+.app-screen[data-app="calculator"] .app-title,
+.app-screen[data-app="camera"] .app-title {
+  color: #fff;
+}
+
+.app-screen[data-app="calculator"] .back-btn,
+.app-screen[data-app="camera"] .back-btn {
+  color: var(--orange);
+}
+
+.app-screen[data-app="calls-active"]::before,
+.app-screen[data-app="phone"].calling::before {
+  background:
+    radial-gradient(ellipse at 50% 18%, rgba(100,85,153,.82), transparent 39%),
+    radial-gradient(ellipse at 60% 86%, rgba(13,39,65,.72), transparent 42%),
+    linear-gradient(150deg, #141027, #2d214d 46%, #070913);
+}
+
+.app-header {
+  height: 67px; /* 7px under the island (08/11); .app-content follows */
+  padding-top: 41px;
+  grid-template-columns: 46px 1fr 46px;
+}
+
+.app-title {
+  font-size: 14px;
+  font-weight: 800;
+}
+

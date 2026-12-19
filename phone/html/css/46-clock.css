@@ -1,0 +1,159 @@
+/* Clock (apps/clock*). Orange like the system app: a dark orange for text and
+   icons on the light app screen, tinted fills behind the round buttons. */
+
+.app-screen[data-app="clock"] {
+  --clock-accent: #b84d00;
+  --clock-go: #0a7a2f;
+  --clock-go-soft: rgba(52, 199, 89, .2);
+  --clock-stop: #c2161b;
+  --clock-stop-soft: rgba(255, 59, 48, .16);
+  --clock-pause: #9a5300;
+  --clock-pause-soft: rgba(255, 159, 10, .2);
+  --clock-on-accent: #fff;
+}
+
+/* Dark appearance: iOS's bright orange, green and red read on black. */
+.theme-dark .app-screen[data-app="clock"] {
+  --clock-accent: #ff9f0a;
+  --clock-go: #30d158;
+  --clock-go-soft: rgba(48, 209, 88, .2);
+  --clock-stop: #ff453a;
+  --clock-stop-soft: rgba(255, 69, 58, .2);
+  --clock-pause: #ffb340;
+  --clock-pause-soft: rgba(255, 159, 10, .22);
+  /* White does not read on the bright orange: dark glyphs, as iOS does. */
+  --clock-on-accent: #1c1c1e;
+}
+
+.glyph-clock { background: #000; }
+.clock-app { gap: 10px; }
+
+.clock-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* --- The tab bar ------------------------------------------------------------ */
+/* The Phone app's bar: across the whole bottom of the screen, blurred, the
+   page scrolling behind it. Stuck to the bottom of the scrolling content, it
+   stood inside the content's margins and 34px above the bottom (08/11). It is
+   placed against the screen, so the content stops being its frame - and the
+   screen's backdrop goes under the content, as in the Phone app
+   (08-iphone-pass-2.css). */
+.app-screen[data-app="clock"] .app-content { position: static; }
+.app-screen[data-app="clock"] { isolation: isolate; }
+.app-screen[data-app="clock"]::before,
+.app-screen[data-app="clock"]::after { z-index: -1; }
+.clock-app { padding-bottom: 82px; }
+
+.clock-tabs {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  height: 82px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: start;
+  padding: 8px 14px 19px;
+  border-top: 1px solid var(--ios-line);
+  background: var(--ios-bar);
+  backdrop-filter: blur(22px) saturate(1.25);
+}
+
+.clock-tab {
+  min-height: 48px;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 3px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 10px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.clock-tab svg { width: 24px; height: 24px; }
+.clock-tab[aria-current="page"] { color: var(--clock-accent); }
+.clock-tab:focus-visible { outline: 2px solid var(--clock-accent); outline-offset: -2px; border-radius: 10px; }
+.clock-app .clock-add { background: var(--clock-accent); color: var(--clock-on-accent); }
+
+/* --- Alarmes ---------------------------------------------------------------- */
+
+.clock-alarm { gap: 8px; }
+
+.clock-alarm__main {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.clock-alarm__main strong {
+  font-size: 40px;
+  font-weight: 300;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock-alarm__main small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.clock-alarm.is-off .clock-alarm__main strong { color: var(--muted); }
+.clock-field { display: grid; gap: 6px; margin-bottom: 12px; }
+.clock-field > span { color: var(--muted); font-size: 13px; font-weight: 650; }
+
+.clock-time-input {
+  width: 100%;
+  min-height: 64px;
+  border: 0;
+  border-radius: 14px;
+  background: rgba(118, 118, 128, .14);
+  color: var(--text);
+  text-align: center;
+  font: inherit;
+  font-size: 40px;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+
+.clock-day {
+  aspect-ratio: 1;
+  min-height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(118, 118, 128, .16);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.clock-day[aria-pressed="true"] { background: var(--clock-accent); color: var(--clock-on-accent); }
+
+.clock-error {
+  min-height: 16px;
+  margin: 0;
+  color: var(--clock-stop);
+  font-size: 13px;
+}

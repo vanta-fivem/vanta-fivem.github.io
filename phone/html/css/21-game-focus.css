@@ -1,0 +1,60 @@
+/* Handing the mouse back to the game. The phone stays on screen but reads as
+   inactive, and a hint says how to get the cursor back. */
+.focus-hint {
+  position: absolute;
+  /* Beside the phone, not above it: at 1080p the phone already reaches within
+     a few pixels of the top of the screen. */
+  right: calc(38px + (var(--phone-w) + 16px) * var(--phone-scale, 1) + 20px);
+  bottom: 64px;
+  max-width: 280px;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(8, 9, 12, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 160ms ease, transform 160ms ease;
+  z-index: 21;
+}
+
+body.mouse-free .focus-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+body.mouse-free .phone {
+  filter: saturate(0.72) brightness(0.78);
+}
+
+/* Out of frame while screenshot-basic grabs the game window. */
+body.capturing .phone,
+body.capturing .focus-hint {
+  opacity: 0;
+}
+
+/* Notifications are drawn inside the phone now: 42-notifications.css. */
+
+/* Both end on the phone's own size (02-phone-frame.css), so nothing jumps
+   when the animation lets go of it. */
+@keyframes phone-in {
+  from { transform: translateY(34px) scale(calc(var(--phone-scale, 1) * .96)); opacity: 0; }
+  to { transform: translateY(0) scale(var(--phone-scale, 1)); opacity: 1; }
+}
+
+@keyframes phone-out {
+  from { transform: translateY(0) scale(var(--phone-scale, 1)); opacity: 1; }
+  to { transform: translateY(34px) scale(calc(var(--phone-scale, 1) * .96)); opacity: 0; }
+}
+
+@keyframes app-pop {
+  from { transform: translateY(12px) scale(.88); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+

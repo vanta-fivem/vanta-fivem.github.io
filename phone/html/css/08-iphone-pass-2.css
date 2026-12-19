@@ -1,0 +1,249 @@
+.back-btn {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  box-shadow: none;
+  color: var(--blue);
+  font-size: 19px;
+  border-radius: 50%;
+  transition: background .12s ease;
+  /* 44px to press, in a 26px header row: the row grew to fit it and pushed the
+     arrow and the title down onto the app (08/11). Out of the row's height,
+     it no longer does; the arrow sits level with the title. */
+  margin-block: -9px;
+}
+
+.back-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.back-btn:active {
+  background: rgba(120,120,128,.18);
+}
+
+/* The view has a back of its own (renderView, nav.js): the header's goes. Its
+   place stays, so the title does not slide off centre. */
+.app-screen.has-view-back #backHome { visibility: hidden; }
+
+/* The other way round in a conversation: the header's blue arrow stays, like
+   in every other app, and does what the grey round one did (main/09-input.js).
+   The round one keeps its place, so the name stays centred. */
+.app-screen [data-header-back] { visibility: hidden; }
+
+/* 12px on top: room between the header's arrow and the app's first block. */
+.app-content {
+  height: calc(100% - 77px); /* the header (67px) and 10px */
+  padding: 12px 2px 34px;
+}
+
+.input,
+.textarea,
+.select {
+  border: 0;
+  border-radius: 12px;
+  background: rgba(118,118,128,.14);
+  color: var(--text);
+  box-shadow: none;
+}
+
+.ios-app {
+  color: var(--text);
+}
+
+.ios-large-title {
+  font-size: 33px;
+  color: var(--text);
+  padding: 4px 4px 1px;
+}
+
+.ios-search {
+  min-height: 38px;
+  background: rgba(118,118,128,.16);
+  color: var(--text);
+  font-size: 15px;
+}
+
+.ios-list {
+  background: var(--ios-card);
+  border: 0;
+  border-radius: 15px;
+  box-shadow: none;
+}
+
+.ios-row {
+  min-height: 63px;
+  border-bottom-color: var(--ios-line);
+  color: var(--text);
+}
+
+.ios-empty {
+  color: var(--muted);
+}
+
+.ios-sheet {
+  background: var(--ios-sheet);
+  color: var(--ios-text);
+  box-shadow: 0 -4px 40px rgba(0,0,0,.18), 0 28px 70px rgba(0,0,0,.16);
+}
+
+.ios-sheet .muted {
+  color: var(--ios-muted);
+}
+
+.contact-avatar {
+  background:
+    radial-gradient(circle at 35% 30%, #efeff4, #a7a7ad 62%, #8e8e93);
+  color: white;
+}
+
+.contact-avatar.large {
+  background:
+    radial-gradient(circle at 35% 25%, #efeff4, #b8b8be 64%, #8e8e93);
+}
+
+.bubble {
+  background: var(--ios-fill-strong);
+  color: var(--ios-text);
+  box-shadow: none;
+  font-size: 16px;
+}
+
+.bubble.me {
+  background: #0a84ff;
+  color: #fff;
+}
+
+/* The bar sits on the bottom of the app screen, which does not scroll. Placed
+   against the scrolling content (made relative by `.screen > *`), it rode up
+   with a long Recents list. The Phone app's sheets stay in view the same way;
+   the call screen has a frame of its own. */
+.app-screen[data-app="phone"] .app-content {
+  position: static;
+}
+
+/* Static, the content no longer stood above the screen's backdrop
+   (`.screen::before`, z-index 0): the app showed empty and taps landed on the
+   backdrop. The backdrop goes under the content instead, inside the screen. */
+.app-screen[data-app="phone"] { isolation: isolate; }
+.app-screen[data-app="phone"]::before,
+.app-screen[data-app="phone"]::after { z-index: -1; }
+
+.phone-ios-tabbar,
+.social-tabbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 82px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: start;
+  padding: 8px 14px 19px;
+  background: var(--ios-bar);
+  border-top: 1px solid var(--ios-line);
+  backdrop-filter: blur(22px) saturate(1.25);
+}
+
+.phone-ios-tabbar button,
+.social-tabbar button {
+  border: 0;
+  background: transparent;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  color: #8e8e93;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.phone-ios-tabbar strong,
+.social-tabbar strong {
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 11px;
+  color: currentColor;
+}
+
+.phone-ios-tabbar button.active,
+.social-tabbar button.active {
+  color: var(--ios-blue);
+}
+
+.phone-ios-tabbar strong svg,
+.social-tabbar strong svg {
+  width: 19px;
+  height: 19px;
+}
+
+.phone-app,
+.messages-app,
+.contacts-app {
+  padding-bottom: 82px;
+}
+
+.phone-page {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contacts-index {
+  position: absolute;
+  right: 2px;
+  top: 168px;
+  bottom: 96px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  z-index: 2;
+}
+
+.contacts-index button {
+  border: 0;
+  background: transparent;
+  width: 22px;
+  padding: 1.5px 0;
+  color: var(--ios-blue);
+  font-size: 10px;
+  font-weight: 750;
+  line-height: 1.1;
+  cursor: pointer;
+}
+
+.contacts-index button.dim {
+  color: var(--ios-faint);
+}
+
+.ios-list-section {
+  padding: 7px 14px 4px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--muted);
+  background: rgba(118,118,128,.1);
+}
+
+.dial-display {
+  min-height: 70px;
+  color: var(--ios-text);
+  font-size: 34px;
+}
+
+.phone-keypad {
+  gap: 14px 25px;
+  padding: 12px 31px;
+}
+
+.phone-keypad button {
+  background: var(--ios-fill-strong);
+  color: var(--ios-text);
+  font-size: 29px;
+}
+

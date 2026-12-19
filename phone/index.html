@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vanta Phone — Live demo</title>
+  <meta name="description" content="Try Vanta Phone, the complete phone for FiveM roleplay servers, right in your browser.">
+  <meta name="theme-color" content="#0c0b12">
+  <link rel="icon" href="vanta-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <a class="skip" href="#phone" data-t="skip">Skip to the phone</a>
+
+  <header class="top">
+    <a class="brand" href="./" aria-label="Vanta Phone">
+      <img src="vanta-icon.svg" alt="" width="36" height="36">
+      <span>Vanta Phone</span>
+    </a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow" data-t="eyebrow">Live demo</p>
+      <h1 id="title" data-t="title">Try Vanta Phone in your browser</h1>
+      <p class="lead" data-t="lead">The same interface your players get in game, filled with demo data. Click around: every app opens.</p>
+
+      <ol class="steps">
+        <li data-t="step1">Click the lock screen to unlock the phone.</li>
+        <li data-t="step2">Open any app: write a message, like a post, take a photo.</li>
+        <li data-t="step3">Get more apps from the Store, change the colour in Settings.</li>
+      </ol>
+
+      <div class="actions">
+        <a class="btn btn--primary" href="https://vanta-shop.tebex.store/" rel="noopener" data-t="buy">Get it on Tebex</a>
+        <a class="btn btn--ghost" href="https://discord.gg/QAfJHqagBj" rel="noopener" data-t="discord">Join the Discord</a>
+      </div>
+
+      <ul class="chips" aria-label="Compatible frameworks">
+        <li>ESX</li><li>QBCore</li><li>Qbox</li><li>Standalone</li>
+      </ul>
+
+      <p class="note" data-t="note">Demo data only: nothing is saved or sent. Real calls, voice and the in-game camera need the game.</p>
+    </section>
+
+    <section class="stage" aria-label="Phone">
+      <div class="glow" aria-hidden="true"></div>
+      <iframe id="phone" class="phone-frame" title="Vanta Phone, interactive demo" src="html/index.html?lang=en"></iframe>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p data-t="foot">Vanta Phone is a FiveM resource. Not affiliated with Rockstar Games or Cfx.re.</p>
+  </footer>
+
+  <script src="demo.js"></script>
+</body>
+</html>

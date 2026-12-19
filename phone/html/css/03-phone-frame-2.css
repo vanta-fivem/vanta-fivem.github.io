@@ -1,0 +1,180 @@
+.lock-screen::before {
+  background-image:
+    var(--lock-wallpaper-image),
+    radial-gradient(ellipse at 16% 10%, rgba(255, 176, 76, 0.54), transparent 30%),
+    radial-gradient(ellipse at 78% 18%, rgba(63, 148, 255, 0.42), transparent 33%),
+    linear-gradient(150deg, transparent 18%, rgba(191, 51, 111, 0.38) 42%, transparent 62%),
+    linear-gradient(25deg, rgba(11, 17, 36, 0.2), rgba(244, 126, 61, 0.18));
+  background-size: cover, auto, auto, auto, auto;
+  background-position: center, center, center, center, center;
+}
+
+.home-screen::before {
+  background-image:
+    var(--home-wallpaper-image),
+    radial-gradient(ellipse at 16% 10%, rgba(255, 176, 76, 0.54), transparent 30%),
+    radial-gradient(ellipse at 78% 18%, rgba(63, 148, 255, 0.42), transparent 33%),
+    linear-gradient(150deg, transparent 18%, rgba(191, 51, 111, 0.38) 42%, transparent 62%),
+    linear-gradient(25deg, rgba(11, 17, 36, 0.2), rgba(244, 126, 61, 0.18));
+  background-size: cover, auto, auto, auto, auto;
+  background-position: center, center, center, center, center;
+}
+
+.theme-light .lock-screen::before {
+  background-image:
+    var(--lock-wallpaper-image),
+    radial-gradient(ellipse at 18% 8%, rgba(255, 190, 94, 0.78), transparent 28%),
+    radial-gradient(ellipse at 80% 20%, rgba(76, 154, 255, 0.40), transparent 35%),
+    linear-gradient(155deg, rgba(255,255,255,.2), rgba(243, 95, 132, .26) 48%, rgba(255,255,255,.18));
+  background-size: cover, auto, auto, auto;
+  background-position: center, center, center, center;
+}
+
+.theme-light .home-screen {
+  --home-wall:
+    var(--home-wallpaper-image),
+    radial-gradient(ellipse at 18% 8%, rgba(255, 190, 94, 0.78), transparent 28%),
+    radial-gradient(ellipse at 80% 20%, rgba(76, 154, 255, 0.40), transparent 35%),
+    linear-gradient(155deg, rgba(255,255,255,.2), rgba(243, 95, 132, .26) 48%, rgba(255,255,255,.18));
+}
+
+.home-screen {
+  padding-bottom: 96px;
+}
+
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 19px 12px;
+  padding: 28px 5px 0;
+}
+
+.dock {
+  position: absolute;
+  left: 17px;
+  right: 17px;
+  bottom: 22px;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  padding: 12px;
+  border-radius: 31px;
+  background: rgba(255,255,255,.22);
+  border: 1px solid rgba(255,255,255,.20);
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.22),
+    0 18px 42px rgba(0,0,0,.22);
+  backdrop-filter: blur(24px) saturate(1.35);
+}
+
+.page-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 104px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+}
+
+.page-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.38);
+}
+
+.page-dots span:first-child {
+  background: rgba(255,255,255,.88);
+}
+
+.app-icon {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0;
+  text-shadow: 0 1px 9px rgba(0,0,0,.44);
+  cursor: pointer;
+  animation: app-pop 300ms cubic-bezier(.18, .9, .24, 1.1) both;
+  animation-delay: calc(var(--app-index) * 22ms);
+}
+
+.app-icon:active {
+  transform: scale(.92);
+}
+
+.app-icon__glyph {
+  width: 58px;
+  height: 58px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 850;
+  font-size: 15px;
+  letter-spacing: 0;
+  line-height: 1;
+  background: linear-gradient(145deg, #1888ff, #31d1ff);
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.34),
+    inset 0 -10px 18px rgba(0,0,0,.14),
+    0 10px 18px rgba(0,0,0,.24);
+  overflow: hidden;
+  position: relative;
+}
+
+.app-icon__glyph::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(150deg, rgba(255,255,255,.34), transparent 34%);
+}
+
+.app-icon__glyph span {
+  position: relative;
+  z-index: 1;
+}
+
+.app-icon__glyph svg {
+  position: relative;
+  z-index: 1;
+  width: 30px;
+  height: 30px;
+  color: #fff;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,.18));
+}
+
+.glyph-terminal svg { color: #38f27a; }
+
+.app-icon__label {
+  max-width: 70px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.glyph-bank { background: linear-gradient(145deg, #16b35f, #77e86e); }
+.glyph-messages { background: linear-gradient(145deg, #16c45f, #97ef35); }
+.glyph-phone { background: linear-gradient(145deg, #11ae51, #39e37d); }
+.glyph-settings { background: linear-gradient(145deg, #707784, #d5dae3); }
+.glyph-flux { background: #000; }
+.glyph-heart { background: linear-gradient(145deg, #ff2d55, #ff8a2a); }
+.glyph-terminal { background: #050505; color: #38f27a; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.glyph-calculator { background: linear-gradient(145deg, #111, #424242); }
+.glyph-map { background: linear-gradient(145deg, #3ad29f, #2d7dff); }
+.glyph-camera { background: linear-gradient(145deg, #596272, #f5f7fb); color: #101216; }
+.glyph-photos { background: conic-gradient(from 20deg, #ff453a, #ffcc00, #34c759, #64d2ff, #bf5af2, #ff453a); }
+.glyph-car { background: linear-gradient(145deg, #ff9f0a, #ff453a); }
+.glyph-briefcase { background: linear-gradient(145deg, #8e8e93, #4b5563); }
+.glyph-home { background: linear-gradient(145deg, #a56eff, #64d2ff); }
+.glyph-garage { background: linear-gradient(145deg, #5e5ce6, #0a84ff); }
+.glyph-appstore { background: linear-gradient(145deg, #0a84ff, #64d2ff); }
+

@@ -1,0 +1,123 @@
+/* --- Camera -------------------------------------------------------------- */
+
+/* The camera app turns the phone's screen into a real screen: a live image of
+   the framed area, refreshed from repeated captures. The engine will not hand
+   the browser a view of the world, so this is the only preview available - and
+   it works only because the framed area sits beside the phone, never under it.
+   A capture contains the phone; the crop kept from it does not. */
+body.camera-live .screen,
+body.camera-live .app-screen {
+  padding: 0;
+}
+
+body.camera-live .app-screen > *:not(.camview) { display: none; }
+
+body.camera-live .focus-hint { opacity: 0; }
+
+/* Turning the phone swaps the frame's dimensions and nothing else. It keeps
+   the corner it always sits in, and nothing outside it moves. */
+body.camera-landscape .phone {
+  --phone-w: 812px;
+  --phone-h: 392px;
+  border-radius: 40px;
+}
+
+.camview {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--screen-radius);
+  overflow: hidden;
+  background: #08090d;
+}
+
+.camview__stage {
+  position: absolute;
+  inset: 68px 0 146px;
+  display: grid;
+  place-items: center;
+  padding: 0 10px;
+}
+
+body.camera-landscape .camview__stage {
+  inset: 56px 0 84px;
+}
+
+.camview__live {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  max-width: 100%;
+  max-height: 100%;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #101218;
+  background-repeat: no-repeat;
+  display: grid;
+  place-items: center;
+}
+
+/* Portrait is limited by the screen's width, landscape by its height. Driving
+   the box from the wrong side lets max-height flatten it and aspect-ratio lose,
+   and a box that is not the photo's shape frames a different picture than the
+   one it takes. */
+body.camera-landscape .camview__live {
+  aspect-ratio: 16 / 9;
+  width: auto;
+  height: 100%;
+}
+
+/* The shader draws only the framed part, into a canvas sized to this box in
+   real pixels - so it just fills the box. No transform and no offset: any CSS
+   scaling here would be a second resample on top of the shader's one. */
+.camview__stream {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.camview__live.streaming .camview__stream { opacity: 1; }
+
+.camview__wait {
+  position: relative;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .3px;
+  color: rgba(255, 255, 255, .34);
+  animation: cam-wait 1.4s ease-in-out infinite;
+}
+
+@keyframes cam-wait {
+  50% { opacity: .45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .camview__wait { animation: none; }
+  .camview__stream { transition: none; }
+}
+
+.camview__live.has-frame .camview__wait { display: none; }
+
+/* Rule of thirds. It lives inside the frame so it lines up with the picture in
+   both formats instead of tracking the screen's edges. */
+.camview__grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+  background:
+    linear-gradient(rgba(255, 255, 255, .22), rgba(255, 255, 255, .22)) 33.333% 0 / 1px 100% no-repeat,
+    linear-gradient(rgba(255, 255, 255, .22), rgba(255, 255, 255, .22)) 66.666% 0 / 1px 100% no-repeat,
+    linear-gradient(rgba(255, 255, 255, .22), rgba(255, 255, 255, .22)) 0 33.333% / 100% 1px no-repeat,
+    linear-gradient(rgba(255, 255, 255, .22), rgba(255, 255, 255, .22)) 0 66.666% / 100% 1px no-repeat;
+}
+
+
+.camview.no-grid .camview__grid { opacity: 0; }
+
+.camview__corner { display: none; }
+
+/* The controls over it, top and bottom: css/59-camera-controls.css. */

@@ -1,0 +1,223 @@
+/* --- Ember: chips, match screen, Explorer, Likes, Messages, conversation ------- */
+
+.sk-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.sk-chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--sk-line);
+  color: var(--sk-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sk-chip.is-common { border-color: var(--sk-pink); color: var(--sk-pink); }
+
+.sk-profile__safety { padding-top: 12px; border-top: 1px solid var(--sk-line); display: grid; justify-items: center; }
+
+.sk-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--sk-muted);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.sk-link .i { width: 18px; height: 18px; }
+
+/* --- C'est un match ! ------------------------------------------------------------ */
+
+.sk-match { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; overflow: hidden; }
+
+.sk-match__bg {
+  position: absolute;
+  inset: -24px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(16px) brightness(.42);
+}
+
+.sk-match__content {
+  position: relative;
+  width: 100%;
+  padding: 0 26px;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.sk-match__title { margin: 0; font-size: 26px; font-weight: 800; font-style: italic; line-height: 1; }
+
+.sk-match__title span {
+  display: block;
+  padding: 4px 8px;
+  font-size: 60px;
+  letter-spacing: -.04em;
+  background: var(--sk-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transform: rotate(-5deg);
+}
+
+.sk-layer--match.is-in .sk-match__title { animation: sk-pop .55s cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes sk-pop { from { transform: scale(.4); opacity: 0; } }
+
+.sk-match__content p { margin: 0; font-weight: 600; }
+.sk-match__pair { display: flex; margin: 8px 0; }
+.sk-match__pair .sk-avatar + .sk-avatar { margin-left: -18px; }
+.sk-match__send { width: 100%; display: flex; gap: 8px; margin-top: 10px; }
+
+.sk-match__send input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .95);
+  color: #21262e;
+  font: inherit;
+}
+
+.sk-match__go { padding: 0 18px; border-radius: 999px; background: var(--sk-grad); color: #fff; font-weight: 800; }
+.sk-match__keep { min-height: 44px; padding: 0 12px; font-weight: 700; opacity: .9; }
+
+/* --- Explorer and Likes --------------------------------------------------------------- */
+
+.sk-title { margin: 4px 0 2px; font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
+.sk-sub { margin: 0 0 16px; color: var(--sk-muted); font-size: 14px; }
+.sk-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.sk-tile {
+  position: relative;
+  height: 200px;
+  padding: 12px;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 2px;
+  background: linear-gradient(160deg, var(--tile-a), var(--tile-b));
+  color: #fff;
+  transition: transform .12s ease;
+}
+
+.sk-tile:first-child { grid-column: 1 / -1; height: 168px; }
+.sk-tile:active { transform: scale(.98); }
+.sk-tile__img { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: .5; mix-blend-mode: luminosity; }
+.sk-tile__shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .55), transparent 65%); }
+.sk-tile strong, .sk-tile small { position: relative; }
+.sk-tile strong { font-size: 18px; font-weight: 800; line-height: 1.15; }
+.sk-tile small { font-size: 12.5px; opacity: .92; }
+
+.sk-tile__count {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, .35);
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.sk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.sk-like { position: relative; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; color: #fff; }
+.sk-like::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .7), transparent 50%); }
+
+.sk-like__img {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background-size: cover;
+  background-position: center;
+  font-size: 48px;
+  font-weight: 800;
+}
+
+.sk-like__name {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.sk-like__name b { font-weight: 400; }
+.sk-like__name .i { width: 16px; height: 16px; }
+
+.sk-like__super {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #d77bff;
+}
+
+.sk-like__super .i { width: 16px; height: 16px; fill: #fff; }
+
+/* --- Messages ----------------------------------------------------------------------- */
+
+.sk-section { margin: 14px 0 10px; font-size: 16px; font-weight: 800; color: var(--sk-pink); }
+
+.sk-fresh {
+  display: flex;
+  gap: 12px;
+  margin: 0 -16px;
+  padding: 0 16px 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.sk-fresh__item { flex-shrink: 0; width: 82px; display: grid; justify-items: center; gap: 6px; }
+
+.sk-fresh__pic {
+  position: relative;
+  width: 82px;
+  height: 108px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.sk-fresh__pic.is-new::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: calc(50% - 7px);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--sk-pink);
+  box-shadow: 0 0 0 3px var(--sk-bg);
+}
+
+.sk-fresh__name { max-width: 82px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 700; }
+.sk-fresh__likes .sk-fresh__pic { background: var(--sk-grad); align-content: center; gap: 2px; }
+.sk-fresh__likes .i { width: 26px; height: 26px; fill: #fff; }
+.sk-fresh__count { font-size: 24px; line-height: 1; }
+.sk-fresh__none { margin: 4px 0; color: var(--sk-muted); font-size: 14px; }

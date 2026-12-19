@@ -1,0 +1,161 @@
+/* --- Contacts: a contact's card, a full page (apps/contacts/04-card.js) ---
+   The list and the card take turns in .contacts-holder (renderView). */
+
+/* What .ios-app gave the list when it was laid straight in the app. */
+.contacts-list-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* The A-Z index belongs to the list: it sits beside the holder, so it goes
+   while a card is shown. */
+.contacts-app.is-card .contacts-index { display: none; }
+
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0 4px;
+  color: var(--ios-text);
+}
+
+.contact-card__bar {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: -6px 0 -8px;
+}
+
+.contact-card__back,
+.contact-card__edit {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  border: 0;
+  background: none;
+  color: var(--ios-blue);
+  font: inherit;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.contact-card__back { padding: 0 8px 0 0; margin-left: -6px; }
+.contact-card__edit { padding: 0 2px 0 8px; }
+.contact-card__back svg { width: 24px; height: 24px; }
+
+.contact-card__back:active,
+.contact-card__edit:active { opacity: .55; }
+
+.contact-card__head { text-align: center; }
+
+.contact-card .contact-avatar.large {
+  width: 104px;
+  height: 104px;
+  margin: 0 auto 10px;
+  font-size: 40px;
+  font-weight: 600;
+}
+
+.contact-card__head h2 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  overflow-wrap: anywhere;
+}
+
+.contact-card__number {
+  margin-top: 3px;
+  color: var(--ios-muted);
+  font-size: 15px;
+}
+
+.contact-card__actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.contact-card__action {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  min-height: 72px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ios-blue);
+  font: inherit;
+  cursor: pointer;
+}
+
+.contact-card__icon {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ios-card);
+  box-shadow: 0 1px 2px var(--ios-shadow);
+  transition: transform .12s ease;
+}
+
+.contact-card__icon svg { width: 22px; height: 22px; }
+.contact-card__action small { font-size: 11px; font-weight: 600; }
+.contact-card__action:active .contact-card__icon { transform: scale(.94); background: var(--ios-fill-strong); }
+
+.contact-card__group {
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--ios-card);
+}
+
+.contact-card__row {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--ios-text);
+  font: inherit;
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.contact-card__row:active { background: var(--ios-fill); }
+.contact-card__row > svg { width: 19px; height: 19px; color: var(--ios-blue); }
+
+.contact-card__field {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.contact-card__field small { font-size: 13px; font-weight: 400; color: var(--ios-text); }
+.contact-card__field strong { font-size: 16px; font-weight: 400; color: var(--ios-blue); }
+
+.contact-card__favorite { color: var(--ios-blue); }
+.contact-card__favorite > svg { color: #ffcc00; }
+.contact-card__row.is-danger { color: var(--ios-bad); }
+
+.contact-card__back:focus-visible,
+.contact-card__edit:focus-visible,
+.contact-card__action:focus-visible,
+.contact-card__row:focus-visible {
+  outline: 2px solid var(--ios-blue);
+  outline-offset: -2px;
+  border-radius: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-card__icon { transition: none; }
+}

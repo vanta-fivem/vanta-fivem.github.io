@@ -1,0 +1,126 @@
+/* --- Group conversations in Messages (apps/messages/06-group.js, 07-group-info.js)
+   The group's avatar, its title in the conversation (tapped for its page),
+   its page, and the contact picker for a new message or a new member. */
+
+/* People, on the grey of iOS's group avatars. */
+.contact-avatar.group-avatar {
+  background: linear-gradient(180deg, #a5abb7, #858b97);
+  color: #fff;
+}
+
+.contact-avatar.group-avatar .i { width: 58%; height: 58%; }
+
+/* The title is the way to the group's page, as on an iPhone. */
+.group-header__title {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  border: 0;
+  padding: 2px 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.group-header__title strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.group-header__title small { color: var(--ios-muted); font-size: 11px; }
+.group-header__title:active { opacity: .55; }
+.group-header__spacer { width: 40px; }
+
+/* --- The group's page --------------------------------------------------------- */
+.group-info { padding-bottom: 24px; }
+
+.group-info__back {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  margin-left: -6px;
+  padding: 0 8px 0 0;
+  border: 0;
+  background: none;
+  color: var(--ios-blue);
+  font: inherit;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.group-info__back svg { width: 24px; height: 24px; }
+.group-info__back:active { opacity: .55; }
+
+.group-info__head {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin: 4px 0 20px;
+  text-align: center;
+}
+
+.group-info__head .contact-avatar.large { width: 84px; height: 84px; min-width: 84px; }
+.group-info__head strong { font-size: 22px; font-weight: 700; padding: 0 16px; }
+.group-info__head small { color: var(--ios-muted); font-size: 13px; }
+
+.group-info__name { display: grid; gap: 4px; }
+.group-info__name small { color: var(--ios-muted); font-size: 12px; }
+.group-info__name .input { margin: 0; }
+
+.group-info__section {
+  margin: 18px 16px 6px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  color: var(--ios-muted);
+}
+
+.group-info__action {
+  width: 100%;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.group-info__action strong { color: var(--ios-blue); font-weight: 500; }
+.group-info__action.is-danger strong { color: var(--ios-bad); }
+.group-info__action:active { background: var(--ios-fill); }
+
+/* --- The contact picker ------------------------------------------------------- */
+.pick-contacts {
+  display: flex;
+  flex-direction: column;
+  max-height: 78%;
+}
+
+.pick-contacts__head {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  margin: 2px 0 12px;
+}
+
+.pick-contacts__head strong { font-size: 16px; }
+
+.pick-contacts__cancel,
+.pick-contacts__done {
+  border: 0;
+  background: none;
+  color: var(--ios-blue);
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.pick-contacts__cancel { justify-self: start; }
+.pick-contacts__done { justify-self: end; font-weight: 650; }
+.pick-contacts .input { margin: 0 0 12px; }
+.pick-contacts__list { overflow-y: auto; margin: 0; }
+.pick-contacts__list .ios-row { cursor: pointer; }
+.pick-contacts__list input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--ios-blue); }

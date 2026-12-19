@@ -1,0 +1,136 @@
+/* Voicemail: a dot until opened, the message unfolding in place. */
+.voicemail-item.is-open {
+  background: rgba(118, 118, 128, .08);
+}
+
+.voicemail-row {
+  min-height: 62px;
+}
+
+.voicemail-dot {
+  width: 9px;
+  height: 9px;
+  min-width: 9px;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.voicemail-item.is-new .voicemail-dot {
+  background: var(--blue);
+}
+
+.voicemail-item.is-new strong {
+  font-weight: 750;
+}
+
+.voicemail-body {
+  padding: 2px 14px 14px 32px;
+}
+
+.voicemail-body p {
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.voicemail-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.voicemail-actions .ios-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+}
+
+.voicemail-actions .i {
+  width: 16px;
+  height: 16px;
+}
+
+/* Leaving a message once a call went unanswered. */
+.call-voicemail {
+  display: grid;
+  gap: 8px;
+  width: min(100%, 260px);
+  margin: 22px auto 0;
+}
+
+.call-voicemail__go,
+.call-voicemail__close {
+  min-height: 48px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.call-voicemail__go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #fff;
+  color: #1c1c1e;
+}
+
+.call-voicemail__go .i {
+  width: 20px;
+  height: 20px;
+}
+
+.call-voicemail__close {
+  background: rgba(255, 255, 255, .16);
+  color: #fff;
+}
+
+.call-overlay__hint {
+  color: rgba(255, 255, 255, .66);
+  font-size: 13px;
+}
+
+.call-voicemail__text {
+  min-height: 140px;
+  resize: none;
+  background: rgba(255, 255, 255, .1);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, .18);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+/* Unread conversations: bold, with the blue dot in the margin. */
+.thread-row {
+  position: relative;
+  padding-left: 22px;
+}
+
+.thread-dot {
+  position: absolute;
+  left: 7px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin-top: -4.5px;
+  border-radius: 50%;
+}
+
+.thread-row.is-unread .thread-dot {
+  background: var(--blue);
+}
+
+.thread-row.is-unread strong {
+  font-weight: 800;
+}
+
+.thread-row.is-unread .row-preview {
+  color: var(--text);
+}
+

@@ -1,0 +1,86 @@
+.camview__hint {
+  position: absolute;
+  left: 50%;
+  bottom: 154px;
+  transform: translateX(-50%);
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(6, 7, 10, .72);
+  color: rgba(255, 255, 255, .82);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: center;
+  /* Positioned from the centre, so without max-content the usable width is
+     only the half of the screen to the right of it, and the line wraps long
+     before it has to. */
+  width: max-content;
+  max-width: calc(100% - 24px);
+  pointer-events: none;
+}
+
+body.camera-landscape .camview__hint { bottom: 92px; }
+
+/* Only on screen while the zoom is off 1x, the way a phone shows it. */
+.camview__zoom {
+  position: absolute;
+  left: 50%;
+  top: 76px;
+  transform: translateX(-50%);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(6, 7, 10, .72);
+  color: #ffd60a;
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .3px;
+  pointer-events: none;
+}
+
+/* A digital zoom spends resolution. Past 3x the frame is a small enough piece
+   of the screen that it shows, so the readout says so instead of the zoom
+   simply stopping short. */
+.camview__zoom.is-far { color: #ff9f0a; }
+
+body.camera-landscape .camview__zoom { top: 64px; }
+
+.camview__hint b { color: #fff; font-weight: 800; }
+.camview__hint i { font-style: normal; opacity: .45; margin: 0 4px; }
+
+.camview.is-aiming .camview__top,
+.camview.is-aiming .camview__bottom {
+  opacity: .56;
+}
+
+.camview__flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.camview__flash.fire { animation: cam-flash 260ms ease-out; }
+
+/* A photo just taken pops into the corner thumbnail (04-shot.js): it is
+   already in Photos, and the thumbnail opens them. */
+.camview__thumb.just-shot { animation: cam-thumb-pop 260ms var(--ease-nav); }
+
+@keyframes cam-thumb-pop {
+  0% { transform: scale(.55); opacity: .4; }
+  70% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .camview__thumb.just-shot { animation: none; }
+}
+
+/* Out of frame while the shot itself is grabbed. */
+body.capturing .camview { opacity: 0; }
+
+@keyframes cam-flash {
+  from { opacity: .85; }
+  to { opacity: 0; }
+}

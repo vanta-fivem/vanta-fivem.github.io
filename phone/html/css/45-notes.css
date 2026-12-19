@@ -1,0 +1,165 @@
+/* Notes (apps/notes.js). Yellow like the system app: bright behind the
+   pencil, dark for text and icons, which sit on the light app screen where
+   the bright yellow would not read. */
+
+.app-screen[data-app="notes"] {
+  --notes-yellow: #ffd60a;
+  --notes-accent: #8a6500;
+  --notes-accent-soft: rgba(138, 101, 0, .12);
+}
+
+/* Dark appearance: on black the bright yellow reads, the dark one does not. */
+.theme-dark .app-screen[data-app="notes"] {
+  --notes-accent: #ffd60a;
+  --notes-accent-soft: rgba(255, 214, 10, .16);
+}
+
+.glyph-notes { background: linear-gradient(180deg, #ffd84d 0 34%, #fbfbfd 34%); }
+.glyph-notes svg { color: #b58900; filter: none; }
+
+.notes-app {
+  gap: 10px;
+}
+
+.notes-app .notes-new {
+  background: var(--notes-yellow);
+  color: #1c1c1e;
+}
+
+.notes-app .notes-new svg {
+  width: 18px;
+  height: 18px;
+}
+
+.notes-heading {
+  margin: 8px 4px 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.note-row {
+  min-height: 62px;
+}
+
+.note-row time {
+  color: var(--text);
+  font-weight: 650;
+  margin-right: 3px;
+}
+
+.notes-total {
+  min-height: 16px;
+  margin: 4px 0 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* --- The editor ----------------------------------------------------------- */
+
+.notes-editor {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.notes-bar {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.notes-back {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  padding: 0 8px 0 0;
+  border: 0;
+  background: none;
+  color: var(--notes-accent);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.notes-back svg {
+  width: 24px;
+  height: 24px;
+}
+
+.notes-status {
+  flex: 1;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.notes-tool {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--notes-accent);
+  cursor: pointer;
+  transition: background-color .15s ease;
+}
+
+.notes-tool svg {
+  width: 22px;
+  height: 22px;
+}
+
+.notes-tool.is-on {
+  background: var(--notes-accent-soft);
+}
+
+.notes-back:active,
+.notes-tool:active {
+  opacity: .55;
+}
+
+.notes-back:focus-visible,
+.notes-tool:focus-visible {
+  outline: 2px solid var(--notes-accent);
+  outline-offset: 2px;
+}
+
+.notes-date {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.notes-text {
+  flex: 1;
+  width: 100%;
+  min-height: 420px;
+  padding: 6px 2px;
+  border: 0;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: var(--text);
+  caret-color: var(--notes-accent);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.notes-text::placeholder {
+  color: var(--muted);
+}
+
+.notes-left {
+  min-height: 16px;
+  text-align: right;
+  color: var(--muted);
+  font-size: 12px;
+}

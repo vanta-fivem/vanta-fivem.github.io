@@ -1,0 +1,103 @@
+/* --- Navigation transitions (see nav.js) --------------------------------
+   transform/opacity, which run on the compositor and stay smooth inside CEF -
+   and the cut that keeps a moving screen inside the phone. */
+
+:root {
+  --ease-nav: cubic-bezier(.22, 1, .36, 1);
+  --dur-screen: 320ms;
+  --dur-view: 240ms;
+  --dur-sheet: 260ms;
+  /* The home screen leaning in behind an app, and a screen zooming in. */
+  --lean: 1.06;
+}
+
+/* A screen moved or scaled by its transition spilled out of the phone: over
+   the frame and the game, a halo in its colours (08/11). Each is cut to the
+   screen's outline wherever its transition takes it: the cut moves the
+   opposite way, with the same timing. */
+.screen { clip-path: inset(0 0 0 0 round var(--screen-radius)); }
+.screen-anim {
+  transition:
+    transform var(--dur-screen) var(--ease-nav),
+    opacity var(--dur-screen) var(--ease-nav),
+    clip-path var(--dur-screen) var(--ease-nav);
+}
+
+/* Incoming screen starts off to one side; the outgoing one only travels
+   partway and dims, which is what reads as depth rather than a flat swap. */
+.screen-from-right,
+.screen-to-right { transform: translateX(100%); clip-path: inset(0 100% 0 0 round var(--screen-radius)); }
+.screen-from-left,
+.screen-to-left { transform: translateX(-26%); opacity: .55; clip-path: inset(0 0 0 26% round var(--screen-radius)); }
+
+.screen-zoom-in,
+.bubble-behind { transform: scale(var(--lean)); clip-path: inset(calc((1 - 1 / var(--lean)) * 50%) round calc(var(--screen-radius) / var(--lean))); }
+.screen-zoom-in { opacity: 0; }
+.screen-fade-out { transform: translateY(-4%); opacity: 0; clip-path: inset(4% 0 0 0 round var(--screen-radius)); }
+
+.nav-view--anim {
+  transition:
+    transform var(--dur-view) var(--ease-nav),
+    opacity var(--dur-view) var(--ease-nav);
+}
+
+.nav-view--from-right { transform: translateX(22%); opacity: 0; }
+.nav-view--from-left { transform: translateX(-22%); opacity: 0; }
+
+.sheet-anim { transition: transform var(--dur-sheet) var(--ease-nav); }
+/* Under a sheet (.ios-sheet, z-index 8), over everything else of the screen:
+   a tap there closes the sheet (nav.js). Fixed: the screen's filter makes it
+   the box this is laid over. */
+.sheet-backdrop { position: fixed; inset: 0; z-index: 7; }
+.sheet-enter { transform: translateY(104%); }
+
+/* --- An app opening from its icon, closing back into it (nav-bubble.js) ---
+   The one place clip-path animates: it shapes a single screen, and the face
+   carrying the icon's colours moves by transform. Closing is the quicker. */
+
+:root {
+  --ease-bubble: cubic-bezier(.2, .85, .25, 1);
+  --dur-bubble-in: 420ms;
+  --dur-bubble-out: 340ms;
+}
+
+.bubble-in { transition: clip-path var(--dur-bubble-in) var(--ease-bubble); }
+.bubble-out { transition: clip-path var(--dur-bubble-out) var(--ease-bubble); }
+
+/* The home screen behind leans in a little and dims, for depth - cut to the
+   screen as it grows (.bubble-behind, with .screen-zoom-in above). */
+.bubble-home-in { transition: transform var(--dur-bubble-in) var(--ease-bubble), opacity var(--dur-bubble-in) var(--ease-bubble), clip-path var(--dur-bubble-in) var(--ease-bubble); }
+.bubble-home-out { transition: transform var(--dur-bubble-out) var(--ease-bubble), opacity var(--dur-bubble-out) var(--ease-bubble), clip-path var(--dur-bubble-out) var(--ease-bubble); }
+.bubble-behind { opacity: .55; }
+
+/* Over the app, under the dynamic island (z-index 4). */
+.screen > .bubble-face {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  transform-origin: 0 0;
+}
+
+.bubble-in > .bubble-face { transition: transform var(--dur-bubble-in) var(--ease-bubble), opacity 200ms ease 170ms; }
+.bubble-out > .bubble-face { transition: transform var(--dur-bubble-out) var(--ease-bubble), opacity 140ms ease; }
+.screen > .bubble-face.is-gone { opacity: 0; }
+
+/* Back from an app, the icons stay put: popping in again, the one the bubble
+   lands on would still be on its way. */
+.home-screen.is-back .app-icon { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .screen-anim,
+  .nav-view--anim,
+  .sheet-anim,
+  .phone,
+  .app-icon {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Short windows used to get scale(.88) here. The phone is now kept inside the
+   window by applyPhoneScale() (main/09-input.js), whatever size is chosen. */
+

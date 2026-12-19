@@ -1,0 +1,163 @@
+/* --- Photos: a photo on a page of its own (apps/gallery-photo.js) ---
+   The grid and the page take turns in #galleryBody (renderView), the way a
+   contact's card does in Contacts (55-contact-card.css). */
+
+/* The title and the import line belong to the grid. */
+.gallery-app.is-photo > .ios-large-title,
+.gallery-app.is-photo > .import-status { display: none; }
+
+.photo-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0 4px;
+  color: var(--ios-text);
+}
+
+/* Back on the left, when it was taken in the middle, where it is on the right. */
+.photo-page__bar {
+  min-height: 44px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  margin: -6px 0;
+}
+
+.photo-page__back {
+  justify-self: start;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  padding: 0 8px 0 0;
+  margin-left: -6px;
+  border: 0;
+  background: none;
+  color: var(--ios-blue);
+  font: inherit;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.photo-page__back svg { width: 24px; height: 24px; }
+.photo-page__back:active { opacity: .55; }
+
+.photo-page__when { display: grid; justify-items: center; line-height: 1.2; }
+.photo-page__when strong { font-size: 15px; font-weight: 600; }
+.photo-page__when small { font-size: 12px; color: var(--ios-muted); font-variant-numeric: tabular-nums; }
+.photo-page__count { justify-self: end; font-size: 13px; color: var(--ios-muted); font-variant-numeric: tabular-nums; }
+
+/* The picture, as large as the width allows, in its own shape once known
+   (--photo-shape, width over height). A tall one is capped at 430px high by
+   narrowing the frame, never by leaving black bands at its sides. */
+.photo-page__stage {
+  position: relative;
+  width: min(100%, calc(430px * var(--photo-shape, .75)));
+  margin: 0 auto;
+  aspect-ratio: var(--photo-shape, .75);
+  border-radius: 14px;
+  background: #000 center / cover no-repeat;
+  overflow: hidden;
+}
+
+.photo-page__step {
+  position: absolute;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .45);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 120ms ease;
+}
+
+.photo-page__step svg { width: 22px; height: 22px; }
+.photo-page__step.is-prev { left: 8px; }
+.photo-page__step.is-next { right: 8px; }
+.photo-page__step.is-next svg { transform: scaleX(-1); }
+.photo-page__step:active { transform: scale(.92); }
+
+.photo-page__group {
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--ios-card);
+}
+
+.photo-page__row {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  font-size: 15px;
+}
+
+.photo-page__row + .photo-page__row { box-shadow: inset 0 1px var(--ios-sep); }
+.photo-page__row span { flex-shrink: 0; color: var(--ios-muted); }
+.photo-page__row strong { min-width: 0; font-weight: 400; text-align: right; overflow-wrap: anywhere; }
+
+.photo-page__action {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--ios-blue);
+  font: inherit;
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.photo-page__action svg { width: 20px; height: 20px; }
+.photo-page__action:active { background: var(--ios-fill); }
+.photo-page__action.is-danger { color: var(--ios-bad); }
+
+/* The questions it asks: which screen for a wallpaper, and before deleting. */
+.photo-choice { display: grid; gap: 8px; }
+
+.photo-choice__title {
+  margin: 0 6px 4px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--ios-muted);
+  text-align: center;
+}
+
+.photo-choice__btn {
+  min-height: 48px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--ios-fill);
+  color: var(--ios-blue);
+  font: inherit;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.photo-choice__btn.is-danger { color: var(--ios-bad); font-weight: 600; }
+.photo-choice__btn.is-cancel { margin-top: 4px; font-weight: 600; }
+.photo-choice__btn:active { background: var(--ios-fill-strong); }
+
+.photo-page__back:focus-visible,
+.photo-page__step:focus-visible,
+.photo-page__action:focus-visible,
+.photo-choice__btn:focus-visible {
+  outline: 2px solid var(--ios-blue);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-page__step { transition: none; }
+}

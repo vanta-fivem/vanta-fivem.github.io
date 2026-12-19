@@ -1,0 +1,128 @@
+/* ==========================================================================
+   Badges, status bar, favourites, voicemail, photos in texts, AirDrop
+   ========================================================================== */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* The red count on an app icon, the way a phone marks what is waiting. */
+.app-icon {
+  position: relative;
+}
+
+.app-badge {
+  position: absolute;
+  top: -5px;
+  left: calc(50% + 18px);
+  z-index: 2;
+  min-width: 21px;
+  height: 21px;
+  padding: 0 6px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: var(--red);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-shadow: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .3);
+  pointer-events: none;
+}
+
+.phone-ios-tabbar button {
+  position: relative;
+}
+
+.tab-badge {
+  position: absolute;
+  top: -2px;
+  left: calc(50% + 6px);
+  min-width: 17px;
+  height: 17px;
+  padding: 0 5px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: var(--red);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Status bar: a plane in place of the network, a crossed bell on silent. */
+.status-icons .airplane-icon,
+.status-icons .silent-icon {
+  display: none;
+  width: 13px;
+  height: 13px;
+}
+
+.phone.is-airplane .status-icons .airplane-icon,
+.phone.is-silent .status-icons .silent-icon {
+  display: inline-block;
+}
+
+.phone.is-airplane .status-icons .signal-icon,
+.phone.is-airplane .status-icons .net-label,
+.phone.is-airplane .status-icons .wifi-icon {
+  display: none;
+}
+
+/* Title rows with more than one button. */
+.ios-title-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Favourites: the row calls, the star beside it takes the contact off. */
+.favorite-row {
+  padding: 0 6px 0 0;
+}
+
+.favorite-row__call {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 62px;
+  padding: 9px 12px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.favorite-row__star,
+.contact-row__star,
+.favorite-pick {
+  color: #ffcc00;
+}
+
+.favorite-row__star {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.favorite-row__star .i,
+.contact-row__star,
+.favorite-pick {
+  width: 20px;
+  height: 20px;
+}
+

@@ -1,0 +1,140 @@
+/* A photo in a conversation is the photo, not a link to it. */
+.chat .bubble--image {
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+/* Messages gives its bubbles the text's padding and colour
+   (64-messages.css), which left a photo as a square inside a grey or blue
+   frame (15/12/2026). A photo, and a place, fill the bubble edge to edge; its
+   rounded corners cut the photo. One class more, to win over that rule. */
+.messages-app .chat[data-variant="sms"] .bubble.bubble--image,
+.messages-app .chat[data-variant="sms"] .bubble.bubble--location { padding: 0; }
+.messages-app .chat[data-variant="sms"] .bubble.bubble--image { background: transparent; }
+.messages-app .chat[data-variant="sms"] .bubble.bubble--location.me { background: var(--ios-fill-strong); color: var(--ios-text); }
+
+.bubble-photo {
+  display: block;
+  width: 200px;
+  min-height: 140px;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: rgba(118, 118, 128, .2);
+  cursor: pointer;
+}
+
+.bubble-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 280px;
+  object-fit: cover;
+}
+
+.bubble-photo__wait {
+  display: block;
+  height: 140px;
+  background: linear-gradient(100deg, rgba(118, 118, 128, .12) 30%, rgba(118, 118, 128, .26) 50%, rgba(118, 118, 128, .12) 70%);
+  background-size: 300% 100%;
+  animation: photo-wait 1.2s linear infinite;
+}
+
+@keyframes photo-wait {
+  from { background-position: 100% 0; }
+  to { background-position: -50% 0; }
+}
+
+.message-compose:has(#smsPhoto) {
+  grid-template-columns: 38px 1fr 38px 38px;
+}
+
+.sms-photo__stage {
+  min-height: 220px;
+  max-height: 58vh;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #000;
+}
+
+.sms-photo__stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 58vh;
+  object-fit: contain;
+}
+
+.sms-photo__loading {
+  color: rgba(255, 255, 255, .7);
+  font-size: 13px;
+}
+
+.sms-photo__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.sms-photo__actions .ios-btn {
+  flex: 1;
+}
+
+/* Settings rows with the coloured square glyph, as on a phone. */
+.settings-row {
+  gap: 12px;
+}
+
+.settings-glyph {
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+
+.settings-glyph .i {
+  width: 18px;
+  height: 18px;
+}
+
+.settings-glyph--orange { background: #ff9500; }
+.settings-glyph--red { background: #ff3b30; }
+.settings-glyph--pink { background: #ff2d55; }
+.settings-glyph--green { background: #34c759; }
+.settings-glyph--gray { background: #8e8e93; }
+.settings-glyph--blue { background: #007aff; }
+.settings-glyph--indigo { background: #5856d6; }
+
+/* A setting with a slider (brightness, the phone's size): its name and its
+   value on one line, the slider under them across the row, a small and a
+   large glyph at its ends. */
+.settings-slider { flex-wrap: wrap; row-gap: 12px; padding-top: 11px; padding-bottom: 16px; }
+.settings-slider:active { background: transparent; }
+.settings-slider .ios-row-main strong { font-weight: 600; }
+.settings-value { font-size: 15px; font-variant-numeric: tabular-nums; color: var(--ios-muted); }
+.settings-track { flex: 1 0 100%; display: flex; align-items: center; gap: 12px; padding: 0 2px; color: var(--ios-muted); }
+.settings-track .i { flex-shrink: 0; }
+.settings-track .is-small { width: 15px; height: 15px; }
+.settings-track .is-big { width: 23px; height: 23px; }
+
+input.settings-range {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  background: linear-gradient(to right, var(--ios-blue) var(--fill, 50%), var(--ios-fill-strong) var(--fill, 50%));
+  cursor: pointer;
+}
+
+.settings-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 2px 6px rgba(0, 0, 0, .28), 0 0 0 3px var(--ios-blue); }
+
+.settings-select {
+  width: auto;
+  max-width: 120px;
+  margin: 0;
+}
+

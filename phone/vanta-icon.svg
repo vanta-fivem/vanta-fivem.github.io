@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Vanta: a folded V of black glass, lit from the upper left, on near-black. -->
+  <defs>
+    <radialGradient id="ground" cx="50%" cy="42%" r="70%">
+      <stop offset="0" stop-color="#1a1726"/>
+      <stop offset="0.55" stop-color="#0c0b12"/>
+      <stop offset="1" stop-color="#040406"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#7c5cff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#7c5cff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lit" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#d6d1ec"/>
+      <stop offset="1" stop-color="#8f88b3"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="1" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#7a72a3"/>
+      <stop offset="0.6" stop-color="#3d3856"/>
+      <stop offset="1" stop-color="#1f1c2e"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#ground)"/>
+  <ellipse cx="256" cy="330" rx="170" ry="120" fill="url(#glow)"/>
+  <polygon points="128,132 206,132 256,288 256,382" fill="url(#lit)"/>
+  <polygon points="306,132 384,132 256,382 256,288" fill="url(#shade)"/>
+  <polyline points="306,132 256,288 206,132" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="2"/>
+</svg>

@@ -1,0 +1,205 @@
+/* --- Photos -------------------------------------------------------------- */
+
+.photo-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ios-muted);
+  padding: 2px 2px 8px;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+}
+
+.photo-cell {
+  aspect-ratio: 1;
+  border: 0;
+  padding: 0;
+  border-radius: 3px;
+  background-color: rgba(120, 120, 128, .16);
+  background-size: cover;
+  background-position: center;
+  transition: transform 140ms var(--ease-nav);
+}
+
+.photo-cell:active:not(:disabled) { transform: scale(.96); }
+/* Waiting for its picture (the photo picker, main/07-photos.js). */
+.photo-cell.is-loading { animation: photo-wait .9s ease-in-out infinite alternate; cursor: progress; }
+@keyframes photo-wait { to { background-color: rgba(120, 120, 128, .3); } }
+
+.ios-empty.tall {
+  min-height: 380px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.ios-empty .empty-glyph {
+  width: 42px;
+  height: 42px;
+  margin-bottom: 6px;
+  color: var(--ios-muted);
+  opacity: .5;
+}
+
+.ios-empty.tall strong { font-size: 17px; color: var(--ios-text); }
+.ios-empty.tall span { font-size: 13px; color: var(--ios-muted); max-width: 220px; }
+
+/* Compact variant, for an empty section sitting inside a list card. Same
+   grammar as the tall one - glyph, title, one line of guidance - just sized
+   not to dominate the card it lives in. */
+.ios-empty:not(.tall) {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 22px 16px;
+}
+
+.ios-empty:not(.tall) .empty-glyph {
+  width: 24px;
+  height: 24px;
+  margin-bottom: 4px;
+}
+
+.ios-empty:not(.tall) strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ios-text);
+}
+
+.ios-empty:not(.tall) span {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ios-muted);
+  max-width: 210px;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.darkchat-app .ios-empty strong { color: #f2f2f7; }
+.darkchat-app .ios-empty span,
+.darkchat-app .ios-empty .empty-glyph { color: rgba(235, 235, 245, .5); }
+
+
+/* --- Importing a picture (main/10-image-import.js) ------------------------ */
+
+.ios-large-title .import-btn {
+  min-height: 32px;
+  padding: 0 14px;
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--blue);
+}
+
+.import-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 14px;
+  background: rgba(120, 120, 128, .14);
+  color: var(--ios-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 140ms ease, background 140ms ease;
+}
+
+.import-option:active:not(:disabled) { transform: scale(.98); background: rgba(120, 120, 128, .22); }
+.import-option:disabled { opacity: .5; cursor: default; }
+
+.import-option__icon {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--blue);
+  color: #fff;
+}
+
+.import-option__icon .i { width: 22px; height: 22px; }
+.import-option__text { display: grid; gap: 2px; }
+.import-option__text strong { font-size: 16px; font-weight: 650; }
+.import-option__text small { font-size: 12.5px; color: var(--ios-muted); }
+
+.import-or {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ios-muted);
+}
+
+.import-or::before,
+.import-or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(120, 120, 128, .28);
+}
+
+.import-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 12px;
+  border-radius: 12px;
+  background: rgba(120, 120, 128, .14);
+  color: var(--ios-muted);
+}
+
+.import-link .i { width: 18px; height: 18px; flex: 0 0 18px; }
+.ember-field .import-link input { background: none; padding-left: 0; }
+
+.import-hint {
+  margin: -4px 0 0;
+  font-size: 12.5px;
+  color: var(--ios-muted);
+  text-align: center;
+}
+
+.import-status {
+  margin: 0;
+  min-height: 18px;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.import-status:empty { display: none; }
+.import-status.is-busy { color: var(--ios-muted); }
+.import-status.is-error { color: var(--red); }
+.import-status.is-info { color: var(--blue); }
+
+/* Under the title of Photos: how a pasted image or link is getting on. */
+.gallery-app > .import-status { margin: 0 0 8px; }
+
+.import-status.is-busy::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 8px;
+  vertical-align: -1px;
+  border-radius: 50%;
+  border: 2px solid rgba(120, 120, 128, .35);
+  border-top-color: var(--blue);
+  animation: import-spin .8s linear infinite;
+}
+
+@keyframes import-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .import-option { transition: none; }
+  .import-status.is-busy::before, .photo-cell.is-loading { animation: none; }
+}

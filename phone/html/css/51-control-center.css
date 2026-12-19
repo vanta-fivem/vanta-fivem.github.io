@@ -1,0 +1,226 @@
+/* --- Control Center (main/15-control-center.js) ---------------------------------
+   Pulled down from the top right corner; the rest of the top edge pulls the
+   notifications (43-notif-center.css). Dark glass with dark tiles in both
+   appearances, the way iOS draws it; a switch that is on takes its colour. */
+
+.notif-pull { right: 38%; }
+
+.cc-pull {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: calc(38% - 3px);
+  height: 46px;
+  z-index: 25;
+  border-radius: 0 var(--screen-radius) 0 0;
+  cursor: grab;
+  touch-action: none;
+}
+
+.cc-pull:active { cursor: grabbing; }
+.lock-screen:not(.hidden) ~ .cc-pull,
+body.camera-live .cc-pull { display: none; }
+
+.cc {
+  position: absolute;
+  inset: 3px;
+  z-index: 30;
+  padding: 70px 0 6px;
+  border-radius: var(--screen-radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  /* Dark enough that the tiles read the same over a white app as over a
+     dark one. */
+  background: rgba(10, 10, 14, .7);
+  -webkit-backdrop-filter: blur(34px) saturate(1.6);
+  backdrop-filter: blur(34px) saturate(1.6);
+  color: #fff;
+  -webkit-user-select: none;
+  user-select: none;
+  transform: translateY(-101%);
+  /* Put away, cut as much as it is raised: opened with a click, the cut then
+     comes down with it (main/16-control-center-2.js, ccSet). */
+  clip-path: inset(101% 0 0 0 round var(--screen-radius));
+  visibility: hidden;
+}
+
+.cc.is-shown { visibility: visible; }
+.cc.is-anim { transition: transform 380ms cubic-bezier(.2, .85, .25, 1), clip-path 380ms cubic-bezier(.2, .85, .25, 1); }
+.cc .notif-center__grabber { margin-top: auto; }
+
+.cc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 72px);
+  grid-template-rows: repeat(4, 72px) auto;
+  gap: 16px;
+  justify-content: center;
+}
+
+.cc-tile {
+  border: 0;
+  border-radius: 26px;
+  background: rgba(58, 58, 66, .56);
+  /* A hair of light on the rim: glass, not a flat grey. */
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07);
+  color: #fff;
+  font: inherit;
+}
+
+button.cc-tile,
+.cc-round,
+.cc-short { cursor: pointer; transition: transform 140ms ease, background-color 180ms ease, color 180ms ease, filter 140ms ease; }
+button.cc-tile:active,
+.cc-round:active,
+.cc-short:not(:disabled):active .cc-tile { transform: scale(.92); filter: brightness(1.25); }
+.cc button:focus-visible,
+.cc-slider:focus-visible { outline: 2px solid #64b5ff; outline-offset: 3px; }
+
+/* Airplane, mobile data, Wi-Fi, Bluetooth. */
+.cc-connect {
+  grid-column: 1 / span 2;
+  grid-row: 1 / span 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  place-items: center;
+  padding: 13px;
+  border-radius: 34px;
+}
+
+.cc-round {
+  width: 58px;
+  height: 58px;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(142, 142, 150, .34);
+  color: #fff;
+}
+
+.cc-round .i { width: 24px; height: 24px; }
+.cc-round--airplane.is-on { background: #ff9f0a; }
+.cc-round--data.is-on { background: #30d158; }
+.cc-round--wifi.is-on,
+.cc-round--bluetooth.is-on { background: #0a84ff; }
+
+/* No music app yet: the player says so and its buttons are off. */
+.cc-media {
+  grid-column: 3 / span 2;
+  grid-row: 1 / span 2;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 18px 16px;
+  border-radius: 34px;
+}
+
+.cc-media small { font-size: 12px; font-weight: 600; letter-spacing: .1px; color: rgba(235, 235, 245, .5); }
+.cc-media strong { margin-top: 3px; font-size: 16px; font-weight: 700; letter-spacing: -.2px; color: rgba(235, 235, 245, .62); }
+.cc-media__ctl { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding: 0 4px; }
+.cc-media__ctl button { border: 0; padding: 4px; background: none; color: #fff; opacity: .3; display: grid; place-items: center; cursor: default; }
+.cc-media__ctl .i { width: 24px; height: 24px; }
+.cc-media__ctl .is-big .i { width: 34px; height: 34px; }
+
+/* Round switches: silent, appearance. White when on, as iOS. */
+.cc-square {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.cc-square .i { width: 26px; height: 26px; }
+.cc-silent { grid-column: 1; grid-row: 3; }
+.cc-theme { grid-column: 2; grid-row: 3; }
+.cc-silent.is-on { background: #fff; color: #ff3b30; }
+.cc-theme.is-on { background: #fff; color: #1c1c1e; }
+
+/* Brightness and volume: tall bars, filled from the bottom. */
+.cc-slider {
+  grid-row: 3 / span 2;
+  position: relative;
+  overflow: hidden;
+  /* Its own group: the glyph below is blended against the bar only. */
+  isolation: isolate;
+  border-radius: 26px;
+  background: rgba(58, 58, 66, .56);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07);
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.cc-brightness { grid-column: 3; }
+.cc-volume { grid-column: 4; }
+.cc-slider__fill { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; }
+/* Dark on the white of the bar, light on the empty tile, wherever the level
+   is: the glyph takes the opposite of what is under it. */
+.cc-slider .i { position: absolute; left: 50%; bottom: 16px; width: 26px; height: 26px; transform: translateX(-50%); pointer-events: none; color: #fff; mix-blend-mode: difference; opacity: .78; }
+
+/* Do Not Disturb: wide, a moon that turns indigo. */
+.cc-dnd {
+  grid-column: 1 / span 2;
+  grid-row: 4;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  /* 12px all round the moon: its circle follows the pill's end. */
+  padding: 0 14px 0 12px;
+  border-radius: 36px;
+  text-align: left;
+}
+
+.cc-dnd__icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(142, 142, 150, .34);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.cc-dnd__icon .i { width: 22px; height: 22px; }
+.cc-dnd.is-on .cc-dnd__icon { background: #fff; color: #5e5ce6; }
+.cc-dnd__text { min-width: 0; }
+.cc-dnd strong { display: block; font-size: 14px; line-height: 1.15; font-weight: 700; letter-spacing: -.2px; }
+.cc-dnd small { display: block; margin-top: 2px; font-size: 12px; color: rgba(235, 235, 245, .6); }
+
+/* Shortcuts: round tiles with their name under them. */
+.cc-shortcuts {
+  grid-column: 1 / -1;
+  grid-row: 5;
+  display: grid;
+  grid-template-columns: repeat(4, 72px);
+  gap: 16px;
+  margin-top: 6px;
+}
+
+.cc-short {
+  border: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  background: none;
+  color: #fff;
+  font: inherit;
+}
+
+.cc-short .cc-square { width: 72px; height: 72px; }
+.cc-short small { max-width: 84px; overflow: hidden; text-overflow: ellipsis; font-size: 11.5px; font-weight: 600; color: rgba(235, 235, 245, .82); white-space: nowrap; }
+.cc-short:disabled { opacity: .36; cursor: default; }
+/* The flashlight on: a white tile, as on an iPhone. */
+.cc-short.is-on .cc-tile { background: #fff; color: #1c1c1e; }
+
+/* The status bar follows this PC's switches. */
+.phone.is-wifi-off .status-icons .wifi-icon,
+.phone.is-data-off .status-icons .net-label { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cc.is-anim,
+  button.cc-tile,
+  .cc-round,
+  .cc-short,
+  .cc-dnd__icon { transition: none; }
+}

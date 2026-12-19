@@ -1,0 +1,94 @@
+/* Settings → Fond d'ecran: the two screens side by side, the way iOS shows
+   them, each a small copy of the screen it dresses. Touching one picks a
+   gallery photo for it (html/main/13-wallpaper.js). */
+
+.wallpaper-card {
+  padding: 13px 14px 6px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.wallpaper-head {
+  display: grid;
+  gap: 2px;
+}
+
+.wallpaper-head strong { font-size: 15px; font-weight: 700; }
+.wallpaper-head small { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+
+.wallpaper-pair {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+
+/* The last row keeps its height when "Retirer" is hidden, so a screen that
+   gets a wallpaper does not push the rest of the list down. */
+.wallpaper-slot {
+  display: grid;
+  grid-template-rows: auto auto 34px;
+  justify-items: center;
+  gap: 6px;
+}
+
+.wallpaper-thumb {
+  width: 92px;
+  aspect-ratio: 374 / 794;
+  padding: 0;
+  border: 1px solid var(--hairline);
+  border-radius: 15px;
+  background-color: #17122c;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+  cursor: pointer;
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+
+.wallpaper-thumb:active:not(:disabled) { transform: scale(.96); }
+.wallpaper-thumb:disabled { cursor: default; }
+
+.wallpaper-thumb:focus-visible,
+.wallpaper-reset:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* No wallpaper: the phone's own background, as on the lock and home screens. */
+.wallpaper-thumb.is-default {
+  background-image:
+    radial-gradient(ellipse at 24% 18%, rgba(143,117,255,.64), transparent 31%),
+    radial-gradient(ellipse at 84% 76%, rgba(18,167,176,.40), transparent 32%),
+    linear-gradient(130deg, #17122c, #453275 44%, #0d2136 76%, #06070b);
+}
+
+/* The photo is being fetched, cut and saved: a few seconds for a big one. */
+.wallpaper-thumb.is-loading {
+  cursor: progress;
+  animation: wallpaper-wait .8s ease-in-out infinite alternate;
+}
+
+@keyframes wallpaper-wait { to { opacity: .45; } }
+
+.wallpaper-name { font-size: 13px; font-weight: 650; }
+
+.wallpaper-reset {
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--red);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.wallpaper-reset[hidden] { display: none; }
+.wallpaper-reset:active { background: rgba(118,118,128,.18); }
+
+@media (prefers-reduced-motion: reduce) {
+  .wallpaper-thumb { transition: none; }
+  .wallpaper-thumb.is-loading { animation: none; opacity: .6; }
+}

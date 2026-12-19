@@ -1,0 +1,140 @@
+.call-keypad__digits {
+  min-height: 38px;
+  font-size: 30px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.phone-keypad.call-keypad { padding: 6px 18px; }
+
+.phone-keypad.call-keypad button {
+  background: rgba(255,255,255,.16);
+  color: white;
+  font-size: 26px;
+}
+
+.call-overlay__close {
+  align-self: center;
+  border: 0;
+  padding: 8px 18px;
+  background: transparent;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.call-add__contacts {
+  display: grid;
+  gap: 6px;
+  max-height: 230px;
+  overflow: auto;
+}
+
+.call-add__pick {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: rgba(255,255,255,.1);
+  color: white;
+  text-align: left;
+}
+
+.call-add__pick small {
+  color: rgba(255,255,255,.6);
+  font-variant-numeric: tabular-nums;
+}
+
+.call-overlay__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.call-overlay__go {
+  flex: 1;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px;
+  background: #34c759;
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* A call still going while another app is open: the green pill takes you back. */
+.call-pill {
+  position: absolute;
+  top: 46px;
+  left: 50%;
+  z-index: 30;
+  transform: translateX(-50%);
+  max-width: 82%;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #34c759;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 6px 18px rgba(0,0,0,.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .call-control span { transition: none; }
+}
+
+.call-control span svg,
+.call-hangup svg,
+.call-round svg {
+  width: 24px;
+  height: 24px;
+}
+
+.call-hangup {
+  margin: 26px auto 0;
+  width: 72px;
+  height: 72px;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #ff3b30;
+  color: white;
+  font-size: 13px;
+  font-weight: 850;
+  box-shadow: 0 18px 38px rgba(0,0,0,.28);
+}
+
+.conversation-header {
+  border-bottom: 1px solid var(--ios-line);
+  padding: 0 0 9px;
+}
+
+.conversation-body {
+  min-height: 456px;
+  max-height: 501px;
+}
+
+.message-compose {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 22px;
+  background: transparent;
+  padding: 0;
+}
+
+.message-input {
+  background: var(--ios-fill);
+  color: var(--ios-text);
+  border: 0;
+}
+

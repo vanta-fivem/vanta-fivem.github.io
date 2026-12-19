@@ -1,0 +1,156 @@
+/* The side buttons (main/21-phone-keys.js), as an iPhone Pro's: on the left
+   the Action button and the volume, on the right the side button and the
+   flush Camera Control. Each stands 3px out of the titanium band (07-iphone-
+   pass.css), lit from the side it faces, and gives a little when pressed. A
+   button 4px wide is hard to hit: ::after widens what takes the click. */
+.phone-key {
+  position: absolute;
+  z-index: 2;
+  width: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--fr-key), var(--fr-base) 45%, var(--fr-deep));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 -1px 0 rgba(0,0,0,.45), -1px 0 2px rgba(0,0,0,.5);
+  cursor: pointer;
+  transition: transform 90ms ease, filter 90ms ease;
+}
+
+.phone-key::after {
+  content: "";
+  position: absolute;
+  inset: -3px -8px;
+}
+
+.phone-key:active { filter: brightness(.82); }
+.phone-key:focus-visible { outline: 2px solid #0a84ff; outline-offset: 3px; }
+
+/* Left: the Action button, then volume up and down. */
+.phone-key--action,
+.phone-key--vol-up,
+.phone-key--vol-down { left: calc(-6px - var(--band)); }
+.phone-key--action { top: 118px; height: 30px; }
+.phone-key--vol-up { top: 182px; height: 58px; }
+.phone-key--vol-down { top: 254px; height: 58px; }
+.phone-key--action:active,
+.phone-key--vol-up:active,
+.phone-key--vol-down:active { transform: translateX(1.5px); }
+
+/* Right: the side button, then the Camera Control, flush and glassy. */
+.phone-key--side,
+.phone-key--camera {
+  right: calc(-6px - var(--band));
+  background: linear-gradient(270deg, var(--fr-key), var(--fr-base) 45%, var(--fr-deep));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 -1px 0 rgba(0,0,0,.45), 1px 0 2px rgba(0,0,0,.5);
+}
+
+.phone-key--side { top: 200px; height: 92px; }
+
+.phone-key--camera {
+  top: 450px;
+  width: 3px;
+  height: 50px;
+  border-radius: 1.5px;
+  background: linear-gradient(270deg, #4a4d56, #1a1b20 55%, #0d0e11);
+  box-shadow: inset 0 0 0 .8px rgba(190,195,212,.55), 1px 0 1px rgba(0,0,0,.45);
+}
+
+.phone-key--side:active,
+.phone-key--camera:active { transform: translateX(-1.5px); }
+
+/* Turned for a landscape photo, the phone has turned to the left: the left
+   side runs along the bottom, the right side along the top. */
+body.camera-landscape .phone-key { width: auto; height: 4px; }
+body.camera-landscape .phone-key::after { inset: -8px -3px; }
+
+body.camera-landscape .phone-key--action,
+body.camera-landscape .phone-key--vol-up,
+body.camera-landscape .phone-key--vol-down {
+  top: auto;
+  bottom: calc(-6px - var(--band));
+  background: linear-gradient(180deg, var(--fr-deep), var(--fr-base) 55%, var(--fr-key));
+}
+
+body.camera-landscape .phone-key--action { left: 118px; width: 30px; }
+body.camera-landscape .phone-key--vol-up { left: 182px; width: 58px; }
+body.camera-landscape .phone-key--vol-down { left: 254px; width: 58px; }
+
+body.camera-landscape .phone-key--side,
+body.camera-landscape .phone-key--camera {
+  right: auto;
+  top: calc(-6px - var(--band));
+  background: linear-gradient(0deg, var(--fr-deep), var(--fr-base) 55%, var(--fr-key));
+}
+
+body.camera-landscape .phone-key--side { left: 200px; width: 92px; }
+body.camera-landscape .phone-key--camera { left: 450px; width: 50px; height: 3px; background: linear-gradient(0deg, #4a4d56, #1a1b20 55%, #0d0e11); }
+
+body.camera-landscape .phone-key:active { transform: none; }
+
+/* --- What a press shows ----------------------------------------------------- */
+
+/* Silent mode on or off: the Dynamic Island widens with a bell and a word. */
+.island-hud {
+  position: absolute;
+  z-index: 30;
+  top: 16px;
+  left: 50%;
+  min-width: 132px;
+  height: 38px;
+  padding: 0 18px 0 14px;
+  border-radius: 23px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: #000;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-50%) scale(.72, .9);
+  transition: opacity 160ms ease, transform 260ms cubic-bezier(.2, .9, .25, 1.15);
+}
+
+.island-hud.is-shown { opacity: 1; transform: translateX(-50%) scale(1); }
+.island-hud svg { width: 18px; height: 18px; color: #fff; }
+.island-hud.is-warn svg { color: #ff9f0a; }
+
+/* The volume: a slim bar along the left edge, beside the buttons. */
+.volume-hud {
+  position: absolute;
+  z-index: 30;
+  left: 12px;
+  top: 170px;
+  width: 10px;
+  height: 130px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(40, 40, 44, .62);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .35), inset 0 0 0 .5px rgba(255, 255, 255, .18);
+  backdrop-filter: blur(12px);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 160ms ease, transform 200ms ease;
+}
+
+.volume-hud.is-shown { opacity: 1; transform: none; }
+
+.volume-hud span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #fff;
+  transition: height 140ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone-key,
+  .island-hud,
+  .volume-hud,
+  .volume-hud span { transition: none; }
+}

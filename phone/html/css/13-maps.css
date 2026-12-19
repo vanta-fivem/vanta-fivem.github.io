@@ -1,0 +1,89 @@
+/* --- Maps ---------------------------------------------------------------- */
+
+.maps-app {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+}
+
+/* The map itself: Leaflet and the GTA tiles, 52-gta-map.css. */
+
+.map-sheet { flex: 1; min-height: 0; }
+
+/* Where you are, or the place picked: a card of its own above the lists. */
+.map-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 62px;
+  padding: 11px 12px;
+  border-radius: 15px;
+  background: var(--ios-card);
+}
+
+.map-card__main { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.map-card__main strong,
+.map-row__main strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.map-card__main strong { font-size: 16px; font-weight: 700; letter-spacing: -.2px; }
+.map-card__main small { font-size: 13px; color: var(--ios-muted); }
+.map-card.selected .map-card__main strong { font-size: 18px; }
+/* Kind, then how far: a dot between them once the distance is known. */
+.map-card__main [data-dist]:not(:empty)::before { content: "\00b7\00a0"; }
+
+/* A list of places: one card, a hairline between rows from the text on. */
+.map-list {
+  display: grid;
+  border-radius: 15px;
+  background: var(--ios-card);
+  overflow: hidden;
+}
+
+.map-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 9px 14px 9px 12px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  transition: background-color 120ms ease;
+}
+
+.map-row + .map-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 56px;
+  right: 0;
+  height: 1px;
+  background: var(--ios-line);
+}
+
+.map-row:active { background: var(--ios-fill); }
+.map-row:focus-visible { outline: 2px solid var(--ios-blue); outline-offset: -2px; border-radius: 15px; }
+
+.map-row__main { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.map-row__main strong { font-size: 15.5px; font-weight: 600; letter-spacing: -.1px; }
+.map-row__main small { font-size: 12.5px; color: var(--ios-muted); }
+
+.map-row__pin {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(145deg, #ff6b5b, #ff453a);
+  flex-shrink: 0;
+}
+
+.map-row__pin svg { width: 16px; height: 16px; }
+
+.ios-btn.wide { width: 100%; margin-top: 10px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .map-row { transition: none; }
+}

@@ -1,0 +1,27 @@
+/* ==========================================================================
+   Preview on a real phone
+   In game this UI is an overlay pinned to the bottom-right of a desktop
+   screen. Opened from an actual phone browser on the LAN, that same layout
+   puts the frame half off screen - so on a narrow viewport it centres and
+   scales to fit instead. None of this applies in game: the NUI viewport is
+   the full game window.
+   ========================================================================== */
+
+/* Portrait phone, or a phone turned sideways. Both thresholds are well below
+   any real game window, so in game nothing here ever matches. */
+@media (max-width: 700px), (max-height: 520px) and (max-width: 950px) {
+  .phone {
+    top: 50%;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    transform-origin: center center;
+    /* --fit-scale comes from fitPhoneToViewport() in main.js: CSS alone can't
+       turn a viewport size into a unitless scale factor, because calc() will
+       not divide a length by a length. */
+    transform: translate(-50%, -50%) scale(var(--fit-scale, 1));
+    /* The intro keyframes are built around the desktop bottom-right origin. */
+    animation: none;
+  }
+}
+

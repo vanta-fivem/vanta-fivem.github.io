@@ -1,0 +1,73 @@
+/* --- Ember: buttons, avatars, the verified badge ----------------------------- */
+
+.sk-btn {
+  min-height: 46px;
+  padding: 0 24px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 800;
+  transition: transform .12s ease;
+}
+
+.sk-btn:active { transform: scale(.97); }
+.sk-btn .i { width: 18px; height: 18px; }
+.sk-btn--grad { background: var(--sk-grad); color: #fff; }
+.sk-btn--light { background: #fff; color: #d4145a; }
+.sk-btn--line { border: 1.5px solid var(--sk-line); color: var(--sk-text); }
+.sk-btn--danger { border: 1.5px solid var(--sk-line); color: var(--sk-red); margin-top: 24px; }
+.sk-btn--wide { width: 100%; }
+.sk-btn--small { min-height: 34px; padding: 0 14px; font-size: 13px; background: var(--sk-raised); border: 1px solid var(--sk-line); }
+
+.sk-loading { grid-column: 1 / -1; display: grid; place-items: center; padding: 48px 0; }
+
+.sk-spinner {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid var(--sk-line);
+  border-top-color: var(--sk-pink);
+  animation: sk-spin .8s linear infinite;
+}
+
+@keyframes sk-spin { to { transform: rotate(360deg); } }
+
+/* --- Avatars ------------------------------------------------------------------ */
+
+.sk-avatar {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.sk-avatar--sm { width: 34px; height: 34px; font-size: 14px; }
+.sk-avatar--md { width: 44px; height: 44px; }
+.sk-avatar--lg { width: 62px; height: 62px; font-size: 24px; }
+.sk-avatar--xl { width: 96px; height: 96px; font-size: 38px; }
+.sk-avatar--xxl { width: 112px; height: 112px; font-size: 44px; border: 4px solid #fff; }
+.sk-avatar--hero { width: 122px; height: 122px; font-size: 48px; border: 4px solid var(--sk-bg); }
+
+/* The blue badge: a white disc under the check, so it reads on any photo. */
+.sk-verified {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: radial-gradient(#fff 42%, transparent 44%);
+}
+
+.sk-verified .i { width: 20px; height: 20px; fill: var(--sk-blue); }
+
+.sk-online { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; }
+.sk-online i { width: 8px; height: 8px; border-radius: 50%; background: var(--sk-green); }

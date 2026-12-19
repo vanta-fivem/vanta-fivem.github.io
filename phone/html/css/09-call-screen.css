@@ -1,0 +1,255 @@
+/* The Phone app keeps 82px clear at the bottom for its tab bar. A call hides
+   the tab bar, so it gets that room back - otherwise it sat empty under the
+   hang-up button. */
+.app-screen.calling .phone-app { padding-bottom: 0; }
+
+.call-screen {
+  position: relative;
+  /* Fills the app's own flex column, so the middle has room to grow into and
+     the controls settle at the bottom instead of floating under the name. */
+  flex: 1 0 auto;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 96px 20px 30px;
+  color: white;
+  text-align: center;
+}
+
+/* Video needs the height the big empty gap above the controls used to take. */
+.call-screen.has-video { padding-top: 34px; }
+
+.call-middle {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  min-height: 24px;
+  padding: 14px 0;
+}
+
+.call-screen h1 {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 420;
+}
+
+.call-screen .call-duration {
+  color: rgba(255,255,255,.78);
+  margin-top: 5px;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The number under a contact's name, the line that actually rang. */
+.call-screen .call-number {
+  margin-top: 6px;
+  color: rgba(255,255,255,.6);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Answering: refuse on the left, pick up on the right, low on the screen where
+   a thumb lands - the iOS arrangement, so nobody has to think about which is
+   which. */
+.call-answer-row {
+  display: flex;
+  justify-content: space-between;
+  width: min(100%, 250px);
+  margin: auto auto 34px;
+}
+
+/* An ended call holds for a moment so the reason can be read; the controls
+   fade so it is plain nothing on them works any more. */
+.call-screen.is-ended .call-duration {
+  color: white;
+  font-weight: 600;
+}
+
+.call-screen.is-ended .call-controls {
+  opacity: .35;
+  transition: opacity 200ms ease;
+}
+
+.call-controls {
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 23px 18px;
+  padding: 20px;
+  border-radius: 24px;
+  background: rgba(118,118,128,.34);
+  backdrop-filter: blur(28px) saturate(1.2);
+}
+
+.call-control {
+  border: 0;
+  background: transparent;
+  color: white;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.call-control span {
+  width: 59px;
+  height: 59px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255,255,255,.18);
+  font-size: 13px;
+  font-weight: 850;
+  transition: background-color 140ms ease, color 140ms ease, transform 120ms ease;
+}
+
+/* On is white with a dark glyph, the way iOS marks a control that is engaged;
+   off but available is the translucent disc; unavailable is dimmed, and its
+   tooltip says why. */
+.call-control.is-on span {
+  background: white;
+  color: #1c1c1e;
+}
+
+.call-control:not(:disabled):active span { transform: scale(.93); }
+
+.call-control:disabled {
+  opacity: .36;
+  cursor: default;
+}
+
+/* Who is on a conference, and what each of them is doing. */
+.call-parties {
+  display: grid;
+  gap: 8px;
+}
+
+.call-party {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(118,118,128,.3);
+  text-align: left;
+}
+
+.call-party strong {
+  font-size: 15px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.call-party small {
+  flex-shrink: 0;
+  color: rgba(255,255,255,.62);
+  font-size: 12px;
+}
+
+.call-party.is-ringing { opacity: .68; }
+
+/* Video: the other side's picture, portrait like the phone that took it, and
+   this side's own in a corner, the way a video call shows both. */
+.call-video {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  width: min(100%, 220px);
+  margin: 0 auto;
+}
+
+.call-video.is-two {
+  width: 100%;
+  grid-template-columns: 1fr 1fr;
+}
+
+.call-video__tile,
+.call-video__waiting {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 3 / 4;
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(0,0,0,.42);
+}
+
+/* Painted frame by frame; until the first one lands it is a transparent box
+   over the tile's dark background. */
+.call-video__tile canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.call-video__tile figcaption {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  max-width: calc(100% - 16px);
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(0,0,0,.5);
+  font-size: 11px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.call-video__waiting {
+  display: grid;
+  place-items: center;
+  color: rgba(255,255,255,.7);
+  font-size: 13px;
+}
+
+.call-video__self {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  width: 64px;
+  aspect-ratio: 3 / 4;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid rgba(255,255,255,.75);
+  background: black;
+}
+
+.call-video__self-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Keypad and Ajouter: a panel over the call, which carries on under it. */
+.call-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: 26px 22px 30px;
+  background: rgba(12,12,16,.92);
+}
+
+.call-overlay__title {
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.call-overlay .input {
+  text-align: center;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+

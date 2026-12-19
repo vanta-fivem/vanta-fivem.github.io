@@ -1,0 +1,242 @@
+/* --- Ember: empty screens, layers, sheets, toast ------------------------------- */
+
+.sk-empty {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 28px;
+  text-align: center;
+}
+
+.sk-empty h3 { margin: 16px 0 0; font-size: 20px; font-weight: 800; }
+.sk-empty p { margin: 0 0 8px; color: var(--sk-muted); font-size: 14px; }
+.sk-empty--flat { height: auto; padding: 36px 20px; }
+
+.sk-empty__icon {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--sk-surface);
+}
+
+.sk-empty__icon .i { width: 36px; height: 36px; fill: url(#sk-grad); }
+
+/* Pulses out from my photo while it looks for people. */
+.sk-radar { position: relative; width: 140px; height: 140px; display: grid; place-items: center; }
+.sk-radar > span:not(.sk-avatar) {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--sk-pink);
+  opacity: 0;
+  animation: sk-ping 2.6s ease-out infinite;
+}
+
+.sk-radar > span:nth-child(2) { animation-delay: 1.3s; }
+.sk-radar .sk-avatar { position: relative; border: 4px solid var(--sk-bg); }
+
+@keyframes sk-ping {
+  from { transform: scale(.55); opacity: .4; }
+  to { transform: scale(1.7); opacity: 0; }
+}
+
+/* --- Layers: a profile, a conversation, the editor ------------------------------ */
+
+.sk-layers { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+
+.sk-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--sk-bg);
+  pointer-events: auto;
+  transition: transform .32s cubic-bezier(.2, .8, .3, 1), opacity .22s ease;
+}
+
+.sk-layer--right { transform: translateX(100%); }
+.sk-layer--bottom { transform: translateY(100%); }
+.sk-layer--fade { opacity: 0; }
+.sk-layer.is-in { transform: none; opacity: 1; }
+.sk-layer--match { background: #000; }
+
+.sk-bar {
+  flex-shrink: 0;
+  height: 100px;
+  padding: 52px 6px 0;
+  display: grid;
+  grid-template-columns: 64px 1fr 64px;
+  align-items: center;
+  border-bottom: 1px solid var(--sk-line);
+}
+
+.sk-bar strong { text-align: center; font-size: 17px; font-weight: 800; }
+.sk-bar__btn { width: 44px; height: 44px; display: grid; place-items: center; color: var(--sk-text); }
+.sk-bar__btn .i { width: 24px; height: 24px; }
+.sk-bar__done { justify-self: end; min-width: 44px; height: 44px; padding: 0 10px; color: var(--sk-pink); font-weight: 800; }
+.sk-bar__done:disabled { opacity: .5; }
+
+.sk-sub-page { height: 100%; display: flex; flex-direction: column; }
+/* No tab bar under an Explorer category: room for the home bar instead. */
+.sk-sub-page__deck { flex: 1; min-height: 0; padding: 10px 0 22px; }
+
+/* --- Choices: an iOS action sheet ------------------------------------------------- */
+
+.sk-sheet-host { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
+.sk-sheet-host.is-open { pointer-events: auto; }
+.sk-scrim { position: absolute; inset: 0; background: var(--sk-scrim); animation: sk-fade .18s ease; }
+
+.sk-sheet {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 28px;
+  display: grid;
+  gap: 8px;
+  animation: sk-rise .26s cubic-bezier(.2, .8, .3, 1);
+}
+
+.sk-sheet__group { border-radius: 14px; overflow: hidden; background: var(--sk-raised); }
+
+.sk-sheet__title {
+  display: grid;
+  gap: 4px;
+  padding: 14px 18px;
+  text-align: center;
+  border-bottom: 1px solid var(--sk-line);
+}
+
+.sk-sheet__title strong { font-size: 14px; }
+.sk-sheet__title span { font-size: 13px; color: var(--sk-muted); }
+
+.sk-sheet__btn {
+  width: 100%;
+  min-height: 54px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 600;
+  border-top: 1px solid var(--sk-line);
+}
+
+.sk-sheet__title + .sk-sheet__btn { border-top: 0; }
+.sk-sheet__btn.is-danger { color: var(--sk-red); }
+.sk-sheet__btn.is-boost { color: var(--sk-purple); font-weight: 800; }
+.sk-sheet__cancel { border: 0; border-radius: 14px; background: var(--sk-raised); font-weight: 800; }
+
+@keyframes sk-rise { from { transform: translateY(110%); } }
+@keyframes sk-fade { from { opacity: 0; } }
+
+/* At the top, under the header: the buttons under the cards stay in sight. */
+.sk-toast {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: calc(var(--sk-top) + 6px);
+  z-index: 9;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--sk-inverse);
+  color: var(--sk-on-inverse);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity .2s ease, transform .2s ease;
+  pointer-events: none;
+}
+
+.sk-toast.is-on { opacity: 1; transform: none; }
+
+/* --- A whole profile -------------------------------------------------------------- */
+
+.sk-profile { position: relative; height: 100%; }
+
+.sk-profile__scroll {
+  position: relative;
+  height: 100%;
+  overflow-y: auto;
+  padding-bottom: 120px;
+  scrollbar-width: none;
+}
+
+.sk-profile__scroll::-webkit-scrollbar { width: 0; }
+
+.sk-profile__photo {
+  height: 64%;
+  min-height: 380px;
+  display: grid;
+  place-items: center;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+}
+
+.sk-profile__bars { top: 50px; }
+
+.sk-profile__close {
+  position: absolute;
+  top: 62px;
+  left: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, .45);
+  color: #fff;
+  z-index: 3;
+}
+
+.sk-profile__close .i { transform: rotate(-90deg); }
+
+.sk-profile__body { padding: 18px 18px 0; display: grid; gap: 12px; }
+
+.sk-profile__body h1 {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.sk-profile__body h1 span { font-size: 25px; font-weight: 400; }
+.sk-profile__body h1 .sk-verified { align-self: center; }
+.sk-profile__body .sk-card__super { justify-self: start; margin: 0; }
+
+.sk-facts { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; color: var(--sk-muted); }
+.sk-facts li { display: flex; align-items: center; gap: 10px; }
+.sk-facts .i { width: 18px; height: 18px; }
+
+.sk-block { padding-top: 12px; border-top: 1px solid var(--sk-line); }
+
+.sk-block h2 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--sk-muted);
+}
+
+.sk-bio { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+
+.sk-looking {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--sk-surface);
+  font-weight: 700;
+}
+
+.sk-looking .i { width: 16px; height: 16px; fill: url(#sk-grad); }

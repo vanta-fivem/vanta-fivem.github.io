@@ -1,0 +1,179 @@
+/* --- Listings / assets (Market, Maison, Garage, Services) ---------------- */
+
+.listing-grid { display: grid; gap: 12px; }
+
+.listing {
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--ios-card);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .06);
+}
+
+.listing__photo {
+  height: 132px;
+  background-size: cover;
+  background-position: center;
+  background-color: rgba(120, 120, 128, .16);
+  display: grid;
+  place-items: center;
+  color: var(--ios-faint);
+}
+
+.listing__photo svg { width: 40px; height: 40px; }
+/* Waiting for its photo (market:photos, six at a time). */
+.listing__photo.is-loading { animation: photo-wait .9s ease-in-out infinite alternate; }
+
+/* A new listing's photo: picked from the gallery, shown in place. */
+.market-photo { display: flex; align-items: center; gap: 8px; }
+
+.market-photo__pick {
+  flex: 1;
+  min-height: 88px;
+  padding: 10px;
+  border: 1px dashed rgba(120, 120, 128, .45);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  gap: 4px;
+  background-color: rgba(120, 120, 128, .1);
+  background-size: cover;
+  background-position: center;
+  color: var(--ios-muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.market-photo__pick svg { width: 22px; height: 22px; }
+.market-photo__pick.has-photo { min-height: 132px; border-style: solid; }
+.market-photo__pick.has-photo > * { display: none; }
+.market-photo__pick[aria-busy="true"] { animation: photo-wait .9s ease-in-out infinite alternate; cursor: progress; }
+
+@media (prefers-reduced-motion: reduce) {
+  .listing__photo.is-loading, .market-photo__pick[aria-busy="true"] { animation: none; }
+}
+
+.listing__body { padding: 11px 13px 13px; display: grid; gap: 5px; }
+
+.listing__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.listing__head strong { font-size: 16px; font-weight: 700; }
+
+.listing__price {
+  font-size: 15px;
+  font-weight: 750;
+  color: var(--ios-good);
+  font-variant-numeric: tabular-nums;
+}
+
+.listing__plate {
+  justify-self: start;
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: .06em;
+  padding: 3px 8px;
+  border-radius: 6px;
+  color: var(--ios-muted);
+  background: rgba(120, 120, 128, .16);
+}
+
+.listing__body p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ios-muted);
+}
+
+.listing__actions { display: flex; gap: 8px; margin-top: 6px; }
+.listing__actions .ios-btn { flex: 1; }
+
+.asset-list { display: grid; }
+
+.asset {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 2px;
+  border-bottom: 1px solid var(--ios-line);
+}
+
+.asset__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 750;
+  font-size: 17px;
+  flex-shrink: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.asset__icon.car { background: linear-gradient(145deg, #5e5ce6, #0a84ff); }
+.asset__icon.logo { background: linear-gradient(145deg, #8e8e93, #4b5563); }
+.asset__icon svg { width: 21px; height: 21px; }
+
+.asset__main { flex: 1; display: grid; gap: 2px; min-width: 0; }
+.asset__main strong { font-size: 15px; font-weight: 650; }
+
+.asset__main small {
+  font-size: 12.5px;
+  color: var(--ios-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.asset__side {
+  display: grid;
+  justify-items: end;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.asset__buttons { display: flex; gap: 6px; }
+
+.asset__link {
+  border: 0;
+  background: transparent;
+  color: var(--blue);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 0;
+}
+
+.icon-btn {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--blue);
+  background: rgba(120, 120, 128, .16);
+}
+
+.icon-btn.call { color: var(--ios-good); background: rgba(52, 199, 89, .16); }
+.icon-btn svg { width: 14px; height: 14px; }
+
+.status-pill {
+  font-size: 10.5px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.status-pill.ok { color: var(--ios-good); background: rgba(52, 199, 89, .16); }
+.status-pill.warn { color: var(--ios-warn); background: rgba(255, 159, 10, .18); }
+.status-pill.off { color: var(--ios-muted); background: rgba(120, 120, 128, .18); }
+
