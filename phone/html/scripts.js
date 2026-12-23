@@ -57,7 +57,7 @@ const PHONE_SCRIPTS = [
   'flux-demo/07-request.js',
   'ember-demo/01-data.js',
   'ember-demo/02-request.js',
-  'mail-demo/01-request.js',
+  'mail-demo/01-request.js', 'demo-english.js',
 
   // Pieces several apps share.
   'hold.js',
