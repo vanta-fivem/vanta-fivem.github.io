@@ -1,0 +1,91 @@
+<style>
+.vt { --vt-bg: #0c0b12; --vt-card: #15131f; --vt-line: #2a2640; --vt-text: #f4f2ff; --vt-muted: #b9b3d1; --vt-accent: #7c5cff; --vt-accent-2: #a48fff; --vt-phone-h: 640px; --vt-phone-w: calc((var(--vt-phone-h) - 34px) * .489 + 76px); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--vt-text); line-height: 1.55; max-width: 1180px; margin: 0 auto; padding: 0 24px 40px; }
+.vt *, .vt *::before { box-sizing: border-box; }
+.vt h1, .vt h2, .vt h3, .vt p, .vt ul { margin: 0; padding: 0; }
+.vt ul { list-style: none; }
+.vt a { color: inherit; text-decoration: none; }
+.vt a:focus-visible { outline: 3px solid var(--vt-accent-2); outline-offset: 3px; }
+.vt-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 40px; align-items: center; padding: 8px 40px; border: 1px solid var(--vt-line); border-radius: 28px; background: radial-gradient(42rem 30rem at 82% 30%, rgba(124, 92, 255, .38), transparent 70%), radial-gradient(30rem 22rem at 100% 100%, rgba(20, 110, 130, .35), transparent 70%), var(--vt-bg); overflow: hidden; }
+.vt .vt-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.vt .vt-tags li { padding: 4px 12px; border: 1px solid rgba(164, 143, 255, .35); border-radius: 999px; background: rgba(124, 92, 255, .14); color: #d9d0ff; font-size: 14px; font-weight: 600; }
+.vt .vt-title { font-size: clamp(36px, 5vw, 60px); line-height: 1.04; font-weight: 800; letter-spacing: -.02em; color: #fff; }
+.vt .vt-lead { margin-top: 14px; max-width: 32rem; color: var(--vt-muted); font-size: 18px; }
+.vt-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 26px; }
+.vt a.vt-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border-radius: 14px; font-size: 16px; font-weight: 700; transition: background .15s ease, border-color .15s ease, transform .12s ease; }
+.vt a.vt-btn:active { transform: scale(.97); }
+.vt a.vt-btn--main { background: var(--vt-accent); color: #fff; }
+.vt a.vt-btn--main:hover { background: #6a48ff; }
+.vt a.vt-btn--ghost { border: 1px solid var(--vt-line); background: rgba(12, 11, 18, .5); }
+.vt a.vt-btn--ghost:hover { border-color: var(--vt-accent-2); }
+.vt .vt-checks { display: grid; gap: 8px; margin-top: 26px; }
+.vt .vt-checks li { position: relative; padding-left: 30px; color: var(--vt-muted); font-size: 15px; }
+.vt-checks li::before { content: ""; position: absolute; left: 0; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: rgba(124, 92, 255, .25) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23c9bcff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.8 10.4 2.8 2.8 5.6-6'/%3E%3C/svg%3E"); }
+.vt-stage { position: relative; text-align: center; }
+.vt .vt-wait { position: absolute; inset: 0 0 auto; height: var(--vt-phone-h); display: grid; place-items: center; color: var(--vt-muted); font-size: 14px; }
+.vt-stage iframe { position: relative; display: block; width: var(--vt-phone-w); height: var(--vt-phone-h); border: 0; background: transparent; color-scheme: normal; }
+.vt .vt-hint { margin: -4px 0 10px; color: #d9d0ff; font-size: 14px; font-weight: 600; }
+.vt-row { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; margin-top: 20px; }
+.vt-card { padding: 24px; border: 1px solid var(--vt-line); border-radius: 22px; background: var(--vt-card); }
+.vt-video { position: relative; aspect-ratio: 16 / 9; border: 1px solid var(--vt-line); border-radius: 22px; overflow: hidden; background: #000; }
+.vt-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vt .vt-h2 { margin-bottom: 16px; font-size: 22px; line-height: 1.2; font-weight: 800; color: #fff; }
+.vt-apps { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px 8px; }
+.vt .vt-apps li { display: grid; justify-items: center; gap: 6px; color: var(--vt-muted); font-size: 12px; line-height: 1.2; text-align: center; }
+.vt-apps img { display: block; width: 100%; max-width: 48px; height: auto; aspect-ratio: 1; }
+.vt-feats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }
+.vt .vt-feats h3 { margin-bottom: 6px; font-size: 17px; font-weight: 700; color: #fff; }
+.vt .vt-feats p { color: var(--vt-muted); font-size: 15px; }
+.vt .vt-need { margin-top: 20px; color: var(--vt-muted); font-size: 14px; text-align: center; }
+@media (max-width: 960px) {
+  .vt { --vt-phone-h: min(640px, calc((100vw - 132px) / .489 + 34px)); padding: 0 14px 32px; }
+  .vt-hero { grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 28px 20px 8px; border-radius: 22px; }
+  .vt-intro { width: 100%; }
+  .vt-row, .vt-feats { grid-template-columns: minmax(0, 1fr); }
+  .vt-feats { gap: 14px; }
+}
+@media (min-width: 620px) and (max-width: 960px) { .vt-feats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .vt-apps { grid-template-columns: repeat(4, minmax(0, 1fr)); } .vt a.vt-btn { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .vt a.vt-btn { transition: none; } }
+</style>
+<div class="vt">
+  <section class="vt-hero">
+    <div class="vt-intro">
+      <ul class="vt-tags"><li>ESX</li><li>QBCore</li><li>Qbox</li><li>Standalone</li></ul>
+      <h1 class="vt-title">Vanta Phone</h1>
+      <p class="vt-lead">The complete smartphone for FiveM roleplay servers. Over twenty apps, real voice and video calls, and a setup that detects your framework on its own.</p>
+      <div class="vt-buy">
+        <a class="vt-btn vt-btn--main" href="#buy">Get Vanta Phone</a>
+        <a class="vt-btn vt-btn--ghost" href="https://discord.gg/QAfJHqagBj" target="_blank" rel="noopener">Join the Discord</a>
+      </div>
+      <ul class="vt-checks">
+        <li>Delivered instantly to your Cfx.re portal</li>
+        <li>One payment, updates included</li>
+        <li>No database to import: tables are created on first start</li>
+      </ul>
+    </div>
+    <div class="vt-stage">
+      <p class="vt-wait" aria-hidden="true">Loading the phone…</p>
+      <iframe src="https://vanta-fivem.github.io/phone/html/index.html?lang=en" title="Vanta Phone, interactive demo"></iframe>
+      <p class="vt-hint">This is the real phone: click it</p>
+    </div>
+  </section>
+
+  <section class="vt-row">
+    <div class="vt-video"><iframe src="https://www.youtube-nocookie.com/embed/W8H5Ujbv5fY?rel=0" title="Vanta Phone, showcase video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <div class="vt-card">
+      <h2 class="vt-h2">20+ apps, all included</h2>
+      <ul class="vt-apps"><li><img src="https://vanta-fivem.github.io/store/icons/phone.svg" alt="" width="48" height="48" loading="lazy">Phone</li><li><img src="https://vanta-fivem.github.io/store/icons/messages.svg" alt="" width="48" height="48" loading="lazy">Messages</li><li><img src="https://vanta-fivem.github.io/store/icons/contacts.svg" alt="" width="48" height="48" loading="lazy">Contacts</li><li><img src="https://vanta-fivem.github.io/store/icons/mail.svg" alt="" width="48" height="48" loading="lazy">Mail</li><li><img src="https://vanta-fivem.github.io/store/icons/flux.svg" alt="" width="48" height="48" loading="lazy">Flux</li><li><img src="https://vanta-fivem.github.io/store/icons/ember.svg" alt="" width="48" height="48" loading="lazy">Ember</li><li><img src="https://vanta-fivem.github.io/store/icons/bank.svg" alt="" width="48" height="48" loading="lazy">Bank</li><li><img src="https://vanta-fivem.github.io/store/icons/garage.svg" alt="" width="48" height="48" loading="lazy">Garage</li><li><img src="https://vanta-fivem.github.io/store/icons/home.svg" alt="" width="48" height="48" loading="lazy">Home</li><li><img src="https://vanta-fivem.github.io/store/icons/market.svg" alt="" width="48" height="48" loading="lazy">Market</li><li><img src="https://vanta-fivem.github.io/store/icons/maps.svg" alt="" width="48" height="48" loading="lazy">Maps</li><li><img src="https://vanta-fivem.github.io/store/icons/services.svg" alt="" width="48" height="48" loading="lazy">Services</li><li><img src="https://vanta-fivem.github.io/store/icons/camera.svg" alt="" width="48" height="48" loading="lazy">Camera</li><li><img src="https://vanta-fivem.github.io/store/icons/gallery.svg" alt="" width="48" height="48" loading="lazy">Gallery</li><li><img src="https://vanta-fivem.github.io/store/icons/darkchat.svg" alt="" width="48" height="48" loading="lazy">DarkChat</li><li><img src="https://vanta-fivem.github.io/store/icons/calculator.svg" alt="" width="48" height="48" loading="lazy">Calculator</li><li><img src="https://vanta-fivem.github.io/store/icons/notes.svg" alt="" width="48" height="48" loading="lazy">Notes</li><li><img src="https://vanta-fivem.github.io/store/icons/clock.svg" alt="" width="48" height="48" loading="lazy">Clock</li></ul>
+    </div>
+  </section>
+
+  <section class="vt-feats">
+    <div class="vt-card"><h3>Fits your server</h3><p>Job names, numbers, apps, map places: everything is set in config.lua, and every setting is explained.</p></div>
+    <div class="vt-card"><h3>Five languages</h3><p>English, French, Spanish, German and Brazilian Portuguese. Each player picks theirs.</p></div>
+    <div class="vt-card"><h3>Works with your scripts</h3><p>Mails and notifications from scripts made for qb-phone arrive as they are, and an API opens the rest.</p></div>
+    <div class="vt-card"><h3>Checked by the server</h3><p>Amounts, numbers and permissions are all verified server-side. A confiscated phone stops working.</p></div>
+    <div class="vt-card"><h3>Made theirs</h3><p>Frame colour, wallpaper, light or dark theme, size, and their own ringtone imported from a file.</p></div>
+    <div class="vt-card"><h3>Open where it matters</h3><p>Config, languages and adapters stay editable. The rest is protected by Cfx.re asset escrow.</p></div>
+  </section>
+
+  <p class="vt-need" id="buy">Requires oxmysql, screenshot-basic, and pma-voice or SaltyChat. Bank, Garage and Home need ESX, QBCore or Qbox.</p>
+</div>
