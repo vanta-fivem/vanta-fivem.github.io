@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60"><clipPath id="tile"><rect width="60" height="60" rx="13.5"/></clipPath><g clip-path="url(#tile)"><defs><linearGradient id="ap-ct-bg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="60"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e2e2e7"/></linearGradient><linearGradient id="ap-ct-front" gradientUnits="userSpaceOnUse" x1="0" y1="16" x2="0" y2="50"><stop offset="0" stop-color="#26aef0"/><stop offset="1" stop-color="#0a7fd6"/></linearGradient></defs>
+    <rect width="60" height="60" fill="url(#ap-ct-bg)"/>
+    <g fill="#a3d8f7"><circle cx="40" cy="20.5" r="6.2"/><path d="M28.6 44c0-6.8 5.1-11.6 11.4-11.6S51.4 37.2 51.4 44a1.8 1.8 0 0 1-1.8 1.8H30.4a1.8 1.8 0 0 1-1.8-1.8Z"/></g>
+    <g fill="url(#ap-ct-front)" stroke="#f1f1f4" stroke-width="2.6" paint-order="stroke">
+      <circle cx="25" cy="24" r="7.8"/><path d="M11 48c0-8.3 6.3-14 14-14s14 5.7 14 14a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2Z"/></g></g></svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60"><clipPath id="tile"><rect width="60" height="60" rx="13.5"/></clipPath><g clip-path="url(#tile)"><defs><linearGradient id="ap-mk-bg" gradientUnits="userSpaceOnUse" x1="10" y1="0" x2="50" y2="60"><stop offset="0" stop-color="#40e3c9"/><stop offset="1" stop-color="#0a8c9c"/></linearGradient><linearGradient id="ap-mk-tag" gradientUnits="userSpaceOnUse" x1="0" y1="18" x2="0" y2="42"><stop offset="0" stop-color="#ffe36e"/><stop offset="1" stop-color="#ffb400"/></linearGradient></defs>
+    <rect width="60" height="60" fill="url(#ap-mk-bg)"/>
+    <g transform="translate(30 30) scale(.92) translate(-30 -30) translate(1 1.2) rotate(40 30 30)">
+      <path d="M10 30 18.5 18H46a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H18.5Z" fill="#000" opacity=".16" stroke="#000" stroke-width="3" stroke-linejoin="round" transform="translate(1.2 1.2)"/>
+      <path d="M10 30 18.5 18H46a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H18.5Z" fill="url(#ap-mk-tag)" stroke="#ffc61a" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M19.6 20.6H45.6a2 2 0 0 1 2 2v14.8a2 2 0 0 1-2 2H19.6L13.4 30Z" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".9" stroke-dasharray="1.8 1.5" stroke-linejoin="round"/>
+      <circle cx="19.5" cy="30" r="2.8" fill="#0d9aa5"/>
+      <text x="35" y="35.4" text-anchor="middle" font-size="15" font-weight="800" fill="#0d8f9c" font-family="-apple-system,Segoe UI,sans-serif">$</text>
+    </g>
+    <path d="M23.6 24.8c-3.6-2.4-6.4-6.6-9-11.6-1.4-2.8-3.4-5.4-6.4-7.6" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none"/></g></svg>

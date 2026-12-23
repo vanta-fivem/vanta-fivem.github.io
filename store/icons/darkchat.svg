@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60"><clipPath id="tile"><rect width="60" height="60" rx="13.5"/></clipPath><g clip-path="url(#tile)"><defs><radialGradient id="ap-dc-bg" gradientUnits="userSpaceOnUse" cx="30" cy="24" r="40"><stop offset="0" stop-color="#12341d"/><stop offset="1" stop-color="#020403"/></radialGradient>
+      <pattern id="ap-dc-scan" width="60" height="3" patternUnits="userSpaceOnUse"><rect width="60" height="1" fill="#38f27a" opacity=".07"/></pattern></defs>
+    <rect width="60" height="60" fill="url(#ap-dc-bg)"/><rect width="60" height="60" fill="url(#ap-dc-scan)"/>
+    <g fill="none" stroke="#38f27a" stroke-linejoin="round">
+      <path stroke-width="5" opacity=".16" d="M30 13c-9.7 0-17.5 6.5-17.5 14.5 0 4.6 2.6 8.7 6.7 11.4-.4 2.2-1.5 4.3-3.4 6 3.2.2 6.3-.9 8.6-2.6 1.8.5 3.7.8 5.6.8 9.7 0 17.5-6.5 17.5-14.6S39.7 13 30 13Z"/>
+      <path stroke-width="2.2" fill="#38f27a" fill-opacity=".08" d="M30 13c-9.7 0-17.5 6.5-17.5 14.5 0 4.6 2.6 8.7 6.7 11.4-.4 2.2-1.5 4.3-3.4 6 3.2.2 6.3-.9 8.6-2.6 1.8.5 3.7.8 5.6.8 9.7 0 17.5-6.5 17.5-14.6S39.7 13 30 13Z"/>
+      <path stroke-width="2.6" stroke-linecap="round" d="m21.5 23.2 5.2 4.6-5.2 4.6M29.5 33h9"/>
+    </g></g></svg>

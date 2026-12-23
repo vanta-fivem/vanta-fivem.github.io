@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60"><clipPath id="tile"><rect width="60" height="60" rx="13.5"/></clipPath><g clip-path="url(#tile)"><defs><linearGradient id="ap-bk-bg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="60"><stop offset="0" stop-color="#2c2c2f"/><stop offset="1" stop-color="#0d0d0f"/></linearGradient><linearGradient id="ap-bk-c1" gradientUnits="userSpaceOnUse" x1="0" y1="12" x2="0" y2="36"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#f5b800"/></linearGradient>
+      <linearGradient id="ap-bk-c2" gradientUnits="userSpaceOnUse" x1="0" y1="19" x2="0" y2="43"><stop offset="0" stop-color="#3d9bff"/><stop offset="1" stop-color="#1663e0"/></linearGradient><linearGradient id="ap-bk-c3" gradientUnits="userSpaceOnUse" x1="0" y1="26" x2="0" y2="50"><stop offset="0" stop-color="#3ee08c"/><stop offset="1" stop-color="#08a05b"/></linearGradient>
+      <linearGradient id="ap-bk-chip" gradientUnits="userSpaceOnUse" x1="0" y1="31" x2="0" y2="37"><stop offset="0" stop-color="#fff1b8"/><stop offset="1" stop-color="#e0b13a"/></linearGradient></defs>
+    <rect width="60" height="60" fill="url(#ap-bk-bg)"/>
+    <rect x="10" y="12" width="40" height="24" rx="4" fill="url(#ap-bk-c1)"/>
+    <rect x="10" y="17.6" width="40" height="24" rx="4" fill="#000" opacity=".3"/>
+    <rect x="10" y="19" width="40" height="24" rx="4" fill="url(#ap-bk-c2)"/>
+    <rect x="10" y="24.6" width="40" height="24" rx="4" fill="#000" opacity=".3"/>
+    <rect x="10" y="26" width="40" height="24" rx="4" fill="url(#ap-bk-c3)"/>
+    <rect x="15" y="31" width="8" height="6" rx="1.5" fill="url(#ap-bk-chip)"/>
+    <g fill="#fff" opacity=".75"><rect x="15" y="42.5" width="5" height="2" rx="1"/><rect x="22" y="42.5" width="5" height="2" rx="1"/><rect x="29" y="42.5" width="5" height="2" rx="1"/><rect x="36" y="42.5" width="5" height="2" rx="1"/></g></g></svg>

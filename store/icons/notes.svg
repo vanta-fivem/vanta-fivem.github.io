@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60"><clipPath id="tile"><rect width="60" height="60" rx="13.5"/></clipPath><g clip-path="url(#tile)"><defs><linearGradient id="ap-nt-top" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="18"><stop offset="0" stop-color="#ffe470"/><stop offset="1" stop-color="#ffc61f"/></linearGradient><linearGradient id="ap-nt-paper" gradientUnits="userSpaceOnUse" x1="0" y1="18" x2="0" y2="60"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f1f1f4"/></linearGradient></defs>
+    <rect width="60" height="60" fill="url(#ap-nt-paper)"/>
+    <rect width="60" height="18" fill="url(#ap-nt-top)"/><rect y="18" width="60" height="1.4" fill="#000" opacity=".07"/>
+    <path d="M6 21.6h48" stroke="#c7c7cc" stroke-width="1.1" stroke-linecap="round" stroke-dasharray=".1 2.6"/>
+    <circle cx="11.5" cy="29" r="3" fill="#ffc61f"/><path d="m10.1 29 1 1 1.9-2" stroke="#fff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <g stroke-width="2.2" stroke-linecap="round"><path d="M18 29h30" stroke="#3a3a3c"/><path d="M8.5 37h39M8.5 44h43M8.5 51h26" stroke="#d1d1d6"/></g></g></svg>
