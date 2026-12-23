@@ -93,14 +93,16 @@
   color: var(--ios-muted);
 }
 
+/* The image only: the shorthand would undo the cover and centering of
+   05-ios-lists.css, and a contact's photo showed its top left corner. */
 .contact-avatar {
-  background:
+  background-image:
     radial-gradient(circle at 35% 30%, #efeff4, #a7a7ad 62%, #8e8e93);
   color: white;
 }
 
 .contact-avatar.large {
-  background:
+  background-image:
     radial-gradient(circle at 35% 25%, #efeff4, #b8b8be 64%, #8e8e93);
 }
 

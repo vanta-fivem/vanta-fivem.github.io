@@ -35,32 +35,24 @@ function clockAlarmsView(ctx) {
     const pad = (n) => String(n).padStart(2, '0');
     const panel = ctx.panel;
     presentSheet(panel, () => {
-      panel.innerHTML = `
-        <div class="ios-sheet clock-sheet" role="dialog" aria-label="${t(alarm ? 'clock.editAlarm' : 'clock.newAlarm')}">
-          <div class="ios-sheet__bar"></div>
-          <div class="ios-large-title compact">${t(alarm ? 'clock.editAlarm' : 'clock.newAlarm')}</div>
-          <label class="clock-field">
-            <span>${t('clock.time')}</span>
-            <input type="time" class="clock-time-input" value="${pad(Math.floor(draft.minutes / 60))}:${pad(draft.minutes % 60)}">
-          </label>
+      panel.innerHTML = sheetHtml('alarm', {
+        title: t(alarm ? 'clock.editAlarm' : 'clock.newAlarm'),
+        sub: t('clock.sheetHint'),
+        body: `
+          <input type="time" class="clock-time-input" aria-label="${t('clock.time')}" value="${pad(Math.floor(draft.minutes / 60))}:${pad(draft.minutes % 60)}">
           <div class="clock-field">
             <span>${t('clock.repeat')}</span>
             <div class="clock-days">${WEEK.map(i => `
               <button type="button" class="clock-day" data-day="${i}" aria-pressed="${!!(draft.days & (1 << i))}" aria-label="${escapeHtml(dayName(i, 'long'))}">${escapeHtml(dayName(i, 'narrow'))}</button>`).join('')}
             </div>
           </div>
-          <label class="clock-field">
-            <span>${t('clock.label')}</span>
-            <input class="input clock-label" maxlength="40" value="${escapeHtml(draft.label)}" placeholder="${t('clock.alarm')}">
-          </label>
-          <p class="clock-error" role="alert"></p>
-          <div class="row">
-            <button class="ios-btn primary" data-act="save">${t('common.save')}</button>
-            <button class="ios-btn" data-act="cancel">${t('common.cancel')}</button>
+          <div class="sheet-group">
+            <label class="sheet-row">${sheetIcon('bell')}<span>${t('clock.label')}<input class="clock-label" maxlength="40" value="${escapeHtml(draft.label)}" placeholder="${t('clock.alarm')}"></span></label>
           </div>
-          ${alarm ? `<div class="ios-list inset"><button class="ios-row danger" data-act="delete">${t('clock.deleteAlarm')}</button></div>` : ''}
-        </div>
-      `;
+          <p class="clock-error" role="alert"></p>
+          <button class="sheet-go" data-act="save">${t('common.save')}</button>
+          ${alarm ? `<button class="sheet-more is-danger" data-act="delete">${t('clock.deleteAlarm')}</button>` : ''}`
+      });
       const time = panel.querySelector('.clock-time-input');
       const error = panel.querySelector('.clock-error');
       panel.querySelector('.clock-days').onclick = (event) => {
@@ -69,7 +61,6 @@ function clockAlarmsView(ctx) {
         draft.days ^= 1 << Number(day.dataset.day);
         day.setAttribute('aria-pressed', String(!!(draft.days & (1 << Number(day.dataset.day)))));
       };
-      panel.querySelector('[data-act="cancel"]').onclick = () => dismissSheet(panel);
       const save = panel.querySelector('[data-act="save"]');
       save.onclick = async () => {
         const [hours, minutes] = String(time.value || '').split(':').map(Number);

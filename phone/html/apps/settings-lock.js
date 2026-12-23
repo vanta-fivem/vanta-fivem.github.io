@@ -54,6 +54,8 @@
     }
   }
 
+  PhoneLock.chooseCode = chooseCode;   // the first start's assistant (main/24-setup.js)
+
   async function openLockPage(root, paintRow) {
     await lockRefresh();
     let current = null;

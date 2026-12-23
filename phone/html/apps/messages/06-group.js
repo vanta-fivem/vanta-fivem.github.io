@@ -50,7 +50,7 @@ function messagesGroup(ctx) {
           <button type="button" id="groupInfo" class="group-header__title conv-who">
             <span class="contact-avatar conv-avatar group-avatar" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><use href="#icon-person"></use></svg></span>
             <strong>${escapeHtml(groupTitle(group))}</strong>
-            <small>${t('messages.groupCount', { n: count })} ›</small>
+            <small>${t('messages.groupCount', { n: count })}</small>
           </button>
           <span class="group-header__spacer"></span>
         </div>

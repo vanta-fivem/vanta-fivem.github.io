@@ -38,7 +38,7 @@ async function phoneRenderTabsMore(ctx) {
 
       renderShell(`
         <div class="ios-large-title">${t('voicemail.title')}</div>
-        <div class="ios-list voicemail-list">
+        <div class="ios-list card-list voicemail-list">
           ${ctx.voicemails.length ? ctx.voicemails.map(entry => {
             const open = ctx.openVoicemail === entry.id;
             const who = entry.from_number ? displayName(entry.from_number) : t('call.hiddenNumber');
@@ -50,7 +50,7 @@ async function phoneRenderTabsMore(ctx) {
                     <strong>${escapeHtml(who)}</strong>
                     <small>${escapeHtml(whenOf(entry))}</small>
                   </span>
-                  <span class="ios-chevron">${open ? '&#8964;' : '&gt;'}</span>
+                  <span class="row-more" aria-hidden="true"><i></i><i></i><i></i></span>
                 </button>
                 ${open ? `
                   <div class="voicemail-body">

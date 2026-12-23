@@ -204,39 +204,41 @@ function renderView(container, buildFn, direction) {
   return view;
 }
 
-// Bottom sheets (.ios-sheet) currently snap in/out via panel.innerHTML.
-// presentSheet/dismissSheet keep that exact call shape but slide instead.
+// Panels over an app (.ios-sheet; their markup: sheetHtml, main/05-helpers-nui.js).
 function presentSheet(panel, buildFn) {
   if (!panel) return;
 
+  // The button that opened it kept its focus ring, bright behind the panel.
+  if (document.activeElement) document.activeElement.blur();
   buildFn(panel);
   const sheet = panel.querySelector('.ios-sheet');
+  if (!sheet) return;
+  panel.querySelectorAll('[data-sheet-close]').forEach(button => { button.onclick = () => dismissSheet(panel); });
   // A tap beside the sheet closes it - it reached what lay behind, another
   // contact's card opening (08/11) - unless something typed would be lost.
-  if (sheet) {
-    const backdrop = Object.assign(document.createElement('div'), { className: 'sheet-backdrop' });
-    backdrop.onclick = () => { if (![...panel.querySelectorAll('input, textarea')].some(f => f.value !== f.defaultValue)) dismissSheet(panel); };
-    panel.prepend(backdrop);
-  }
-  if (!sheet || prefersReducedMotion()) return;
+  const backdrop = Object.assign(document.createElement('div'), { className: 'sheet-backdrop' });
+  backdrop.onclick = () => { if (!panel.querySelector('.is-touched') && ![...panel.querySelectorAll('input, textarea')].some(f => f.value !== f.defaultValue)) dismissSheet(panel); };
+  panel.prepend(backdrop);
+  // Over another sheet (a photo picked for a contact being edited).
+  panel.classList.toggle('is-second-sheet', [...document.querySelectorAll('.ios-sheet')].some(other => !panel.contains(other)));
+  if (prefersReducedMotion()) return;
 
   sheet.classList.add('sheet-enter');
-  sheet.style.willChange = 'transform';
+  backdrop.classList.add('is-clear');
   flushStyles(sheet);
 
   requestAnimationFrame(() => {
     sheet.classList.add('sheet-anim');
     sheet.classList.remove('sheet-enter');
-    afterTransition(sheet, () => {
-      sheet.classList.remove('sheet-anim');
-      sheet.style.willChange = '';
-    });
+    backdrop.classList.remove('is-clear');
+    afterTransition(sheet, () => sheet.classList.remove('sheet-anim'), 'transform');
   });
 }
 
 function dismissSheet(panel) {
   if (!panel) return;
-  panel.querySelectorAll(':scope > .sheet-backdrop').forEach(backdrop => backdrop.remove());
+  // Still there while it fades, but no longer in the way of a tap.
+  panel.querySelectorAll(':scope > .sheet-backdrop').forEach(backdrop => backdrop.classList.add('is-clear'));
 
   const sheet = panel.querySelector('.ios-sheet');
   if (!sheet || prefersReducedMotion()) {
@@ -244,12 +246,10 @@ function dismissSheet(panel) {
     return;
   }
 
-  sheet.style.willChange = 'transform';
   sheet.classList.add('sheet-anim', 'sheet-enter');
-
   afterTransition(sheet, () => {
     // Only if this sheet is still the one showing: a new sheet presented
     // while this one slid away must not be wiped along with it.
     if (panel.contains(sheet)) panel.innerHTML = '';
-  });
+  }, 'transform');
 }

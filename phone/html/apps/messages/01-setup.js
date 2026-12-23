@@ -62,17 +62,13 @@ function messagesSetup(ctx) {
     // A photo, full screen, with a way to keep it.
     async function openPhoto(id, kind = 'messages') {
       presentSheet(panel, () => {
-        panel.innerHTML = `
-          <div class="ios-sheet sms-photo">
-            <div class="ios-sheet__bar"></div>
+        panel.innerHTML = sheetHtml('photo', {
+          title: t('messages.photo'),
+          sub: t('messages.photoHint'),
+          body: `
             <div class="sms-photo__stage"><span class="sms-photo__loading">${t('common.loading')}</span></div>
-            <div class="sms-photo__actions">
-              <button id="photoSave" class="ios-btn" disabled>${t('messages.savePhoto')}</button>
-              <button id="photoClose" class="ios-btn primary">${t('common.close')}</button>
-            </div>
-          </div>
-        `;
-        panel.querySelector('#photoClose').onclick = () => dismissSheet(panel);
+            <button id="photoSave" class="sheet-go" disabled>${t('messages.savePhoto')}</button>`
+        });
       });
 
       const [full, thumb] = await Promise.all([

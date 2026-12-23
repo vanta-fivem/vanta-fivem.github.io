@@ -56,12 +56,14 @@ function phoneRenderSetup(ctx) {
     }
 
     async function loadData() {
-      const [contactsRes, callsRes, voicemailRes] = await Promise.all([
+      const [contactsRes, callsRes, voicemailRes, groupsRes] = await Promise.all([
         nuiRequest('contacts:list'),
         nuiRequest('calls:list'),
-        nuiRequest('voicemail:list', {}, { quiet: true })
+        nuiRequest('voicemail:list', {}, { quiet: true }),
+        nuiRequest('contacts:groups', {}, { quiet: true })
       ]);
       ctx.contacts = contactsRes.ok ? (contactsRes.data || []) : [];
+      ctx.groups = groupsRes.ok ? (groupsRes.data || []) : [];
       ctx.calls = callsRes.ok ? (callsRes.data || []) : [];
       ctx.voicemails = voicemailRes.ok ? (voicemailRes.data || []) : [];
       phoneContacts = ctx.contacts;

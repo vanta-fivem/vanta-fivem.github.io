@@ -44,11 +44,14 @@
 .nav-view--from-right { transform: translateX(22%); opacity: 0; }
 .nav-view--from-left { transform: translateX(-22%); opacity: 0; }
 
-.sheet-anim { transition: transform var(--dur-sheet) var(--ease-nav); }
+.sheet-anim { transition: transform var(--dur-sheet) var(--ease-nav), opacity var(--dur-sheet) var(--ease-nav); }
 /* Under a sheet (.ios-sheet, z-index 8), over everything else of the screen:
-   a tap there closes the sheet (nav.js). Fixed: the screen's filter makes it
-   the box this is laid over. */
-.sheet-backdrop { position: fixed; inset: 0; z-index: 7; }
+   a tap there closes the sheet (nav.js), and the app behind goes dark. Fixed:
+   the screen's filter makes it the box this is laid over. */
+.sheet-backdrop { position: fixed; inset: 0; z-index: 7; background: rgba(0, 0, 0, .56); transition: opacity var(--dur-sheet) ease; }
+.sheet-backdrop.is-clear { opacity: 0; pointer-events: none; }
+.is-second-sheet > .sheet-backdrop { z-index: 9; }
+.is-second-sheet > .ios-sheet { z-index: 10; }
 .sheet-enter { transform: translateY(104%); }
 
 /* --- An app opening from its icon, closing back into it (nav-bubble.js) ---

@@ -10,7 +10,7 @@ const airdropQueue = [];
 
 function airdropDistance(metres) {
   if (!metres) return t('airdrop.near');
-  return t('airdrop.distance', { m: I18n.lang === 'fr' ? String(metres).replace('.', ',') : String(metres) });
+  return t('airdrop.distance', { m: Number(metres).toLocaleString(dateLocale()) });
 }
 
 // --- Receiving -----------------------------------------------------------------
@@ -91,9 +91,9 @@ async function openAirdropSheet(panel, card) {
     const body = panel.querySelector('#airdropBody');
     if (!body) return;
     body.innerHTML = scanning
-      ? `<div class="airdrop-scan"><span class="airdrop-scan__pulse"></span>${t('airdrop.scanning')}</div>`
+      ? `<div class="airdrop-scan"><span class="airdrop-scan__pulse">${sheetIcon('phone')}</span>${t('airdrop.scanning')}</div>`
       : nearby.length
-        ? `<div class="ios-list airdrop-list">${nearby.map(entry => `
+        ? `<div class="sheet-group airdrop-list">${nearby.map(entry => `
             <button class="ios-row airdrop-target" data-token="${escapeHtml(entry.token)}" ${sent.has(entry.token) ? 'disabled' : ''}>
               <span class="airdrop-target__icon"><svg class="i" viewBox="0 0 24 24"><use href="#icon-phone"></use></svg></span>
               <span class="ios-row-main">
@@ -152,31 +152,21 @@ async function openAirdropSheet(panel, card) {
   }
 
   presentSheet(panel, () => {
-    panel.innerHTML = `
-      <div class="ios-sheet airdrop-sheet">
-        <div class="ios-sheet__bar"></div>
-        <div class="airdrop-sheet__head">
-          <span class="airdrop-card__icon"><svg class="i" viewBox="0 0 24 24"><use href="#icon-share"></use></svg></span>
-          <span>
-            <strong>${t('airdrop.title')}</strong>
-            <small>${card.mine ? t('airdrop.myCard') : escapeHtml(card.name || t('airdrop.contact'))}</small>
-          </span>
-        </div>
+    panel.innerHTML = sheetHtml('share', {
+      title: t('airdrop.title'),
+      sub: card.mine ? t('airdrop.myCard') : (card.name || t('airdrop.contact')),
+      body: `
         ${card.mine ? `
-          <label class="airdrop-field">
-            <span>${t('airdrop.nameOnCard')}</span>
-            <input id="airdropName" class="input" maxlength="40" placeholder="${t('airdrop.namePlaceholder')}" value="${escapeHtml(settings.cardName || '')}">
-          </label>
-        ` : ''}
+          <div class="sheet-group">
+            <label class="sheet-row">${sheetIcon('person')}<span>${t('airdrop.nameOnCard')}<input id="airdropName" maxlength="40" placeholder="${t('airdrop.namePlaceholder')}" value="${escapeHtml(settings.cardName || '')}"></span></label>
+          </div>` : ''}
         <div id="airdropBody"></div>
-        <div class="airdrop-sheet__actions">
-          <button id="airdropRescan" class="ios-btn">${t('airdrop.rescan')}</button>
-          <button id="airdropClose" class="ios-btn primary">${t('airdrop.done')}</button>
-        </div>
-      </div>
-    `;
+        <div class="sheet-pair">
+          <button id="airdropRescan" class="sheet-more">${t('airdrop.rescan')}</button>
+          <button class="sheet-more" data-sheet-close>${t('airdrop.done')}</button>
+        </div>`
+    });
     panel.querySelector('#airdropRescan').onclick = scan;
-    panel.querySelector('#airdropClose').onclick = () => dismissSheet(panel);
   });
 
   await scan();

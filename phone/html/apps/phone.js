@@ -90,6 +90,7 @@ registerPhoneApp('phone', {
     phoneRenderCall(ctx);
     phoneRenderCallScreen(ctx);
     phoneRenderTabs(ctx);
+    phoneContactsTab(ctx);
     await phoneRenderTabsMore(ctx);
   }
 });

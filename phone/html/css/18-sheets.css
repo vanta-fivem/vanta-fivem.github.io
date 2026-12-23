@@ -1,126 +1,202 @@
 /* ==========================================================================
-   Sheets and forms shared by several apps (Banque, Market, Photos, the image
-   import, the photo picker), and DarkChat's dark skin. They kept the ember-
-   names they were born with in the first Ember.
+   The panels sliding up over an app (sheetHtml and confirmSheet,
+   main/05-helpers-nui.js; presentSheet, nav.js): a band in the panel's own
+   colour that says what it is, then its content. Then the fields.
+   What only one panel has is in its app's stylesheet.
    ========================================================================== */
 
-.ember-input,
-.ember-field input,
-.ember-field textarea,
-.ember-field select {
-  width: 100%;
-  border: 0;
-  border-radius: 12px;
-  padding: 12px 14px;
-  font: inherit;
-  font-size: 15px;
-  color: var(--ios-text);
-  background: rgba(120, 120, 128, .14);
-}
-
-.ember-field textarea { resize: none; line-height: 1.4; }
-
-.ember-sheet {
+.ios-sheet.sheet {
+  /* Fixed, not absolute: the app behind may be scrolled (61-phone-frame-color). */
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 88%;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  overflow: auto;
-  scrollbar-width: none;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 30px 30px 0 0;
+  background: var(--ios-bg);
+  backdrop-filter: none;
+  --sheet-accent: var(--sheet-c);
 }
 
-.ember-sheet::-webkit-scrollbar { width: 0; }
+.theme-light .ios-sheet.sheet { --sheet-accent: var(--sheet-a); }
 
-.ember-sheet__head {
+.sheet-top {
+  position: relative;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 13px;
+  min-height: 92px;
+  padding: 18px 16px;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(135deg, var(--sheet-a), var(--sheet-b));
 }
 
-.ember-sheet__head strong { font-size: 21px; font-weight: 750; }
+.sheet-top__icon {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .18);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .28);
+}
 
-.ember-sheet__close {
-  width: 30px;
-  height: 30px;
+.sheet-top__icon svg { width: 28px; height: 28px; }
+
+/* The same picture, large and faint, running off the band's edge. */
+.sheet-top__mark {
+  position: absolute;
+  right: 34px;
+  top: -14px;
+  width: 128px;
+  height: 128px;
+  opacity: .1;
+  transform: rotate(-12deg);
+}
+
+.sheet-top__text { position: relative; flex: 1; min-width: 0; display: grid; gap: 3px; }
+.sheet-top__text strong { font-size: 22px; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; }
+.sheet-top__text small { font-size: 13px; line-height: 1.3; color: rgba(255, 255, 255, .88); }
+
+.sheet-close {
+  position: relative;
+  align-self: flex-start;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
   border: 0;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  color: var(--ios-muted);
-  background: rgba(120, 120, 128, .16);
+  color: #fff;
+  background: rgba(0, 0, 0, .28);
+  cursor: pointer;
 }
 
-.ember-sheet__close svg { width: 14px; height: 14px; }
+/* Easier to hit than it looks. */
+.sheet-close::after { content: ""; position: absolute; inset: -8px; }
+.sheet-close svg { width: 14px; height: 14px; }
+.sheet-close:active { transform: scale(.92); }
 
-.ember-form { display: grid; gap: 10px; }
+.sheet-body {
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 16px 34px;
+}
 
-.field-with-action { display: flex; gap: 7px; }
-.field-with-action input { flex: 1; min-width: 0; }
+.sheet-body > * { flex-shrink: 0; }
+.sheet-body > .ios-list, .sheet-body > .row { margin: 0; }
 
-.field-action {
-  flex-shrink: 0;
-  width: 44px;
+/* The one thing the panel is for: wide, in its colour. */
+.sheet-go {
+  width: 100%;
+  min-height: 52px;
   border: 0;
-  border-radius: 12px;
+  border-radius: 16px;
+  color: #fff;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .1), transparent), var(--sheet-a);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .12s ease, opacity .15s ease;
+}
+
+.sheet-go:active:not(:disabled), .sheet-more:active { transform: scale(.98); }
+.sheet-go:disabled { opacity: .42; cursor: default; }
+
+/* Something else it can do, under it or beside it. */
+.sheet-more {
+  min-height: 46px;
+  border: 0;
+  border-radius: 14px;
+  padding: 0 14px;
+  color: var(--ios-text);
+  background: var(--ios-card);
+  font: inherit;
+  font-size: 15.5px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.sheet-more.is-danger { color: var(--ios-bad); }
+
+.sheet-close:focus-visible, .sheet-go:focus-visible, .sheet-more:focus-visible,
+.sheet-alert button:focus-visible { outline: 2px solid var(--sheet-accent, var(--ios-blue)); outline-offset: 2px; }
+.sheet-close:focus-visible { outline-color: #fff; }
+
+/* Fields: a card of rows, the name above what is typed, a picture before. */
+.sheet-group { border-radius: 16px; background: var(--ios-card); overflow: hidden; }
+
+.sheet-row { display: flex; align-items: center; gap: 12px; padding: 10px 14px; cursor: text; }
+.sheet-row + .sheet-row { border-top: 1px solid var(--ios-line); }
+.sheet-row > svg { width: 21px; height: 21px; flex-shrink: 0; color: var(--sheet-accent); }
+.sheet-row > span { flex: 1; min-width: 0; display: grid; gap: 1px; font-size: 12.5px; font-weight: 600; color: var(--ios-muted); }
+
+.sheet-row input, .sheet-row textarea {
+  width: 100%;
+  border: 0;
+  padding: 2px 0;
+  outline: 0;
+  color: var(--ios-text);
+  background: none;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 500;
+  resize: none;
+}
+
+.sheet-group .ios-row { width: 100%; }
+.sheet-group .ios-row:last-child { border-bottom: 0; }
+.sheet-row:focus-within { box-shadow: inset 3px 0 var(--sheet-accent); }
+.sheet-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sheet :is(input, textarea)::placeholder { color: var(--ios-faint); }
+
+/* A question (confirmSheet): in the middle of the screen, small and red. */
+.ios-sheet.sheet-alert {
+  position: fixed;
+  inset: 0 34px;
+  margin: auto;
+  height: fit-content;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 24px 18px 16px;
+  border: 0;
+  border-radius: 28px;
+  background: var(--ios-elevated);
+  text-align: center;
+}
+
+.sheet-alert.sheet-enter { transform: scale(.9); opacity: 0; }
+.sheet-alert strong { font-size: 19px; font-weight: 750; line-height: 1.2; }
+.sheet-alert p { margin: 0 0 8px; font-size: 14.5px; line-height: 1.4; color: var(--ios-text-2); }
+
+.sheet-alert__icon {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 4px;
   display: grid;
   place-items: center;
-  color: var(--blue);
-  background: rgba(120, 120, 128, .14);
+  border-radius: 50%;
+  color: var(--ios-bad);
+  background: rgba(255, 69, 58, .16) center / cover;
 }
 
-.field-action svg { width: 19px; height: 19px; }
+.sheet-alert__icon svg { width: 30px; height: 30px; }
+.sheet-alert__icon.has-photo { width: 104px; height: 104px; border-radius: 20px; }
 
-.ember-field { display: grid; gap: 5px; }
-
-.ember-field > span {
-  font-size: 11.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .04em;
-  color: var(--ios-muted);
-}
-
-.darkchat-app .ios-search,
-.darkchat-app .ios-list {
-  background: #1c1c1e;
-  color: white;
-}
-
-.darkchat-app .ios-row {
-  color: white;
-  border-bottom-color: rgba(84,84,88,.35);
-}
-
-.darkchat-app .bubble {
-  background: #1c1c1e;
-  color: white;
-}
-
-.darkchat-app {
-  min-height: 100%;
-  background: #000;
-  color: white;
-}
-
-.darkchat-app .ios-large-title {
-  color: white;
-}
-
-.darkchat-app .message-compose {
-  background: transparent;
-}
-
-.darkchat-app .message-input {
-  background: #1c1c1e;
-  color: white;
-  border: 1px solid rgba(84,84,88,.40);
-}
-
-.dark-modal {
-  text-align: center;
-  background: var(--ios-elevated);
-  color: var(--ios-text);
-}
-
-.dark-modal p {
-  margin: 0 12px 12px;
-}
+.sheet-alert button { width: 100%; min-height: 48px; border: 0; border-radius: 14px; font: inherit; font-size: 16.5px; font-weight: 650; cursor: pointer; }
+.sheet-alert__yes { color: #fff; background: #c9302a; }
+.sheet-alert__no { color: var(--ios-text); background: var(--ios-fill); }

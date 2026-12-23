@@ -44,28 +44,7 @@ registerPhoneApp('mail', {
         return mail.from_contact || mail.from_name || mail.from_address;
       },
       date: (mail) => new Date((Number(mail.ts) || 0) * 1000),
-      // Asked of a sheet over the app: a choice, then onConfirm.
-      confirm({ title, text, confirm, cancel = t('common.cancel'), onConfirm }) {
-        const panel = ctx.panel;
-        presentSheet(panel, () => {
-          panel.innerHTML = `
-            <div class="ios-sheet" role="dialog" aria-label="${escapeHtml(title)}">
-              <div class="ios-sheet__bar"></div>
-              <div class="ios-large-title compact">${escapeHtml(title)}</div>
-              <p class="muted">${escapeHtml(text)}</p>
-              <div class="ios-list inset">
-                <button class="ios-row danger" data-act="confirm">${escapeHtml(confirm)}</button>
-                <button class="ios-row" data-act="cancel">${escapeHtml(cancel)}</button>
-              </div>
-            </div>
-          `;
-          panel.querySelector('[data-act="cancel"]').onclick = () => dismissSheet(panel);
-          panel.querySelector('[data-act="confirm"]').onclick = () => {
-            dismissSheet(panel);
-            onConfirm();
-          };
-        });
-      }
+      confirm: (question) => confirmSheet(ctx.panel, question)
     };
 
     mailSetupView(ctx);

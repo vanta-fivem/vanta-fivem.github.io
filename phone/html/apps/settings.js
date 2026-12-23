@@ -47,12 +47,11 @@ registerPhoneApp('settings', {
             <span class="ios-row-main"><strong>${t('settings.silent')}</strong><small>${t('settings.silentHint')}</small></span>
             <input id="silent" type="checkbox" ${s.silent ? 'checked' : ''}>
           </label>
-          <div class="ios-row settings-row">
+          <button type="button" id="ringtoneRow" class="ios-row settings-row">
             <span class="settings-glyph settings-glyph--pink"><svg class="i" viewBox="0 0 24 24"><use href="#icon-bell"></use></svg></span>
-            <label class="ios-row-main" for="ringtone"><strong>${t('settings.ringtone')}</strong></label>
-            <select id="ringtone" class="select settings-select"></select>
-            <button id="ringPreview" class="ios-circle-btn subtle" aria-label="${t('settings.ringtonePreview')}" title="${t('settings.listen')}"><svg class="i" viewBox="0 0 24 24"><use href="#icon-speaker"></use></svg></button>
-          </div>
+            <span class="ios-row-main"><strong>${t('settings.ringtone')}</strong></span>
+            <span class="settings-value settings-value--cut"></span>
+          </button>
           <label class="ios-row settings-row" for="hiddenNumber">
             <span class="settings-glyph settings-glyph--green"><svg class="i" viewBox="0 0 24 24"><use href="#icon-phone"></use></svg></span>
             <span class="ios-row-main"><strong>${t('settings.hiddenNumber')}</strong><small>${t('settings.hiddenNumberHint')}</small></span>
@@ -150,22 +149,12 @@ registerPhoneApp('settings', {
       }
     };
 
-    // The ringtones the server offers; a saved one it no longer has falls
-    // back to the first.
-    const ringtoneSelect = root.querySelector('#ringtone');
-    const ringtones = Phone.state.ringtones && Phone.state.ringtones.length
-      ? Phone.state.ringtones
-      : [{ id: 'opening', label: 'Opening' }];
-    ringtones.forEach(tone => {
-      const option = document.createElement('option');
-      option.value = tone.id;
-      option.textContent = tone.label || tone.id;
-      ringtoneSelect.appendChild(option);
-    });
-    ringtoneSelect.value = ringtones.some(tone => tone.id === s.ringtone) ? s.ringtone : ringtones[0].id;
-    root.querySelector('#ringPreview').onclick = () => {
-      if (typeof PhoneSounds !== 'undefined') PhoneSounds.preview(ringtoneSelect.value);
-    };
+    // The phone's ringtones and the player's own: apps/settings-ringtone.js.
+    const ringtoneRow = root.querySelector('#ringtoneRow');
+    const paintRingtone = () => { ringtoneRow.querySelector('.settings-value').textContent = ringtoneInUse().label; };
+    ringtoneRow.onclick = () => openRingtoneSheet(root.querySelector('#settingsPanel'), paintRingtone);
+    paintRingtone();
+    loadOwnTones().then(paintRingtone);
 
     // Every change is saved as it is made, the way a phone's settings are -
     // airplane mode in particular has to take effect the moment it is switched.
@@ -176,7 +165,6 @@ registerPhoneApp('settings', {
         silent: root.querySelector('#silent').checked,
         airplane: root.querySelector('#airplane').checked,
         hiddenNumber: root.querySelector('#hiddenNumber').checked,
-        ringtone: ringtoneSelect.value,
         brightness: Number(root.querySelector('#brightness').value) || 1
       };
       Phone.state.settings = next;
@@ -189,7 +177,7 @@ registerPhoneApp('settings', {
       }
     }
 
-    ['#airplane', '#silent', '#hiddenNumber', '#lightMode', '#ringtone', '#brightness']
+    ['#airplane', '#silent', '#hiddenNumber', '#lightMode', '#brightness']
       .forEach(selector => root.querySelector(selector).addEventListener('change', save));
     // The phone's size is this PC's, not the SIM's: saved apart (main/09-input.js).
     // Applied when the slider is let go - resized while it is dragged, the
@@ -209,10 +197,6 @@ registerPhoneApp('settings', {
       const paint = () => el.style.setProperty('--fill', `${((el.value - el.min) / (el.max - el.min)) * 100}%`);
       el.addEventListener('input', paint);
       paint();
-    });
-
-    root.querySelector('#ringtone').addEventListener('change', () => {
-      if (typeof PhoneSounds !== 'undefined') PhoneSounds.preview(ringtoneSelect.value);
     });
 
     // Fond d'ecran: each screen shows its own wallpaper; touching it picks a

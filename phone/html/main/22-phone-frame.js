@@ -100,10 +100,11 @@ function frameSwatchStyle(hex) {
 // The sheet over Settings. onChange(hex) tells Settings to redraw its row.
 function openFrameColorSheet(panel, onChange) {
   presentSheet(panel, () => {
-    panel.innerHTML = `
-      <div class="ios-sheet fc-sheet" role="dialog" aria-label="${t('settings.frameColor')}">
-        <div class="ios-sheet__bar"></div>
-        <div class="ios-large-title compact">${t('settings.frameColor')}</div>
+    panel.innerHTML = sheetHtml('frame', {
+      title: t('settings.frameColor'),
+      sub: t('frame.sheetHint'),
+      cls: 'fc-sheet',
+      body: `
         <div class="fc-grid">
           ${FRAME_PRESETS.map(([id, hex]) => `
             <button type="button" class="fc-swatch" data-color="${hex}" aria-label="${t(`frame.c.${id}`)}">
@@ -117,8 +118,10 @@ function openFrameColorSheet(panel, onChange) {
             <label class="fc-bar"><span>${t(`frame.${bar}`)}</span>
               <input type="range" class="fc-range fc-range--${bar}" data-bar="${i}" min="${i === 2 ? 10 : 0}" max="${i === 0 ? 360 : i === 2 ? 90 : 100}" step="1"></label>`).join('')}
         </div>
-        <button type="button" class="fc-done">${t('frame.done')}</button>
-      </div>`;
+        <button type="button" class="sheet-go" data-sheet-close>${t('frame.done')}</button>`
+    });
+    // The little phone of the band wears the colour being tried.
+    const worn = panel.querySelector('.sheet-top__icon');
     const bars = [...panel.querySelectorAll('.fc-range')];
     const preview = panel.querySelector('.fc-preview');
 
@@ -134,6 +137,7 @@ function openFrameColorSheet(panel, onChange) {
       if (!fromBars) [h, s, Math.max(10, Math.min(90, l))].forEach((v, i) => { bars[i].value = String(v); });
       paintBars(Number(bars[0].value), Number(bars[1].value), Number(bars[2].value));
       preview.setAttribute('style', frameSwatchStyle(hex));
+      worn.style.color = hex;
       panel.querySelectorAll('.fc-swatch').forEach(el => {
         const on = el.dataset.color === hex;
         el.classList.toggle('is-on', on);
@@ -153,7 +157,6 @@ function openFrameColorSheet(panel, onChange) {
       bar.addEventListener('input', () => { setFrameColor(fromBars(), false); show(frameColor, true); });
       bar.addEventListener('change', () => setFrameColor(fromBars(), true));
     });
-    panel.querySelector('.fc-done').onclick = () => dismissSheet(panel);
     show(frameColor, false);
   });
 }

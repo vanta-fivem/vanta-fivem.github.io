@@ -3,31 +3,47 @@ function contactsEditor(ctx) {
   Object.assign(ctx, { showEditor, isFavorite });
     function showEditor(contact = {}) {
       let photo = contact.avatar || '';
+      const groups = ctx.groups || [];
+      let groupId = Number(contact.group_id) || 0;
       presentSheet(panel, () => {
-      panel.innerHTML = `
-        <div class="ios-sheet">
-          <div class="ios-sheet__bar"></div>
-          <div class="ios-large-title compact">${contact.id ? t('contacts.edit') : t('contacts.new')}</div>
-          <div class="contact-photo-field">
-            <span id="editAvatarPreview"></span>
-            <button id="editAvatarPick" class="ios-btn">${t('photo.pick')}</button>
-            <button id="editAvatarClear" class="ios-btn">${t('common.remove')}</button>
+      panel.innerHTML = sheetHtml('contact', {
+        title: contact.id ? t('contacts.editTitle') : t('contacts.new'),
+        sub: contact.id ? (contact.name || '') : t('contacts.sheetHint'),
+        body: `
+          <div class="edit-photo">
+            <button type="button" id="editAvatarPick" class="edit-photo__pick" aria-label="${t('photo.pick')}">
+              <span id="editAvatarPreview"></span>
+              <span class="edit-photo__badge">${sheetIcon('camera')}</span>
+            </button>
+            <button type="button" id="editAvatarClear" class="edit-photo__clear">${t('contacts.removePhoto')}</button>
           </div>
-          <input id="editName" class="input" placeholder="${t('contacts.name')}" maxlength="80" value="${escapeHtml(contact.name || '')}">
-          <input id="editNumber" class="input" placeholder="${numberExample()}" maxlength="16" value="${escapeHtml(contact.number || '')}">
-          <div class="row">
-            <button id="saveContact" class="ios-btn primary">${t('common.save')}</button>
-            <button id="cancelContact" class="ios-btn">${t('common.cancel')}</button>
+          <div class="sheet-group">
+            <label class="sheet-row">${sheetIcon('person')}<span>${t('contacts.name')}<input id="editName" maxlength="80" value="${escapeHtml(contact.name || '')}"></span></label>
+            <label class="sheet-row">${sheetIcon('phone')}<span>${t('contacts.number')}<input id="editNumber" placeholder="${numberExample()}" maxlength="16" value="${escapeHtml(contact.number || '')}"></span></label>
           </div>
-        </div>
-      `;
+          ${groups.length ? `
+            <div class="edit-groups" role="radiogroup" aria-label="${t('contacts.viewGroups')}">
+              ${[{ id: 0, name: t('contacts.noGroup') }, ...groups].map(group => `<button type="button" role="radio" data-group="${Number(group.id)}" aria-checked="${Number(group.id) === groupId}" style="--group:${group.id ? groupColors(group.color)[0] : 'var(--ios-faint)'}">${escapeHtml(group.name)}</button>`).join('')}
+            </div>` : ''}
+          <button id="saveContact" class="sheet-go">${t('common.save')}</button>`
+      });
 
       function drawPhoto() {
         const name = panel.querySelector('#editName')?.value || contact.name || '';
-        panel.querySelector('#editAvatarPreview').innerHTML = avatar({ name, avatar: photo });
+        panel.querySelector('#editAvatarPreview').innerHTML = avatar({ name, avatar: photo }, true);
         panel.querySelector('#editAvatarClear').hidden = !photo;
       }
       drawPhoto();
+      // The initial on the disc follows the name being typed.
+      panel.querySelector('#editName').oninput = drawPhoto;
+
+      panel.querySelectorAll('[data-group]').forEach(chip => {
+        chip.onclick = () => {
+          groupId = Number(chip.dataset.group);
+          panel.querySelectorAll('[data-group]').forEach(other => other.setAttribute('aria-checked', String(other === chip)));
+          panel.querySelector('.ios-sheet').classList.add('is-touched');
+        };
+      });
 
       panel.querySelector('#editAvatarPick').onclick = () => {
         // A panel of its own, over the editor rather than in place of it.
@@ -41,13 +57,13 @@ function contactsEditor(ctx) {
         drawPhoto();
       };
 
-      panel.querySelector('#cancelContact').onclick = () => dismissSheet(panel);
       panel.querySelector('#saveContact').onclick = async () => {
         const payload = {
           id: contact.id,
           name: panel.querySelector('#editName').value.trim(),
           number: panel.querySelector('#editNumber').value.trim(),
-          avatar: photo
+          avatar: photo,
+          group: groupId
         };
         const saved = await nuiRequest('contacts:save', payload);
         if (saved.ok) {

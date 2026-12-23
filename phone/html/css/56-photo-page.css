@@ -125,35 +125,53 @@
 .photo-page__action.is-danger { color: var(--ios-bad); }
 
 /* The questions it asks: which screen for a wallpaper, and before deleting. */
-.photo-choice { display: grid; gap: 8px; }
+/* Where the photo goes: little screens already wearing it. */
+.wp-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 
-.photo-choice__title {
-  margin: 0 6px 4px;
-  font-size: 13px;
-  line-height: 1.35;
-  color: var(--ios-muted);
-  text-align: center;
-}
-
-.photo-choice__btn {
-  min-height: 48px;
+.wp-choices button {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 10px;
+  padding: 14px 6px;
   border: 0;
-  border-radius: 14px;
-  background: var(--ios-fill);
-  color: var(--ios-blue);
+  border-radius: 20px;
+  color: var(--ios-text);
+  background: var(--ios-card);
   font: inherit;
-  font-size: 17px;
+  font-size: 13.5px;
+  font-weight: 650;
+  line-height: 1.2;
   cursor: pointer;
+  transition: transform .12s ease;
 }
 
-.photo-choice__btn.is-danger { color: var(--ios-bad); font-weight: 600; }
-.photo-choice__btn.is-cancel { margin-top: 4px; font-weight: 600; }
-.photo-choice__btn:active { background: var(--ios-fill-strong); }
+.wp-choices button:active { transform: scale(.96); }
+.wp-choices button > span { position: relative; width: 82px; height: 128px; display: grid; place-items: center; }
+
+.wp-mini {
+  position: relative;
+  width: 66px;
+  height: 128px;
+  border: 3px solid #0b0b0d;
+  border-radius: 15px;
+  background: linear-gradient(160deg, #5b3fc4, #12333f) center / cover;
+  box-shadow: 0 0 0 1px var(--ios-line), 0 8px 18px rgba(0, 0, 0, .3);
+  overflow: hidden;
+}
+
+/* The lock screen's clock; the home screen's icons. */
+.wp-mini b { position: absolute; top: 15px; left: 0; right: 0; text-align: center; font-size: 17px; font-style: normal; font-weight: 800; color: #fff; text-shadow: 0 1px 4px rgba(0, 0, 0, .6); }
+.wp-mini u { position: absolute; inset: 14px 8px 34px; background: radial-gradient(circle, #fff 4.6px, transparent 5.2px) 0 0 / 14.6px 18px; opacity: .92; }
+
+.wp-choices .is-pair .wp-mini { position: absolute; top: 0; left: 0; width: 56px; height: 108px; }
+.wp-choices .is-pair .wp-mini + .wp-mini { top: 20px; left: 26px; }
+.wp-mini + .wp-mini u { inset: 14px 7px 26px; background-size: 12px 16px; }
 
 .photo-page__back:focus-visible,
 .photo-page__step:focus-visible,
 .photo-page__action:focus-visible,
-.photo-choice__btn:focus-visible {
+.wp-choices button:focus-visible {
   outline: 2px solid var(--ios-blue);
   outline-offset: -2px;
 }

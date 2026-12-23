@@ -55,7 +55,7 @@
   max-height: 58vh;
   display: grid;
   place-items: center;
-  border-radius: 14px;
+  border-radius: 20px;
   overflow: hidden;
   background: #000;
 }
@@ -70,16 +70,6 @@
 .sms-photo__loading {
   color: rgba(255, 255, 255, .7);
   font-size: 13px;
-}
-
-.sms-photo__actions {
-  display: flex;
-  gap: 8px;
-  margin-top: 10px;
-}
-
-.sms-photo__actions .ios-btn {
-  flex: 1;
 }
 
 /* Settings rows with the coloured square glyph, as on a phone. */
@@ -117,6 +107,7 @@
 .settings-slider:active { background: transparent; }
 .settings-slider .ios-row-main strong { font-weight: 600; }
 .settings-value { font-size: 15px; font-variant-numeric: tabular-nums; color: var(--ios-muted); }
+.settings-value--cut { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .settings-track { flex: 1 0 100%; display: flex; align-items: center; gap: 12px; padding: 0 2px; color: var(--ios-muted); }
 .settings-track .i { flex-shrink: 0; }
 .settings-track .is-small { width: 15px; height: 15px; }

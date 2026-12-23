@@ -85,35 +85,43 @@ function messagesGroupInfo(ctx) {
     const skip = new Set(hide);
     presentSheet(panel, () => {
       const people = ctx.contacts.filter(contact => contact.number && !skip.has(contact.number));
-      panel.innerHTML = `
-        <div class="ios-sheet pick-contacts">
-          <div class="ios-sheet__bar"></div>
-          <div class="pick-contacts__head">
-            <button type="button" class="pick-contacts__cancel" data-act="cancel">${t('common.cancel')}</button>
-            <strong>${t('messages.pickContacts')}</strong>
-            <button type="button" class="pick-contacts__done" data-act="done">${t('messages.pickDone')}</button>
+      panel.innerHTML = sheetHtml('group', {
+        title: t('messages.pickContacts'),
+        sub: t('messages.pickHint'),
+        cls: 'pick-contacts',
+        body: `
+          <div class="sheet-group">
+            <label class="sheet-row">${sheetIcon('phone')}<span>${t('messages.pickOther')}<input id="pickNumber" placeholder="${numberExample()}"></span></label>
           </div>
-          <input id="pickNumber" class="input" placeholder="${t('messages.pickTyped', { example: numberExample() })}">
-          <div class="ios-list inset pick-contacts__list">
+          <div class="sheet-group pick-contacts__list">
             ${people.length ? people.map(contact => `
               <label class="ios-row">
-                <span class="contact-avatar">${escapeHtml(String(contact.name || '?').slice(0, 1).toUpperCase())}</span>
+                ${contactAvatar(contact)}
                 <span class="ios-row-main"><strong>${escapeHtml(contact.name || contact.number)}</strong><small>${escapeHtml(contact.number)}</small></span>
                 <input type="checkbox" value="${escapeHtml(contact.number)}" ${chosen.has(contact.number) ? 'checked' : ''}>
               </label>
             `).join('') : `<div class="ios-empty"><span>${t('contacts.none')}</span></div>`}
           </div>
-        </div>
-      `;
-      panel.querySelectorAll('.pick-contacts__list input').forEach(box => {
-        box.onchange = () => (box.checked ? chosen.add(box.value) : chosen.delete(box.value));
+          <button type="button" class="sheet-go" data-act="done"></button>`
       });
-      panel.querySelector('[data-act="cancel"]').onclick = () => dismissSheet(panel);
-      panel.querySelector('[data-act="done"]').onclick = () => {
-        const typed = panel.querySelector('#pickNumber').value.split(/[,;]+/).map(n => n.trim()).filter(Boolean);
-        typed.forEach(number => chosen.add(number));
+      const other = panel.querySelector('#pickNumber');
+      const choose = panel.querySelector('[data-act="done"]');
+      const typed = () => other.value.split(/[,;]+/).map(n => n.trim()).filter(Boolean);
+      // How many it would take, on the button itself.
+      const count = () => {
+        const total = new Set([...chosen, ...typed()]).size;
+        choose.disabled = !total;
+        choose.textContent = total ? t('messages.pickUse', { n: total }) : t('messages.pickDone');
+      };
+      panel.querySelectorAll('.pick-contacts__list input').forEach(box => {
+        box.onchange = () => { box.checked ? chosen.add(box.value) : chosen.delete(box.value); count(); };
+      });
+      other.oninput = count;
+      count();
+      choose.onclick = () => {
+        typed().forEach(number => chosen.add(number));
         dismissSheet(panel);
-        if (chosen.size) done([...chosen]);
+        done([...chosen]);
       };
     });
   }

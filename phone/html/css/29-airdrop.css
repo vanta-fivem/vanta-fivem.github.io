@@ -115,62 +115,41 @@
   outline-offset: 2px;
 }
 
-.airdrop-sheet__head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.airdrop-sheet__head > span:last-child {
-  display: grid;
-}
-
-.airdrop-sheet__head strong {
-  font-size: 19px;
-}
-
-.airdrop-sheet__head small {
-  color: var(--ios-muted);
-}
-
-.airdrop-field {
-  display: grid;
-  gap: 6px;
-  margin-bottom: 12px;
-  font-size: 13px;
-  color: var(--ios-muted);
-}
-
-.airdrop-field .input {
-  margin: 0;
-}
-
+/* A phone calling out, rings leaving it. */
 .airdrop-scan {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 18px 6px;
-  color: var(--ios-muted);
-  font-size: 14px;
+  display: grid;
+  justify-items: center;
+  gap: 34px;
+  padding: 44px 6px 22px;
+  color: var(--ios-text-2);
+  font-size: 14.5px;
+  font-weight: 600;
 }
 
 .airdrop-scan__pulse {
   position: relative;
-  width: 14px;
-  height: 14px;
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
   border-radius: 50%;
-  background: var(--blue);
+  color: #fff;
+  background: var(--sheet-a);
 }
 
+.airdrop-scan__pulse svg { width: 26px; height: 26px; }
+
+.airdrop-scan__pulse::before,
 .airdrop-scan__pulse::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  border: 2px solid var(--blue);
-  animation: airdrop-ping 1.1s ease-out infinite;
+  border: 2px solid var(--sheet-accent);
+  animation: airdrop-ping 1.6s ease-out infinite;
 }
+
+.airdrop-scan__pulse::after { animation-delay: .8s; }
 
 .airdrop-target__icon {
   width: 36px;
@@ -198,13 +177,6 @@
   color: var(--green);
 }
 
-.airdrop-sheet__actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: 12px;
-}
-
 @keyframes airdrop-fade {
   from { opacity: 0; }
 }
@@ -221,21 +193,9 @@
 @media (prefers-reduced-motion: reduce) {
   .airdrop-prompt,
   .airdrop-card,
+  .airdrop-scan__pulse::before,
   .airdrop-scan__pulse::after,
   .bubble-photo__wait {
     animation: none;
   }
 }
-
-/* A contact's photo, picked from the gallery in the editor. */
-.contact-photo-field {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 10px;
-}
-
-.contact-photo-field .ios-btn {
-  min-height: 36px;
-}
-

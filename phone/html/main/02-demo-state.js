@@ -24,8 +24,8 @@ const demoState = {
   sim: defaultDemoSim,
   simCards: [],
   installed: ['phone', 'contacts', 'messages', 'settings', 'bank', 'maps', 'camera', 'gallery', 'flux', 'ember', 'market', 'darkchat', 'calculator', 'notes', 'clock', 'mail', 'announces'],
-  settings: { theme: 'dark', hiddenNumber: false, airplane: false, silent: false, ringtone: 'opening', cardName: '' },
-  ringtones: [{ id: 'opening', label: 'Opening' }, { id: 'radar', label: 'Radar' }, { id: 'silk', label: 'Silk' }],
+  settings: { theme: 'dark', hiddenNumber: false, airplane: false, silent: false, ringtone: 'vanta', cardName: '' },
+  ringtones: ['Vanta', 'Neon', 'Vespucci', 'Vinewood', 'Grove', 'Pixel', 'Sandy', 'Chiliad', 'Paleto', 'Dispatch', 'Pulse', 'Classic'].map(label => ({ id: label.toLowerCase(), label })),
   contacts: [
     { id: 1, name: 'Mecano', number: '555-2048', favorite: 1 },
     { id: 2, name: 'Lina', number: '555-3311', favorite: 0 }
@@ -107,4 +107,41 @@ function demoAnnounces(action, payload) {
     return { ok: true, data: {} };
   }
   return { ok: false, error: t('request.unknown', { action }) };
+}
+
+function demoAppStore() {
+  return [
+    { appID: 'bank', name: 'Banque', description: 'Solde, historique et virements.' },
+    { appID: 'maps', name: 'Plans', description: 'GPS et points utiles.' },
+    { appID: 'camera', name: 'Camera', description: 'Photos et filtres.' },
+    { appID: 'gallery', name: 'Galerie', description: 'Photos sauvegardees.' },
+    { appID: 'flux', name: 'Flux', description: 'Feed social.' },
+    { appID: 'ember', name: 'Ember', description: 'Rencontres.' },
+    { appID: 'market', name: 'Market', description: 'Annonces vehicules.' },
+    { appID: 'services', name: 'Services', description: 'Entreprises.' },
+    { appID: 'home', name: 'Maison', description: 'Proprietes.' },
+    { appID: 'garage', name: 'Garage', description: 'Vehicules.' },
+    { appID: 'darkchat', name: 'DarkChat', description: 'Salons anonymes.' },
+    { appID: 'calculator', name: 'Calculatrice', description: 'Calculatrice.' },
+    { appID: 'notes', name: 'Notes', description: 'Notes.' },
+    { appID: 'clock', name: 'Horloge', description: 'Alarmes.' }
+  ];
+}
+
+// Contact groups in the preview (server/requests/24-contact-groups.lua).
+const demoGroupList = [{ id: 1, name: 'Travail', color: 'orange', manual: 0 }];
+function demoContactGroups(action, payload) {
+  const at = demoGroupList.findIndex(group => group.id === Number(payload.id));
+  const leave = (id) => demoState.contacts.forEach(contact => { if (Number(contact.group_id) === id) Object.assign(contact, { group_id: null, position: 0 }); });
+  if (action === 'contacts:groups') return { ok: true, data: demoGroupList.map(group => ({ ...group })) };
+  if (action === 'contacts:orderGroups') demoGroupList.sort((a, b) => payload.ids.indexOf(a.id) - payload.ids.indexOf(b.id));
+  if (action === 'contacts:deleteGroup' && at >= 0) { leave(demoGroupList[at].id); demoGroupList.splice(at, 1); }
+  if (action === 'contacts:saveGroup') {
+    const group = { id: Number(payload.id) || Date.now(), name: payload.name, color: payload.color, manual: payload.manual ? 1 : 0 };
+    if (at >= 0) demoGroupList[at] = group; else demoGroupList.push(group);
+    leave(group.id);
+    payload.members.forEach((id, index) => { const contact = demoState.contacts.find(c => c.id === id); if (contact) Object.assign(contact, { group_id: group.id, position: index + 1 }); });
+    return { ok: true, data: { id: group.id } };
+  }
+  return { ok: true, data: {} };
 }

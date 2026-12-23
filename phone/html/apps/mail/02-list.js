@@ -29,7 +29,7 @@ function mailListView(ctx) {
     const shown = state.mails.filter(mail => !query || [ctx.who(mail, state.box), mail.subject, mail.excerpt]
       .some(text => String(text || '').toLowerCase().includes(query)));
     if (shown.length) {
-      body.innerHTML = `<div class="ios-list">${shown.map(row).join('')}</div>`;
+      body.innerHTML = `<div class="mail-list">${shown.map(row).join('')}</div>`;
     } else if (query) {
       body.innerHTML = emptyState({ glyph: 'search', title: t('common.noResults'), subtitle: t('mail.noMatchHint'), compact: true });
     } else {
@@ -63,13 +63,14 @@ function mailListView(ctx) {
   ctx.showList = (direction) => {
     state.view = 'list';
     renderView(ctx.holder, (view) => {
+      view.classList.add('mail-list-view');
       view.innerHTML = `
         <div class="ios-large-title">
           <span>${t('app.mail')}</span>
           <button class="ios-circle-btn mail-new" data-act="compose" aria-label="${t('mail.new')}">${ctx.icon('compose')}</button>
         </div>
         <p class="mail-me">${escapeHtml(state.me)}</p>
-        <div class="ios-tabs mail-boxes" role="tablist" aria-label="${t('mail.boxes')}">
+        <div class="ios-tabs slide-tabs mail-boxes${state.box === 'sent' ? ' is-second' : ''}" role="tablist" aria-label="${t('mail.boxes')}">
           ${['inbox', 'sent'].map(box => `
             <button role="tab" data-box="${box}" class="${box === state.box ? 'active' : ''}" aria-selected="${box === state.box}">${t(`mail.${box}`)}</button>`).join('')}
         </div>
@@ -86,6 +87,7 @@ function mailListView(ctx) {
         tab.onclick = () => {
           if (tab.dataset.box === state.box) return;
           state.box = tab.dataset.box;
+          view.querySelector('.mail-boxes').classList.toggle('is-second', state.box === 'sent');
           view.querySelectorAll('[data-box]').forEach(other => {
             other.classList.toggle('active', other === tab);
             other.setAttribute('aria-selected', String(other === tab));

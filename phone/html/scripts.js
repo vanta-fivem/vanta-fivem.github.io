@@ -16,7 +16,9 @@ const PHONE_SCRIPTS = [
   'nav-bubble.js',
   'drag-scroll.js',
   'sounds/01-synth.js',
-  'sounds/02-player.js',
+  'sounds/02-ringtones.js',
+  'sounds/03-own-ringtones.js',
+  'sounds/04-player.js',
 
   // The phone itself: texts, state, requests, the apps' frame, opening, notifications.
   'main/00-i18n.js',
@@ -43,6 +45,7 @@ const PHONE_SCRIPTS = [
   'main/21-phone-keys.js',
   'main/22-phone-frame.js',
   'main/23-phone-lock.js',
+  'main/24-setup.js',
 
   // The preview's stand-in for the server; not used in game.
   'flux-demo/01-data.js',
@@ -66,6 +69,7 @@ const PHONE_SCRIPTS = [
   'apps/contacts/02-editor.js',
   'apps/contacts/03-list.js',
   'apps/contacts/04-card.js',
+  'apps/contacts/05-groups.js',
   'apps/contacts.js',
   'apps/messages/01-setup.js',
   'apps/messages/02-list.js',
@@ -83,6 +87,7 @@ const PHONE_SCRIPTS = [
   'apps/phone/06-call-screen.js',
   'apps/phone/07-tabs.js',
   'apps/phone/08-tabs-more.js',
+  'apps/phone/09-contacts.js',
   'apps/phone.js',
   'apps/bank.js',
   'apps/maps.js',
@@ -142,7 +147,10 @@ const PHONE_SCRIPTS = [
   'apps/mail/04-compose.js',
   'apps/mail.js',
   'apps/settings.js',
-  'apps/settings-lock.js'
+  'apps/settings-lock.js',
+  'apps/settings-ringtone.js',
+  'apps/settings-ringtone-cut.js',
+  'apps/settings-language.js'
 ];
 
 PHONE_SCRIPTS.forEach(src => {

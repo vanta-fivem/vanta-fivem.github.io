@@ -24,29 +24,29 @@
 .listing__photo.is-loading { animation: photo-wait .9s ease-in-out infinite alternate; }
 
 /* A new listing's photo: picked from the gallery, shown in place. */
-.market-photo { display: flex; align-items: center; gap: 8px; }
+.market-photo { position: relative; }
 
 .market-photo__pick {
-  flex: 1;
-  min-height: 88px;
+  width: 100%;
+  min-height: 118px;
   padding: 10px;
-  border: 1px dashed rgba(120, 120, 128, .45);
-  border-radius: 12px;
+  border: 2px dashed var(--sheet-accent);
+  border-radius: 20px;
   display: grid;
-  place-items: center;
-  gap: 4px;
-  background-color: rgba(120, 120, 128, .1);
-  background-size: cover;
-  background-position: center;
-  color: var(--ios-muted);
+  place-content: center;
+  justify-items: center;
+  gap: 6px;
+  background: var(--ios-card) center / cover;
+  color: var(--ios-text-2);
   font: inherit;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 650;
   cursor: pointer;
 }
 
-.market-photo__pick svg { width: 22px; height: 22px; }
-.market-photo__pick.has-photo { min-height: 132px; border-style: solid; }
+.market-photo__pick svg { width: 32px; height: 32px; color: var(--sheet-accent); }
+.market-photo__pick.has-photo { min-height: 176px; border: 0; }
+.market-photo__remove { position: absolute; right: 10px; bottom: 10px; min-height: 34px; padding: 0 14px; border: 0; border-radius: 999px; color: #fff; background: rgba(0, 0, 0, .62); font: inherit; font-size: 13.5px; font-weight: 650; cursor: pointer; }
 .market-photo__pick.has-photo > * { display: none; }
 .market-photo__pick[aria-busy="true"] { animation: photo-wait .9s ease-in-out infinite alternate; cursor: progress; }
 

@@ -116,18 +116,16 @@ registerPhoneApp('announces', {
 
     function compose() {
       presentSheet(panel, () => {
-        panel.innerHTML = `
-          <div class="ios-sheet ann-sheet" role="dialog" aria-label="${t('announces.new')}">
-            <div class="ios-sheet__bar"></div>
-            <div class="ios-large-title compact">${t('announces.new')}</div>
-            <p class="ann-sheet__as">${escapeHtml(t('announces.as', { label: state.as }))}</p>
-            <textarea class="ann-sheet__text" maxlength="${state.max}" placeholder="${t('announces.placeholder')}" aria-label="${t('announces.new')}"></textarea>
-            <div class="ann-sheet__foot"><small class="ann-sheet__left">0 / ${state.max}</small><p class="ann-sheet__error" role="alert"></p></div>
-            <div class="ann-sheet__actions">
-              <button class="ann-sheet__btn" data-act="cancel">${t('common.cancel')}</button>
-              <button class="ann-sheet__btn primary" data-act="post" disabled>${t('announces.publish')}</button>
+        panel.innerHTML = sheetHtml('announce', {
+          title: t('announces.new'),
+          sub: t('announces.as', { label: state.as }),
+          body: `
+            <div class="ann-sheet__card">
+              <textarea class="ann-sheet__text" maxlength="${state.max}" placeholder="${t('announces.placeholder')}" aria-label="${t('announces.new')}"></textarea>
+              <div class="ann-sheet__foot"><p class="ann-sheet__error" role="alert"></p><small class="ann-sheet__left">0 / ${state.max}</small></div>
             </div>
-          </div>`;
+            <button class="sheet-go" data-act="post" disabled>${t('announces.publish')}</button>`
+        });
         const text = panel.querySelector('.ann-sheet__text');
         const left = panel.querySelector('.ann-sheet__left');
         const error = panel.querySelector('.ann-sheet__error');
@@ -137,7 +135,6 @@ registerPhoneApp('announces', {
           error.textContent = '';
           send.disabled = !text.value.trim();
         };
-        panel.querySelector('[data-act="cancel"]').onclick = () => dismissSheet(panel);
         send.onclick = async () => {
           send.disabled = true;
           const res = await nuiRequest('announces:post', { text: text.value });

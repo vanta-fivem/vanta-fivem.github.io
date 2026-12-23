@@ -32,8 +32,8 @@ function dayLabel(value) {
 
   if (days === 0) return t('chat.today');
   if (days === 1) return t('chat.yesterday');
-  if (days < 7) return date.toLocaleDateString(dateLocale(), { weekday: 'long' });
-  return date.toLocaleDateString(dateLocale(), { day: 'numeric', month: 'long' });
+  if (days < 7) return sentenceCase(date.toLocaleDateString(dateLocale(), { weekday: 'long' }));
+  return sentenceCase(date.toLocaleDateString(dateLocale(), { day: 'numeric', month: 'long' }));
 }
 
 // What a thread list shows on the right of each row: the clock for today,

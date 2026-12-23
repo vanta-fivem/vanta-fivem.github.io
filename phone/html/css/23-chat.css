@@ -26,7 +26,6 @@
   font-size: 11px;
   font-weight: 800;
   letter-spacing: .3px;
-  text-transform: capitalize;
   color: var(--ios-muted);
   background: rgba(120, 120, 128, .14);
   border-radius: 999px;
@@ -178,45 +177,6 @@
   color: #b7325a;
 }
 
-/* --- Skin: DarkChat ------------------------------------------------------- */
-
-/* Closer to an IRC client than to a texting app: flat blocks, a coloured
-   handle per speaker, and a monospaced feel so codes and links stay readable. */
-.chat[data-variant="dark"] { padding: 4px 4px 6px; }
-
-.chat[data-variant="dark"] .chat-line { max-width: 90%; }
-
-.chat[data-variant="dark"] .bubble {
-  border-radius: 10px;
-  background: #17171a;
-  color: #e8e8ea;
-  border: 1px solid rgba(84, 84, 88, .38);
-  border-left: 2px solid rgba(120, 120, 128, .5);
-  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
-  font-size: 13.5px;
-  line-height: 1.45;
-}
-
-.chat[data-variant="dark"] .bubble.me {
-  background: #10231a;
-  border-color: rgba(52, 199, 89, .32);
-  border-left-color: #34c759;
-  color: #d8f5e2;
-}
-
-.chat[data-variant="dark"] .bubble--tail,
-.chat[data-variant="dark"] .bubble--joined { border-radius: 10px; }
-
-.chat[data-variant="dark"] .chat-day span {
-  background: rgba(84, 84, 88, .3);
-  color: rgba(235, 235, 245, .6);
-}
-
-.chat[data-variant="dark"] .chat-meta {
-  color: rgba(235, 235, 245, .38);
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-}
-
 /* --- Empty conversation --------------------------------------------------- */
 
 .chat-empty {
@@ -241,13 +201,6 @@
 .chat-empty__glyph .i { width: 25px; height: 25px; }
 .chat-empty strong { font-size: 16.5px; font-weight: 750; }
 .chat-empty span { font-size: 13px; color: var(--ios-muted); max-width: 220px; line-height: 1.4; }
-
-.chat[data-variant="dark"] .chat-empty strong { color: #f2f2f7; }
-.chat[data-variant="dark"] .chat-empty span { color: rgba(235, 235, 245, .5); }
-.chat[data-variant="dark"] .chat-empty__glyph {
-  background: rgba(84, 84, 88, .3);
-  color: rgba(235, 235, 245, .6);
-}
 
 /* --- Free text anywhere else ---------------------------------------------- */
 

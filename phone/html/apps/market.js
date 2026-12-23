@@ -94,32 +94,29 @@ registerPhoneApp('market', {
       let photo = '';
 
       presentSheet(panel, (host) => {
-        host.innerHTML = `
-          <div class="ios-sheet ember-sheet">
-            <div class="ios-sheet__bar"></div>
-            <div class="ember-sheet__head">
-              <strong>${t('market.new')}</strong>
-              <button id="mClose" class="ember-sheet__close" aria-label="${t('common.close')}"><svg class="i" viewBox="0 0 24 24"><use href="#icon-close"></use></svg></button>
-            </div>
-            <div class="ember-form">
-              <label class="ember-field"><span>${t('market.model')}</span><input id="mModel" maxlength="64" placeholder="Sultan RS"></label>
-              <label class="ember-field"><span>${t('market.plate')}</span><input id="mPlate" maxlength="16" placeholder="ABC 123"></label>
-              <label class="ember-field"><span>${t('market.price')}</span><input id="mPrice" type="number" min="1" max="100000000" step="1" inputmode="numeric" placeholder="25000"></label>
-              <div class="ember-field">
+        host.innerHTML = sheetHtml('market', {
+          title: t('market.sheetTitle'),
+          sub: t('market.sheetHint'),
+          body: `
+            <div class="market-photo">
+              <button type="button" id="mPhotoPick" class="market-photo__pick" aria-label="${t('market.pickPhoto')}">
+                ${sheetIcon('camera')}
                 <span>${t('market.photo')}</span>
-                <div class="market-photo">
-                  <button type="button" id="mPhotoPick" class="market-photo__pick" aria-label="${t('market.pickPhoto')}">
-                    <svg class="i" viewBox="0 0 24 24"><use href="#icon-gallery"></use></svg>
-                    <span>${t('market.pickPhotoShort')}</span>
-                  </button>
-                  <button type="button" id="mPhotoRemove" class="ios-btn hidden">${t('common.remove')}</button>
-                </div>
-              </div>
-              <label class="ember-field"><span>${t('market.description')}</span><textarea id="mDesc" rows="3" maxlength="500" placeholder="${t('market.descriptionPlaceholder')}"></textarea></label>
+              </button>
+              <button type="button" id="mPhotoRemove" class="market-photo__remove hidden">${t('common.remove')}</button>
             </div>
-            <button id="mPost" class="ios-btn primary wide">${t('market.publish')}</button>
-          </div>
-        `;
+            <div class="sheet-group">
+              <label class="sheet-row">${sheetIcon('car')}<span>${t('market.model')}<input id="mModel" maxlength="64" placeholder="Sultan RS"></span></label>
+            </div>
+            <div class="sheet-pair">
+              <div class="sheet-group"><label class="sheet-row"><span>${t('market.price')}<input id="mPrice" type="number" min="1" max="100000000" step="1" inputmode="numeric" placeholder="25000"></span></label></div>
+              <div class="sheet-group"><label class="sheet-row"><span>${t('market.plate')}<input id="mPlate" maxlength="16" placeholder="ABC 123"></span></label></div>
+            </div>
+            <div class="sheet-group">
+              <label class="sheet-row"><span>${t('market.description')}<textarea id="mDesc" rows="2" maxlength="500" placeholder="${t('market.descriptionPlaceholder')}"></textarea></span></label>
+            </div>
+            <button id="mPost" class="sheet-go">${t('market.publish')}</button>`
+        });
 
         const pick = host.querySelector('#mPhotoPick');
         const removePhoto = host.querySelector('#mPhotoRemove');
@@ -131,8 +128,6 @@ registerPhoneApp('market', {
           pick.setAttribute('aria-label', photo ? t('market.changePhoto') : t('market.pickPhoto'));
           removePhoto.classList.toggle('hidden', !photo);
         }
-
-        host.querySelector('#mClose').onclick = () => dismissSheet(panel);
 
         // From the gallery only, shrunk for a card (720px at most, ~100 KB):
         // a web link would have been fetched by every player opening Market.
@@ -160,12 +155,14 @@ registerPhoneApp('market', {
             description: host.querySelector('#mDesc').value,
             photo
           });
+          // The list first, the sheet gone after: it used to slide away on
+          // the list from before, "Aucune annonce" for a first one.
+          if (posted.ok) await refresh();
           post.disabled = false;
           post.textContent = t('market.publish');
           if (!posted.ok) return;
           dismissSheet(panel);
           push(t('app.market'), t('market.published'));
-          await refresh();
         };
       });
     }

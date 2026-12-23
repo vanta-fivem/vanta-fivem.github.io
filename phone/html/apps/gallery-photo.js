@@ -167,42 +167,33 @@ function galleryPhotoPage(ctx) {
   // Lock screen, home screen or both, as iOS asks it (main/13-wallpaper.js).
   function chooseWallpaper(img) {
     presentSheet(panel, (host) => {
-      host.innerHTML = `
-        <div class="ios-sheet photo-choice" role="dialog" aria-label="${t('gallery.useAsWallpaper')}">
-          <div class="ios-sheet__bar"></div>
-          <p class="photo-choice__title">${t('gallery.useAsWallpaper')}</p>
-          <button class="photo-choice__btn" data-screens="lock">${t('gallery.lockScreen')}</button>
-          <button class="photo-choice__btn" data-screens="home">${t('gallery.homeScreen')}</button>
-          <button class="photo-choice__btn" data-screens="lock home">${t('gallery.bothScreens')}</button>
-          <button class="photo-choice__btn is-cancel" data-screens="">${t('common.cancel')}</button>
-        </div>
-      `;
-      host.querySelector('.photo-choice').onclick = async (event) => {
+      const mini = (screen) => `<i class="wp-mini wp-mini--${screen}">${screen === 'lock' ? '<b>12:30</b>' : '<u></u>'}</i>`;
+      const choice = (screens, label) => `<button type="button" data-screens="${screens}"><span${screens.includes(' ') ? ' class="is-pair"' : ''}>${screens.split(' ').map(mini).join('')}</span>${t(label)}</button>`;
+      host.innerHTML = sheetHtml('wallpaper', {
+        title: t('gallery.useAsWallpaper'),
+        sub: t('gallery.wallpaperHint'),
+        body: `<div class="wp-choices">${choice('lock', 'gallery.lockScreen')}${choice('home', 'gallery.homeScreen')}${choice('lock home', 'gallery.bothScreens')}</div>`
+      });
+      const thumb = galleryThumbs.get(img.id);
+      if (thumb) host.querySelectorAll('.wp-mini').forEach(el => { el.style.backgroundImage = `url("${thumb}")`; });
+      host.querySelector('.wp-choices').onclick = async (event) => {
         const button = event.target.closest('[data-screens]');
         if (!button) return;
         dismissSheet(panel);
-        const screens = button.dataset.screens.split(' ').filter(Boolean);
-        if (screens.length && await setWallpaperFromGallery(screens, img.id)) push(t('wallpaper.title'), t('gallery.wallpaperSet'));
+        const screens = button.dataset.screens.split(' ');
+        if (await setWallpaperFromGallery(screens, img.id)) push(t('wallpaper.title'), t('gallery.wallpaperSet'));
       };
     });
   }
 
   // Deleting cannot be undone: asked once, the photo shown in the question.
   function confirmDelete(img) {
-    presentSheet(panel, (host) => {
-      host.innerHTML = `
-        <div class="ios-sheet photo-choice" role="alertdialog" aria-label="${t('gallery.delete')}">
-          <div class="ios-sheet__bar"></div>
-          <p class="photo-choice__title">${t('gallery.deleteHint')}</p>
-          <button class="photo-choice__btn is-danger" data-answer="yes">${t('gallery.delete')}</button>
-          <button class="photo-choice__btn is-cancel" data-answer="no">${t('common.cancel')}</button>
-        </div>
-      `;
-      host.querySelector('.photo-choice').onclick = async (event) => {
-        const button = event.target.closest('[data-answer]');
-        if (!button) return;
-        dismissSheet(panel);
-        if (button.dataset.answer !== 'yes') return;
+    confirmSheet(panel, {
+      title: t('gallery.deleteTitle'),
+      text: t('gallery.deleteHint'),
+      confirm: t('gallery.delete'),
+      photo: galleryThumbs.get(img.id),
+      async onConfirm() {
         const deleted = await nuiRequest('gallery:delete', { id: img.id });
         if (!deleted.ok) return;
         fullCache.delete(img.id);
@@ -211,7 +202,7 @@ function galleryPhotoPage(ctx) {
         // The next photo takes its place; the grid when there is none left.
         if (!images().length) showGrid('back');
         else showPhoto(Math.min(at, images().length - 1));
-      };
+      }
     });
   }
 

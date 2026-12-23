@@ -1,0 +1,251 @@
+/* --- The first start's assistant (main/24-setup.js) -------------------------
+   One question a screen, each with its colour and its picture, over whatever
+   the phone shows. The rows with a tick are Settings > Language's too
+   (apps/settings-language.js). */
+
+.setup {
+  position: absolute;
+  inset: 3px;
+  z-index: 28;   /* over the pull-down strips (25), under the passcode (32) */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--screen-radius);
+  background: var(--ios-bg);
+  color: var(--ios-text);
+  animation: setup-in 260ms ease both;
+}
+
+.setup[hidden] { display: none; }
+.setup .dynamic-island { z-index: 4; }
+.phone.is-passcode .setup { filter: blur(18px) brightness(.62); }
+
+@keyframes setup-in { from { opacity: 0; } }
+
+.setup-top {
+  position: relative;
+  flex-shrink: 0;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 60px 22px 26px;
+  overflow: hidden;
+  border-radius: 0 0 32px 32px;
+  color: #fff;
+  text-align: center;
+  background: linear-gradient(150deg, var(--setup-a), var(--setup-b));
+}
+
+.setup-top > * { position: relative; }
+
+/* The same picture, large and faint, running off the band's edge. */
+.setup-top > .setup-top__mark {
+  position: absolute;
+  right: -34px;
+  bottom: -40px;
+  width: 210px;
+  height: 210px;
+  opacity: .09;
+  transform: rotate(-12deg);
+}
+
+.setup-top__bar {
+  width: 100%;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.setup-dots { flex: 1; display: flex; gap: 5px; }
+
+.setup-dots span {
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .28);
+}
+
+.setup-dots .is-on { background: #fff; }
+
+.setup-skip {
+  position: relative;
+  min-height: 32px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(0, 0, 0, .26);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.setup-skip::after { content: ""; position: absolute; inset: -6px; }
+
+.setup-top__icon {
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, .18);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .28);
+}
+
+.setup-top__icon svg { width: 40px; height: 40px; }
+.setup-top h2 { margin: 6px 0 0; font-size: 27px; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; }
+.setup-top p { margin: 0; max-width: 290px; font-size: 15px; line-height: 1.38; color: rgba(255, 255, 255, .9); }
+
+.setup-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 18px 16px 6px;
+}
+
+.setup-body.is-new { animation: setup-step 240ms cubic-bezier(.2, .85, .25, 1) both; }
+@keyframes setup-step { from { opacity: 0; transform: translateX(18px); } }
+
+/* --- Rows with a tick ------------------------------------------------------- */
+.setup-list { overflow: hidden; border-radius: 18px; background: var(--ios-card); }
+
+.setup-row {
+  width: 100%;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  border: 0;
+  color: var(--ios-text);
+  background: none;
+  font: inherit;
+  font-size: 16.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.setup-row + .setup-row { border-top: 1px solid var(--ios-line); }
+.setup-row > span { flex: 1; min-width: 0; }
+.setup-row:active { background: rgba(120, 120, 128, .16); }
+.setup-lead { width: 24px; height: 24px; flex-shrink: 0; color: var(--ios-muted); }
+.setup-lead svg { width: 24px; height: 24px; display: block; }
+
+.setup-tick {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--ios-faint);
+}
+
+.setup-tick svg { width: 16px; height: 16px; }
+.setup-row.is-on .setup-tick { color: #fff; background: var(--setup-a, var(--sheet-a)); box-shadow: none; }
+
+/* --- Cards with a picture --------------------------------------------------- */
+.setup-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.setup-cards--4 { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+
+.setup-card {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  align-items: center;
+  gap: 12px;
+  min-height: 158px;
+  padding: 16px 4px 14px;
+  border: 0;
+  border-radius: 20px;
+  color: var(--ios-text-2);
+  background: var(--ios-card);
+  box-shadow: inset 0 0 0 1px var(--ios-line);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 650;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: box-shadow 140ms ease, transform 120ms ease;
+}
+
+.setup-card:active { transform: scale(.97); }
+.setup-card.is-on { color: var(--ios-text); box-shadow: inset 0 0 0 3px var(--setup-a); }
+
+/* A little phone, at each size. */
+.setup-phone {
+  width: 26px;
+  aspect-ratio: 1 / 2.05;
+  border: 2.5px solid currentColor;
+  border-radius: 7px;
+  background: linear-gradient(160deg, var(--setup-a), var(--setup-b));
+}
+
+.setup-phone--m { width: 33px; border-radius: 8px; }
+.setup-phone--l { width: 40px; border-radius: 9px; }
+.setup-phone--xl { width: 47px; border-radius: 11px; }
+
+/* A little screen, dark or light: a title and two cards. */
+.setup-screen {
+  width: 96px;
+  height: 168px;
+  display: grid;
+  align-content: start;
+  gap: 9px;
+  padding: 24px 10px 10px;
+  border: 3px solid #55555e;
+  border-radius: 20px;
+  background: #0b0b0d;
+}
+
+.setup-screen b { height: 34px; border-radius: 9px; background: #2a2a2e; }
+.setup-screen b:first-child { width: 46px; height: 9px; background: #fff; }
+.setup-screen--light { border-color: #b9b9c2; background: #f2f2f7; }
+.setup-screen--light b { background: #fff; }
+.setup-screen--light b:first-child { background: #111; }
+
+.setup .fc-swatch.is-on .fc-swatch__dot { box-shadow: 0 0 0 2.5px var(--ios-card), 0 0 0 5px var(--setup-a), 0 2px 6px rgba(0, 0, 0, .28); }
+
+.setup-number { display: grid; justify-items: center; gap: 6px; padding: 30px 16px; border-radius: 20px; background: var(--ios-card); }
+.setup-number small { font-size: 14px; font-weight: 600; color: var(--ios-muted); }
+.setup-number strong { font-size: 38px; font-weight: 800; letter-spacing: .01em; font-variant-numeric: tabular-nums; }
+
+/* --- Back and on ------------------------------------------------------------ */
+.setup-foot { flex-shrink: 0; display: flex; gap: 10px; padding: 12px 16px 26px; }
+
+.setup-back, .setup-next {
+  min-height: 54px;
+  border: 0;
+  border-radius: 17px;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 120ms ease;
+}
+
+.setup-back { width: 58px; display: grid; place-items: center; color: var(--ios-text); background: var(--ios-card); }
+.setup-back svg { width: 22px; height: 22px; }
+
+.setup-next {
+  flex: 1;
+  color: #fff;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .1), transparent), var(--setup-a);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.setup-back:active, .setup-next:active { transform: scale(.98); }
+.setup :is(.setup-back, .setup-next, .setup-card):focus-visible { outline: 2px solid var(--ios-blue); outline-offset: 2px; }
+.setup-row:focus-visible { outline: 2px solid var(--ios-blue); outline-offset: -3px; }
+.setup-skip:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+.settings-glyph--violet { background: #6246c9; }
+
+@media (prefers-reduced-motion: reduce) {
+  .setup, .setup-body.is-new { animation: none; }
+  .setup-card, .setup-back, .setup-next { transition: none; }
+}

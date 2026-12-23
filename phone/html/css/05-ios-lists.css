@@ -98,10 +98,24 @@
   font-size: 12px;
 }
 
-.ios-chevron {
-  color: var(--muted);
-  font-weight: 850;
+/* A row that unfolds: three dots in a disc, standing up blue once open. */
+.row-more {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-radius: 50%;
+  color: var(--ios-text-2);
+  background: var(--ios-fill);
+  transition: transform .2s ease, background .2s ease;
 }
+
+.row-more i { width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+.is-open .row-more { color: #fff; background: var(--ios-blue); transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) { .row-more { transition: none; } }
 
 .ios-empty {
   color: var(--muted);
@@ -163,6 +177,34 @@
   color: var(--green);
 }
 
+/* Two tabs with one light thumb under them, sliding to the one chosen
+   (.is-second): Mail's boxes, the recent calls. */
+.ios-tabs.slide-tabs {
+  position: relative;
+  isolation: isolate;
+  grid-template-columns: repeat(2, 1fr);
+  background: rgba(118, 118, 128, .14);
+}
+
+.slide-tabs::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 3px auto 3px 3px;
+  width: calc(50% - 3px);
+  border-radius: 10px;
+  background: var(--ios-elevated);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .14);
+  transition: transform 280ms cubic-bezier(.32, .72, 0, 1);
+}
+
+.slide-tabs.is-second::before { transform: translateX(100%); }
+.ios-tabs.slide-tabs button { min-height: 34px; font-size: 13px; cursor: pointer; transition: color 200ms ease; }
+.slide-tabs button:focus-visible { outline: 2px solid var(--ios-blue); outline-offset: 1px; }
+.ios-tabs.slide-tabs button.active { background: none; color: var(--text); box-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) { .slide-tabs::before, .ios-tabs.slide-tabs button { transition: none; } }
+
 .ios-sheet {
   position: absolute;
   left: 12px;
@@ -181,14 +223,6 @@
 
 .theme-light .ios-sheet {
   background: rgba(248,249,252,.94);
-}
-
-.ios-sheet__bar {
-  width: 42px;
-  height: 5px;
-  border-radius: 999px;
-  background: rgba(118,118,128,.48);
-  margin: 0 auto 12px;
 }
 
 .contact-row {

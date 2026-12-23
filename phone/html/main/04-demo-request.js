@@ -8,15 +8,17 @@ async function demoRequest(action, payload = {}) {
   if (action.startsWith('notes:')) return demoNotes(action, payload);
   if (action.startsWith('lock:')) return demoLock(action, payload);
   if (action.startsWith('groups:')) return demoGroups(action, payload);
+  if (/^contacts:\w*[gG]roups?$/.test(action)) return demoContactGroups(action, payload);
   if (action.startsWith('clock:')) return demoClock(action, payload);
   if (action.startsWith('announces:')) return demoAnnounces(action, payload);
+  if (action.startsWith('ringtones:')) return demoRingtones(action, payload);
   if (action.startsWith('mail:') && typeof demoMail === 'function') return demoMail(action, payload);
   if (action === 'bootstrap' || action === 'apps:list') {
     // One app "added by another resource" (main/18-external-apps.js), its page
     // the example in html/api-demo, on every phone like an app marked default.
     const external = [{ id: 'exemple', label: 'Exemple', description: 'Une appli ajoutée par une autre ressource.', icon: null, color: '#5e5ce6', ui: 'vanta_phone/html/api-demo/index.html', default: true }];
     const apps = [...demoState.installed, ...external.filter(a => a.default && !demoState.installed.includes(a.id)).map(a => a.id)];
-    return { ok: true, data: { sim: demoState.sim, apps, settings: demoState.settings, ringtones: demoState.ringtones, appStore: demoAppStore(), hasNetwork: !!demoState.sim, homeLayout: demoState.homeLayout || null, baseApps: [...DEMO_BASE_APPS, 'exemple'], externalApps: external } };
+    return { ok: true, data: { sim: demoState.sim, apps, settings: demoState.settings, ringtones: demoState.ringtones, ownRingtones: { enabled: true, seconds: 20, max: 5 }, appStore: demoAppStore(), hasNetwork: !!demoState.sim, homeLayout: demoState.homeLayout || null, baseApps: [...DEMO_BASE_APPS, 'exemple'], externalApps: external, setup: !demoState.settings.setup && new URLSearchParams(location.search).has('setup') } };
   }
   if (action === 'badges:get') {
     return { ok: true, data: {
@@ -78,8 +80,10 @@ async function demoRequest(action, payload = {}) {
   }
   if (action === 'contacts:list') return { ok: true, data: demoState.contacts };
   if (action === 'contacts:save') {
-    const item = { id: payload.id || Date.now(), name: payload.name, number: payload.number, avatar: payload.avatar || '' };
-    demoState.contacts = demoState.contacts.filter(c => c.id !== item.id).concat(item);
+    const item = { id: payload.id || Date.now(), name: payload.name, number: payload.number, avatar: payload.avatar || '', group_id: payload.group || null, position: 65535 };
+    const old = demoState.contacts.find(c => c.id === item.id) || {};
+    if (old.group_id === item.group_id) item.position = old.position;
+    demoState.contacts = demoState.contacts.filter(c => c.id !== item.id).concat({ ...old, ...item });
     return { ok: true, data: item };
   }
   if (action === 'contacts:delete') { demoState.contacts = demoState.contacts.filter(c => c.id !== payload.id); return { ok: true, data: {} }; }

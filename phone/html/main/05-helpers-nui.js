@@ -21,6 +21,61 @@ function emptyState({ glyph, title, subtitle, compact = false }) {
   `;
 }
 
+// The panels sliding up over an app (presentSheet, nav.js). Each kind has its
+// picture and its colours, so that one is told from another at a glance:
+// [icon, band's colour, its dark end, the accent on a dark background].
+const SHEET_KINDS = {
+  transfer: ['bank', '#0b7a4b', '#06432b', '#30d18b'],
+  announce: ['megaphone', '#c6281f', '#7a130d', '#ff7a6e'],
+  alarm: ['clock', '#b04f00', '#662c00', '#ff9f0a'],
+  contact: ['person', '#0a6cb8', '#063c70', '#4db5ff'],
+  people: ['people', '#0a6cb8', '#063c70', '#4db5ff'],
+  favorite: ['star', '#8a5f00', '#4d3400', '#ffcf40'],
+  group: ['person-plus', '#14803a', '#0a4720', '#4fe07a'],
+  share: ['share', '#2456d8', '#122c80', '#7aa2ff'],
+  market: ['tag', '#0a7480', '#053d47', '#3fd9cb'],
+  photo: ['gallery', '#b8386a', '#5a2580', '#ff8fb5'],
+  import: ['gallery', '#6246c9', '#312076', '#b09bff'],
+  wallpaper: ['device', '#2d63cf', '#5a259c', '#8fb0ff'],
+  frame: ['device', '#4a4a52', '#1d1d22', '#c9c9d2'],
+  dark: ['terminal', '#0d3a1e', '#020a05', '#4dff88']
+};
+
+const sheetIcon = (id, cls = '') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-${id}"></use></svg>`;
+
+// title and sub are plain text; body is html; cls adds the sheet's own class.
+// Anything marked data-sheet-close closes it (nav.js).
+function sheetHtml(kind, { title, sub = '', body, cls = '' }) {
+  const [icon, from, to, accent] = SHEET_KINDS[kind];
+  return `
+    <div class="ios-sheet sheet sheet--${kind} ${cls}" role="dialog" aria-label="${escapeHtml(title)}" style="--sheet-a:${from};--sheet-b:${to};--sheet-c:${accent}">
+      <header class="sheet-top">
+        ${sheetIcon(icon, 'sheet-top__mark')}
+        <span class="sheet-top__icon">${sheetIcon(icon)}</span>
+        <span class="sheet-top__text"><strong>${escapeHtml(title)}</strong>${sub ? `<small>${escapeHtml(sub)}</small>` : ''}</span>
+        <button type="button" class="sheet-close" data-sheet-close aria-label="${t('common.close')}">${sheetIcon('close')}</button>
+      </header>
+      <div class="sheet-body">${body}</div>
+    </div>`;
+}
+
+// A question before something is lost: a card in the middle, not a panel from
+// the bottom. photo: the picture concerned, in place of the bin.
+function confirmSheet(panel, { title, text, confirm, cancel = t('common.cancel'), photo = '', onConfirm }) {
+  presentSheet(panel, () => {
+    panel.innerHTML = `
+      <div class="ios-sheet sheet-alert" role="alertdialog" aria-label="${escapeHtml(title)}">
+        <span class="sheet-alert__icon${photo ? ' has-photo' : ''}">${photo ? '' : sheetIcon('trash')}</span>
+        <strong>${escapeHtml(title)}</strong>
+        <p>${escapeHtml(text)}</p>
+        <button type="button" class="sheet-alert__yes" data-act="confirm">${escapeHtml(confirm)}</button>
+        <button type="button" class="sheet-alert__no" data-act="cancel" data-sheet-close>${escapeHtml(cancel)}</button>
+      </div>`;
+    if (photo) panel.querySelector('.sheet-alert__icon').style.backgroundImage = `url("${photo}")`;
+    panel.querySelector('[data-act="confirm"]').onclick = () => { dismissSheet(panel); onConfirm(); };
+  });
+}
+
 function parseJson(value, fallback = []) {
   if (!value) return fallback;
   if (typeof value !== 'string') return value;
@@ -37,13 +92,14 @@ const numberExample = () => Phone.state.numberExample || '555-1234';
 
 function applyPhoneState(data = {}) {
   // The SIM's passcode and Face ID, asked again with each state (23-phone-lock.js).
-  if (typeof lockRefresh === 'function') lockRefresh();
+  if (typeof lockRefresh === 'function') Phone.lockReady = lockRefresh();
   Phone.state.sim = data.sim || null;
   Phone.state.installed = data.apps || data.installed || ['phone', 'contacts', 'messages', 'settings'];
   if (data.mapTiles) Phone.state.mapTiles = data.mapTiles;
   if (data.numberExample) Phone.state.numberExample = data.numberExample;
   Phone.state.settings = data.settings || { theme: 'dark' };
   Phone.state.ringtones = data.ringtones || Phone.state.ringtones || [];
+  Phone.state.ownRingtones = data.ownRingtones || Phone.state.ownRingtones || { enabled: false };
   Phone.state.appStore = data.appStore || Phone.state.appStore || [];
   Phone.state.hasNetwork = !!data.hasNetwork;
   // Where the icons go, and which apps cannot be taken off (main/14-home.js).
@@ -64,25 +120,6 @@ async function refreshPhoneState() {
     renderHome();
   }
   return res;
-}
-
-function demoAppStore() {
-  return [
-    { appID: 'bank', name: 'Banque', description: 'Solde, historique et virements.' },
-    { appID: 'maps', name: 'Plans', description: 'GPS et points utiles.' },
-    { appID: 'camera', name: 'Camera', description: 'Photos et filtres.' },
-    { appID: 'gallery', name: 'Galerie', description: 'Photos sauvegardees.' },
-    { appID: 'flux', name: 'Flux', description: 'Feed social.' },
-    { appID: 'ember', name: 'Ember', description: 'Rencontres.' },
-    { appID: 'market', name: 'Market', description: 'Annonces vehicules.' },
-    { appID: 'services', name: 'Services', description: 'Entreprises.' },
-    { appID: 'home', name: 'Maison', description: 'Proprietes.' },
-    { appID: 'garage', name: 'Garage', description: 'Vehicules.' },
-    { appID: 'darkchat', name: 'DarkChat', description: 'Salons anonymes.' },
-    { appID: 'calculator', name: 'Calculatrice', description: 'Calculatrice.' },
-    { appID: 'notes', name: 'Notes', description: 'Notes.' },
-    { appID: 'clock', name: 'Horloge', description: 'Alarmes.' }
-  ];
 }
 
 // options.quiet: a request made in the background (badge counts, a saved

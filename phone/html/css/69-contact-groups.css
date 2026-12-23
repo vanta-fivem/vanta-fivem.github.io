@@ -1,0 +1,79 @@
+/* The groups contacts are sorted into (apps/contacts/05-groups.js): the list
+   by group, the sheet that makes one, and the group on a contact's editor and
+   card. --group is the group's colour. */
+
+/* --- The list ----------------------------------------------------------------- */
+
+.group-head { display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 10px 6px 2px 8px; }
+.group-head__dot { width: 11px; height: 11px; border-radius: 50%; background: var(--group); }
+.group-head strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; font-weight: 750; }
+.group-head small { font-size: 13px; font-weight: 650; color: var(--ios-muted); }
+.group-head__edit { margin-left: auto; border: 0; border-radius: 50%; padding: 4px; background: none; cursor: pointer; }
+
+.group-new,
+.group-empty {
+  width: 100%;
+  border: 1.5px dashed var(--ios-faint);
+  border-radius: 14px;
+  color: var(--ios-blue);
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.group-new { min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 9px 14px; text-align: left; }
+.group-new svg { width: 24px; height: 24px; flex-shrink: 0; }
+.group-new span { display: grid; gap: 1px; }
+.group-new strong { font-size: 15.5px; font-weight: 700; }
+.group-new small { font-size: 12.5px; line-height: 1.3; color: var(--ios-muted); }
+.group-empty { min-height: 44px; font-size: 14px; font-weight: 600; }
+.group-new:active, .group-empty:active { background: var(--ios-fill); }
+
+.group-new:focus-visible, .group-empty:focus-visible, .group-head__edit:focus-visible,
+.edit-groups button:focus-visible { outline: 2px solid var(--ios-blue); outline-offset: 2px; }
+
+/* --- The sheet ------------------------------------------------------------------ */
+
+.group-sheet .sheet-top { transition: background .2s ease; }
+.group-sheet .sheet-body { padding-bottom: 0; }
+.group-colors { display: grid; grid-template-columns: repeat(8, 1fr); padding: 10px 8px; border-radius: 16px; background: var(--ios-card); }
+
+.group-colors button { height: 34px; border: 0; padding: 0; display: grid; place-items: center; background: none; cursor: pointer; }
+.group-colors button::before { content: ""; width: 26px; height: 26px; border-radius: 50%; background: var(--group); transition: box-shadow .15s ease; }
+.group-colors button[aria-checked="true"]::before { box-shadow: 0 0 0 2.5px var(--ios-card), 0 0 0 5px var(--group); }
+.group-colors button:focus-visible { outline: 2px solid var(--sheet-accent); border-radius: 10px; }
+.group-tip { margin: -4px 4px 0; font-size: 12.5px; line-height: 1.35; color: var(--ios-muted); }
+
+.group-person { display: flex; align-items: center; background: var(--ios-card); }
+.group-person + .group-person { border-top: 1px solid var(--ios-line); }
+.group-person.is-dragged { position: relative; z-index: 1; border-radius: 14px; background: var(--ios-elevated); box-shadow: 0 8px 22px rgba(0, 0, 0, .35); }
+
+.group-person__pick { flex: 1; min-width: 0; min-height: 56px; display: flex; align-items: center; gap: 11px; padding: 7px 4px 7px 14px; border: 0; color: var(--ios-text); background: none; font: inherit; text-align: left; cursor: pointer; }
+.group-person__pick .contact-avatar { width: 36px; height: 36px; min-width: 36px; }
+
+.group-tick { width: 24px; height: 24px; flex-shrink: 0; display: grid; place-items: center; border: 2px solid var(--ios-faint); border-radius: 50%; }
+[aria-checked="true"] > .group-tick { border-color: transparent; background: var(--sheet-a); }
+[aria-checked="true"] > .group-tick::after { content: ""; width: 5px; height: 10px; margin-top: -2px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+
+.group-person__grip { width: 52px; height: 56px; flex-shrink: 0; display: grid; align-content: center; justify-items: center; gap: 4px; border: 0; background: none; cursor: grab; touch-action: none; }
+.group-person__grip i { width: 20px; height: 2.5px; border-radius: 2px; background: var(--ios-muted); }
+.is-dragged .group-person__grip { cursor: grabbing; }
+.group-person button:focus-visible { outline: 2px solid var(--sheet-accent); outline-offset: -2px; border-radius: 12px; }
+
+.group-sheet .sheet-more:disabled { opacity: .4; cursor: default; }
+
+/* Always in reach, over the end of a long list. */
+.group-sheet__foot { position: sticky; bottom: 0; z-index: 2; padding: 14px 0 34px; background: linear-gradient(transparent, var(--ios-bg) 14px); }
+
+/* --- On a contact ----------------------------------------------------------------- */
+
+.edit-groups { display: flex; flex-wrap: wrap; gap: 7px; }
+
+.edit-groups button { max-width: 100%; min-height: 36px; padding: 0 14px 0 11px; display: inline-flex; align-items: center; gap: 8px; overflow: hidden; border: 0; border-radius: 999px; color: var(--ios-text); background: var(--ios-card); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.edit-groups button::before { content: ""; width: 9px; height: 9px; flex-shrink: 0; border-radius: 50%; background: var(--group); }
+.edit-groups button[aria-checked="true"] { box-shadow: inset 0 0 0 2px var(--group); }
+
+.group-pill { display: inline-flex; align-items: center; gap: 7px; margin-top: 6px; padding: 5px 12px; border-radius: 999px; background: var(--ios-fill); font-size: 13px; font-weight: 650; }
+.group-pill::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--group); }
+
+@media (prefers-reduced-motion: reduce) { .group-sheet .sheet-top, .group-colors button::before { transition: none; } }

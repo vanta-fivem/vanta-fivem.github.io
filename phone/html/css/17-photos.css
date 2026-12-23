@@ -80,10 +80,6 @@
   text-align: center;
 }
 
-.darkchat-app .ios-empty strong { color: #f2f2f7; }
-.darkchat-app .ios-empty span,
-.darkchat-app .ios-empty .empty-glyph { color: rgba(235, 235, 245, .5); }
-
 
 /* --- Importing a picture (main/10-image-import.js) ------------------------ */
 
@@ -103,8 +99,8 @@
   min-height: 64px;
   padding: 10px 14px;
   border: 0;
-  border-radius: 14px;
-  background: rgba(120, 120, 128, .14);
+  border-radius: 16px;
+  background: var(--ios-card);
   color: var(--ios-text);
   font: inherit;
   text-align: left;
@@ -122,7 +118,7 @@
   display: grid;
   place-items: center;
   border-radius: 12px;
-  background: var(--blue);
+  background: var(--sheet-a);
   color: #fff;
 }
 
@@ -148,21 +144,8 @@
   background: rgba(120, 120, 128, .28);
 }
 
-.import-link {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding-left: 12px;
-  border-radius: 12px;
-  background: rgba(120, 120, 128, .14);
-  color: var(--ios-muted);
-}
-
-.import-link .i { width: 18px; height: 18px; flex: 0 0 18px; }
-.ember-field .import-link input { background: none; padding-left: 0; }
-
 .import-hint {
-  margin: -4px 0 0;
+  margin: 0;
   font-size: 12.5px;
   color: var(--ios-muted);
   text-align: center;

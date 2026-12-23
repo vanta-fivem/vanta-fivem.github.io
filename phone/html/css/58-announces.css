@@ -90,44 +90,26 @@
 
 /* --- Writing one ------------------------------------------------------------ */
 
-.ann-sheet__as { margin: -4px 2px 10px; color: var(--ios-muted); font-size: 13px; }
+.ann-sheet__card { padding: 4px; border-radius: 18px; background: var(--ios-card); }
+.ann-sheet__card:focus-within { box-shadow: 0 0 0 2px var(--sheet-accent); }
 
 .ann-sheet__text {
   width: 100%;
-  min-height: 120px;
+  min-height: 150px;
   padding: 12px;
   border: 0;
-  border-radius: 12px;
-  background: var(--ios-card-2);
+  outline: 0;
+  background: none;
   color: inherit;
   font: inherit;
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.4;
   resize: none;
 }
 
-.ann-sheet__text:focus { outline: 2px solid var(--ios-blue); outline-offset: 0; }
-
-.ann-sheet__foot { display: flex; justify-content: space-between; gap: 10px; margin: 6px 2px 12px; font-size: 12.5px; }
+.ann-sheet__foot { display: flex; justify-content: space-between; gap: 10px; padding: 0 12px 10px; font-size: 12.5px; }
 .ann-sheet__left { color: var(--ios-muted); flex-shrink: 0; }
-.ann-sheet__error { margin: 0; color: var(--ios-bad); font-weight: 600; text-align: right; }
-
-.ann-sheet__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-
-.ann-sheet__btn {
-  min-height: 46px;
-  border: 0;
-  border-radius: 13px;
-  background: var(--ios-fill);
-  color: var(--ios-text);
-  font-size: 16px;
-  font-weight: 650;
-  cursor: pointer;
-}
-
-.ann-sheet__btn.primary { background: var(--ios-blue); color: #fff; }
-.ann-sheet__btn:disabled { opacity: .45; cursor: default; }
-.ann-sheet__btn:active:not(:disabled) { transform: scale(.97); }
+.ann-sheet__error { margin: 0; color: var(--ios-bad); font-weight: 600; }
 
 @media (prefers-reduced-motion: reduce) {
   .ann-card { animation: none; }

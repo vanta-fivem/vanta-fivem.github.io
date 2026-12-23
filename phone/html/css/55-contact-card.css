@@ -12,6 +12,11 @@
    while a card is shown. */
 .contacts-app.is-card .contacts-index { display: none; }
 
+/* Fixed (to the screen, as the sheets are): it scrolled away with the list.
+   The names leave it its strip. */
+.contacts-index { position: fixed; right: 6px; top: 178px; bottom: 60px; }
+.contacts-list-screen .contacts-list-room { padding-right: 18px; }
+
 .contact-card {
   display: flex;
   flex-direction: column;
@@ -159,3 +164,58 @@
 @media (prefers-reduced-motion: reduce) {
   .contact-card__icon { transition: none; }
 }
+
+/* --- The editor (apps/contacts/02-editor.js): the photo is the button ------- */
+
+.edit-photo { display: grid; justify-items: center; gap: 4px; padding: 4px 0; }
+.edit-photo__pick { position: relative; border: 0; border-radius: 50%; padding: 0; background: none; cursor: pointer; }
+.edit-photo__pick .contact-avatar.large { width: 96px; height: 96px; margin: 0; }
+
+.edit-photo__badge {
+  position: absolute;
+  right: -4px;
+  bottom: -2px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--ios-bg);
+  border-radius: 50%;
+  color: #fff;
+  background: var(--sheet-a);
+}
+
+.edit-photo__badge svg { width: 18px; height: 18px; }
+.edit-photo__pick:focus-visible { outline: 2px solid var(--sheet-accent); outline-offset: 3px; }
+.edit-photo__clear { min-height: 32px; border: 0; background: none; color: var(--ios-bad); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.edit-photo__clear[hidden] { display: none; }
+
+/* --- The lists of people (Contacts; Téléphone > Contacts and Favoris) --------
+   A card each, a hair apart, and a little lower than a plain row: as many fit
+   on the screen as when they were one block. */
+
+.ios-list.card-list {
+  display: grid;
+  gap: 4px;
+  overflow: visible;
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
+}
+
+.card-list > .contact-item,
+.card-list > .voicemail-item,
+.card-list > .ios-row,
+.card-list > .ios-empty { border-radius: 14px; background: var(--ios-card); }
+
+.card-list .ios-row { min-height: 57px; padding: 7px 12px; border-bottom: 0; }
+.card-list > .contact-item, .card-list > .voicemail-item { overflow: hidden; }
+.card-list .favorite-row { padding: 0 6px 0 0; }
+.card-list .favorite-row__call { min-height: 57px; padding: 7px 12px; }
+.card-list .phone-contact-actions { border-bottom: 0; }
+.card-list .ios-row:active { background: var(--ios-fill-strong); }
+.card-list .ios-row:focus-visible { outline: 2px solid var(--ios-blue); outline-offset: -2px; }
+
+/* A letter stands between two groups rather than on a grey strip. */
+.card-list > .ios-list-section { padding: 8px 8px 1px; background: none; }
+.card-list > .ios-list-section:first-child { padding-top: 0; }

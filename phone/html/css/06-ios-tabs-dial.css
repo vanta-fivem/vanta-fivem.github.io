@@ -206,8 +206,6 @@
 /* --- Phone > Contacts: a contact unfolds its actions (apps/phone/07-tabs.js) */
 
 .contact-item.is-open .contact-row { border-bottom-color: transparent; }
-.contact-item .ios-chevron { transition: transform .18s ease; }
-.contact-item.is-open .ios-chevron { transform: rotate(90deg); }
 
 .phone-contact-actions {
   display: grid;
@@ -250,4 +248,4 @@
   to { opacity: 1; transform: none; }
 }
 
-@media (prefers-reduced-motion: reduce) { .phone-contact-actions { animation: none; } .contact-item .ios-chevron { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .phone-contact-actions { animation: none; } }

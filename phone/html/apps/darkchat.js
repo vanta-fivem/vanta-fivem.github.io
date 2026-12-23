@@ -28,25 +28,42 @@ registerPhoneApp('darkchat', {
     function renderRooms(direction) {
       renderView(holder, (view) => {
       view.innerHTML = `
-        <div class="ios-large-title">
-          <span>Dark Chat</span>
-          <button id="dcNewRoom" class="ios-circle-btn subtle" aria-label="${t('darkchat.newRoom')}">+</button>
-        </div>
-        <div class="ios-list">
+        <div class="dc-home">
+          <div class="ios-large-title">
+            <span>${t('app.darkchat')}</span>
+            <button id="dcNewRoom" class="ios-circle-btn" aria-label="${t('darkchat.newRoom')}">+</button>
+          </div>
           ${session.room ? `
-            <button class="ios-row" id="dcOpenCurrent">
-              <span class="call-type"><svg class="i" viewBox="0 0 24 24"><use href="#icon-terminal"></use></svg></span>
-              <span class="ios-row-main"><strong>${escapeHtml(session.room)}</strong><small>${t('darkchat.activeRoom', { pseudo: escapeHtml(session.pseudo) })}</small></span>
-              <span class="ios-chevron">&gt;</span>
-            </button>
+            <section class="dc-card">
+              <span class="dc-live">${tn('darkchat.online', session.members)}</span>
+              <strong class="dc-card__code">${escapeHtml(session.room)}</strong>
+              <small>${t('darkchat.you', { pseudo: escapeHtml(session.pseudo) })}</small>
+              <button class="dc-go" id="dcOpenCurrent">${t('darkchat.open')}</button>
+              <div class="dc-pair">
+                <button id="dcCopy">${t('darkchat.copyCode')}</button>
+                <button id="dcQuit" class="is-leave">${t('darkchat.leaveShort')}</button>
+              </div>
+            </section>
           ` : `
-            ${emptyState({ glyph: 'terminal', title: t('darkchat.noRooms'), subtitle: t('darkchat.noRoomsHint'), compact: true })}
+            <section class="dc-card">
+              <span class="dc-card__glyph">${sheetIcon('terminal')}</span>
+              <strong>${t('darkchat.noRooms')}</strong>
+              <small>${t('darkchat.noRoomsHint')}</small>
+              <button class="dc-go" id="dcStart">${t('darkchat.start')}</button>
+            </section>
           `}
+          <ul class="dc-facts">
+            ${[['person', 'anonymous'], ['terminal', 'code'], ['clock', 'fades']].map(([icon, fact]) => `
+              <li>${sheetIcon(icon)}<span><strong>${t(`darkchat.fact.${fact}`)}</strong><small>${t(`darkchat.fact.${fact}Hint`)}</small></span></li>`).join('')}
+          </ul>
         </div>
       `;
       view.querySelector('#dcNewRoom').onclick = showRoomModal;
-      const open = view.querySelector('#dcOpenCurrent');
-      if (open) open.onclick = () => renderChat('forward');
+      const on = (id, run) => { const button = view.querySelector(id); if (button) button.onclick = run; };
+      on('#dcStart', showRoomModal);
+      on('#dcOpenCurrent', () => renderChat('forward'));
+      on('#dcQuit', leaveRoom);
+      on('#dcCopy', () => { assetCopy(session.room); push(t('app.darkchat'), t('darkchat.copied', { code: session.room })); });
       }, direction);
     }
 
@@ -58,6 +75,12 @@ registerPhoneApp('darkchat', {
       renderRooms('back');
     }
 
+    // Leaving is leaving: no more messages from this room.
+    async function leaveRoom() {
+      await nuiRequest('darkchat:leave', { code: session.room }, { quiet: true });
+      forgetRoom();
+    }
+
     function enterRoom(code, members) {
       session.room = code;
       session.members = Number(members) || 1;
@@ -67,25 +90,22 @@ registerPhoneApp('darkchat', {
 
     function showRoomModal() {
       presentSheet(panel, () => {
-      panel.innerHTML = `
-        <div class="ios-sheet dark-modal">
-          <div class="ios-sheet__bar"></div>
-          <div class="ios-large-title compact">${t('darkchat.room')}</div>
-          <p>${t('darkchat.roomHint')}</p>
-          <input id="dcCode" class="input" placeholder="${t('darkchat.code')}" maxlength="6" autocomplete="off" data-enter="#dcJoin">
-          <input id="dcPseudo" class="input" placeholder="${t('darkchat.pseudo')}" maxlength="40" value="${escapeHtml(session.pseudo)}">
-          <div class="row">
-            <button id="dcCancel" class="ios-btn">${t('common.cancel')}</button>
-            <button id="dcCreate" class="ios-btn">${t('darkchat.create')}</button>
-            <button id="dcJoin" class="ios-btn primary">${t('darkchat.join')}</button>
+      panel.innerHTML = sheetHtml('dark', {
+        title: t('darkchat.sheetTitle'),
+        sub: t('darkchat.sheetHint'),
+        body: `
+          <div class="sheet-group">
+            <label class="sheet-row">${sheetIcon('person')}<span>${t('darkchat.pseudo')}<input id="dcPseudo" maxlength="40" value="${escapeHtml(session.pseudo)}"></span></label>
           </div>
-        </div>
-      `;
+          <label class="dc-code"><span>${t('darkchat.code')}</span><input id="dcCode" maxlength="6" autocomplete="off" spellcheck="false" placeholder="••••••" data-enter="#dcJoin"></label>
+          <button id="dcJoin" class="sheet-go">${t('darkchat.join')}</button>
+          <div class="import-or"><span>${t('common.or')}</span></div>
+          <button id="dcCreate" class="sheet-more">${t('darkchat.createRoom')}</button>`
+      });
       const create = panel.querySelector('#dcCreate');
       const join = panel.querySelector('#dcJoin');
       // One request at a time: a double tap made two rooms.
       const busy = (on) => { create.disabled = on; join.disabled = on; };
-      panel.querySelector('#dcCancel').onclick = () => dismissSheet(panel);
       create.onclick = async () => {
         session.pseudo = panel.querySelector('#dcPseudo').value.trim() || 'anon';
         busy(true);
@@ -110,30 +130,29 @@ registerPhoneApp('darkchat', {
       view.innerHTML = `
         <div class="conversation-header dark-header">
           <button id="dcBack" class="ios-circle-btn subtle" data-header-back aria-label="${t('common.back')}"><svg class="i" viewBox="0 0 24 24"><use href="#icon-chevron-left"></use></svg></button>
-          <div><strong>${escapeHtml(session.room || t('darkchat.room'))}</strong><small id="dcMembers">${tn('darkchat.online', session.members)}</small></div>
+          <div><strong>${escapeHtml(session.room || t('darkchat.room'))}</strong><small id="dcMembers" class="dc-live">${tn('darkchat.online', session.members)}</small></div>
           <button id="dcLeave" class="ios-circle-btn subtle" aria-label="${t('darkchat.leave')}" title="${t('darkchat.leave')}"><svg class="i" viewBox="0 0 24 24"><use href="#icon-close"></use></svg></button>
         </div>
         <div id="dcMessages" class="conversation-body"></div>
         <div class="message-compose">
-          <textarea id="dcText" class="message-input" placeholder="${t('darkchat.placeholder')}"></textarea>
+          <textarea id="dcText" class="message-input" rows="1" placeholder="${t('darkchat.placeholder')}"></textarea>
           <button id="dcSend" class="ios-circle-btn send" aria-label="${t('common.send')}"><svg class="i" viewBox="0 0 24 24"><use href="#icon-send"></use></svg></button>
         </div>
       `;
       view.querySelector('#dcBack').onclick = () => renderRooms('back');
-      // Leaving is leaving: no more messages from this room.
-      view.querySelector('#dcLeave').onclick = async () => {
-        await nuiRequest('darkchat:leave', { code: session.room }, { quiet: true });
-        forgetRoom();
-      };
+      view.querySelector('#dcLeave').onclick = leaveRoom;
+      const box = view.querySelector('#dcText');
+      box.oninput = () => box.parentNode.classList.toggle('is-ready', box.value.trim() !== '');
       const send = view.querySelector('#dcSend');
       send.onclick = async () => {
-        const text = view.querySelector('#dcText').value.trim();
+        const text = box.value.trim();
         if (!text || send.disabled) return;
         send.disabled = true;
         const sent = await nuiRequest('darkchat:send', { code: session.room, pseudo: session.pseudo, content: text });
         send.disabled = false;
         if (sent.ok) {
-          view.querySelector('#dcText').value = '';
+          box.value = '';
+          box.oninput();
           loadMessages();
         } else if (sent.data && sent.data.left) {
           forgetRoom();

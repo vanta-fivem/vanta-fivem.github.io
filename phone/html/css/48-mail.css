@@ -17,7 +17,9 @@
 
 .glyph-mail { background: linear-gradient(180deg, #1fb5ff, #0a6cff); }
 
-.mail-app { gap: 10px; }
+/* The gap is the view's: it stood on .mail-app, whose only child the view is,
+   and the address, the tabs, the search and the mails all touched. */
+.mail-list-view { display: flex; flex-direction: column; gap: 12px; }
 
 .mail-app .mail-new { background: var(--mail-accent); }
 .mail-app .mail-new svg { width: 19px; height: 19px; }
@@ -31,11 +33,7 @@
   font-size: 13px;
 }
 
-/* Inbox / Sent: the shared segmented control, two wide, drawn for the light
-   screen whatever the phone's theme. */
-.mail-boxes { grid-template-columns: repeat(2, 1fr); background: rgba(118, 118, 128, .14); }
-.mail-boxes button { min-height: 34px; font-size: 13px; cursor: pointer; }
-.mail-boxes button.active { background: var(--ios-elevated); color: var(--text); box-shadow: 0 1px 4px rgba(0, 0, 0, .14); }
+/* Inbox / Sent: .slide-tabs (05-ios-lists.css). */
 .mail-boxes button:focus-visible { outline: 2px solid var(--mail-accent); outline-offset: 1px; }
 
 .mail-flash {
@@ -48,14 +46,22 @@
 
 .mail-flash:empty { display: none; }
 
-/* --- A row ------------------------------------------------------------------ */
+/* --- A mail in the list: a card each, apart from the next -------------------- */
 
-.mail-row {
+.mail-list { display: grid; gap: 6px; margin-top: 4px; }
+
+.mail-list .mail-row {
   align-items: flex-start;
   gap: 6px;
-  padding-left: 6px;
+  padding: 12px 14px 13px 8px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--ios-card);
   cursor: pointer;
+  transition: background-color 120ms ease;
 }
+
+.mail-list .mail-row:active { background: var(--ios-card-2); }
 
 .mail-row__dot {
   flex: none;

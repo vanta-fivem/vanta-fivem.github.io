@@ -68,7 +68,6 @@ registerPhoneApp('bank', {
           <button id="bankTransfer" class="bank-action">
             <span class="bank-action__icon"><svg class="i" viewBox="0 0 24 24"><use href="#icon-send"></use></svg></span>
             <span class="bank-action__main"><strong>${t('bank.transferAction')}</strong><small>${t('bank.transferHint')}</small></span>
-            <span class="ios-chevron">&gt;</span>
           </button>
 
           <div class="bank-section-title">${t('bank.history')}</div>
@@ -108,37 +107,54 @@ registerPhoneApp('bank', {
 
     function openTransfer(account) {
       presentSheet(panel, (host) => {
-        host.innerHTML = `
-          <div class="ios-sheet ember-sheet">
-            <div class="ios-sheet__bar"></div>
-            <div class="ember-sheet__head">
-              <strong>${t('bank.transfer')}</strong>
-              <button id="trClose" class="ember-sheet__close" aria-label="${t('common.close')}"><svg class="i" viewBox="0 0 24 24"><use href="#icon-close"></use></svg></button>
+        host.innerHTML = sheetHtml('transfer', {
+          title: t('bank.transfer'),
+          sub: t('bank.transferHint'),
+          body: `
+            <div class="tr-amount">
+              <label class="tr-amount__field"><b>$</b><input id="trAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="0" aria-label="${t('bank.amount')}"></label>
+              <small class="tr-amount__left" role="status"></small>
+              <div class="tr-quick">${[100, 500, 1000, 5000].map(n => `<button type="button" data-amount="${n}">${money(n)}</button>`).join('')}</div>
             </div>
-            <div class="bank-available">${t('bank.available', { amount: money(account.bank) })}</div>
-            <div class="ember-form">
-              <label class="ember-field"><span>${t('bank.recipientIban')}</span><input id="trTarget" maxlength="6" autocomplete="off" placeholder="ABC123"></label>
-              <label class="ember-field"><span>${t('bank.amount')}</span><input id="trAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="0"></label>
-              <label class="ember-field"><span>${t('bank.note')}</span><input id="trLabel" maxlength="64" placeholder="${t('bank.notePlaceholder')}"></label>
+            <div class="sheet-group">
+              <label class="sheet-row">${sheetIcon('person')}<span>${t('bank.recipientIban')}<input id="trTarget" class="tr-iban" maxlength="6" autocomplete="off" spellcheck="false" placeholder="ABC123"></span></label>
+              <label class="sheet-row">${sheetIcon('pencil')}<span>${t('bank.note')}<input id="trLabel" maxlength="64" placeholder="${t('bank.notePlaceholder')}"></span></label>
             </div>
-            <button id="trSend" class="ios-btn primary wide">${t('common.send')}</button>
-          </div>
-        `;
+            <button id="trSend" class="sheet-go" disabled>${t('common.send')}</button>`
+        });
 
-        host.querySelector('#trClose').onclick = () => dismissSheet(panel);
+        const field = host.querySelector('#trAmount');
+        const target = host.querySelector('#trTarget');
+        const left = host.querySelector('.tr-amount__left');
         const send = host.querySelector('#trSend');
+        const sendText = () => (Number(field.value) > 0 ? `${t('common.send')} ${money(Math.floor(Number(field.value)))}` : t('common.send'));
+        function sync() {
+          const over = Number(field.value) > Number(account.bank || 0);
+          field.style.width = `${Math.max(1, field.value.length)}ch`;
+          field.parentNode.classList.toggle('is-long', field.value.length > 7);
+          left.classList.toggle('is-over', over);
+          left.textContent = over ? t('bank.error.funds') : t('bank.available', { amount: money(account.bank) });
+          send.textContent = sendText();
+          send.disabled = over || !(Number(field.value) > 0) || !target.value.trim();
+        }
+        field.oninput = target.oninput = sync;
+        host.querySelector('.tr-quick').onclick = (event) => {
+          const button = event.target.closest('[data-amount]');
+          if (button) { field.value = button.dataset.amount; sync(); }
+        };
+        sync();
         // Held while it is sent: a double tap used to make two transfers.
         send.onclick = async () => {
           send.disabled = true;
           send.textContent = t('bank.sending');
-          const amount = host.querySelector('#trAmount').value;
+          const amount = field.value;
           const result = await nuiRequest('bank:transfer', {
-            target: host.querySelector('#trTarget').value,
+            target: target.value,
             amount,
             label: host.querySelector('#trLabel').value
           });
           send.disabled = false;
-          send.textContent = t('common.send');
+          send.textContent = sendText();
           if (!result.ok) return;
           dismissSheet(panel);
           push(t('app.bank'), t('bank.sent', { amount: money(Math.floor(Number(amount))) }));

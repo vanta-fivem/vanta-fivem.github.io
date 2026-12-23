@@ -83,11 +83,15 @@
   gap: 11px;
   padding: 11px 12px;
   border: 0;
-  border-radius: 14px;
+  border-radius: 16px;
   text-align: left;
-  background: var(--ios-card);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, .05);
+  color: #fff;
+  background: linear-gradient(135deg, #0b7a4b, #06432b);  /* the transfer's own band (SHEET_KINDS) */
+  cursor: pointer;
+  transition: transform .12s ease;
 }
+
+.bank-action:active { transform: scale(.98); }
 
 .bank-action__icon {
   width: 34px;
@@ -96,14 +100,14 @@
   display: grid;
   place-items: center;
   color: #fff;
-  background: linear-gradient(145deg, #0a84ff, #64d2ff);
+  background: rgba(255, 255, 255, .18);
   flex-shrink: 0;
 }
 
 .bank-action__icon svg { width: 16px; height: 16px; }
 .bank-action__main { flex: 1; display: grid; gap: 1px; }
 .bank-action__main strong { font-size: 15px; font-weight: 650; }
-.bank-action__main small { font-size: 12.5px; color: var(--ios-muted); }
+.bank-action__main small { font-size: 12.5px; color: rgba(255, 255, 255, .85); }
 
 .bank-section-title {
   font-size: 11.5px;
@@ -146,9 +150,49 @@
 .bank-tx__amount.in { color: var(--ios-good); }
 .bank-tx__amount.out { color: var(--ios-bad); }
 
-.bank-available {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--ios-muted);
+/* --- The transfer: the amount first, as large as the balance --------------- */
+
+.tr-amount { display: grid; justify-items: center; gap: 4px; padding: 18px 12px 14px; border-radius: 20px; background: var(--ios-card); }
+
+.tr-amount__field { max-width: 100%; display: flex; align-items: baseline; justify-content: center; gap: 3px; cursor: text; }
+.tr-amount__field b { font-size: 28px; font-weight: 700; color: var(--sheet-accent); }
+
+.tr-amount__field input {
+  min-width: 1ch;
+  max-width: 100%;
+  border: 0;
+  padding: 0;
+  outline: 0;
+  color: var(--ios-text);
+  background: none;
+  font: inherit;
+  font-size: 50px;
+  font-weight: 800;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
 }
 
+.tr-amount__field.is-long input { font-size: 32px; }
+.tr-amount__field input::-webkit-inner-spin-button { display: none; }
+.tr-amount__left { font-size: 13.5px; font-weight: 600; color: var(--ios-muted); }
+.tr-amount__left.is-over { color: var(--ios-bad); }
+
+.tr-quick { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 12px; }
+
+.tr-quick button {
+  min-height: 38px;
+  border: 0;
+  border-radius: 12px;
+  color: var(--sheet-accent);
+  background: var(--ios-fill);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tr-quick button:active { background: var(--ios-fill-strong); }
+.tr-quick button:focus-visible { outline: 2px solid var(--sheet-accent); outline-offset: 1px; }
+.tr-iban { text-transform: uppercase; letter-spacing: .16em; font-variant-numeric: tabular-nums; }
+.tr-iban::placeholder { letter-spacing: .16em; }

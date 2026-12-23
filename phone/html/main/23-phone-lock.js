@@ -171,6 +171,7 @@ function lockHold(then) {
     if (!ok) return;
     PhoneLock.unlocked = true;
     then();
+    setupAfterUnlock();   // a first phone still to be set up (24-setup.js)
   })();
   return true;
 }

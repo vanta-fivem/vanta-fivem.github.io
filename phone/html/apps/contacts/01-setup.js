@@ -1,7 +1,42 @@
+// Shared with the Phone app, whose Contacts tab opens the same editor.
+function contactInitials(name) {
+  return String(name || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(part => part[0]).join('').toUpperCase() || '?';
+}
+
+function contactAvatar(contact, large = false) {
+  if (contact.avatar) {
+    return `<span class="contact-avatar ${large ? 'large' : ''}" style="background-image:url('${escapeHtml(contact.avatar)}')"></span>`;
+  }
+  return `<span class="contact-avatar ${large ? 'large' : ''}">${escapeHtml(contactInitials(contact.name))}</span>`;
+}
+
+// A contact's photo comes from the gallery, shrunk to the size an avatar
+// is drawn at: the list carries every avatar each time it loads, and a
+// gallery thumbnail is ten times what a 92px circle needs.
+function shrinkContactAvatar(src) {
+  return new Promise(resolve => {
+    const img = new Image();
+    img.onload = () => {
+      const size = 128;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const side = Math.min(img.width, img.height);
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, size, size);
+      resolve(canvas.toDataURL('image/jpeg', 0.82));
+    };
+    img.onerror = () => resolve('');
+    img.src = src;
+  });
+}
+
 function contactsSetup(ctx) {
   const { root } = ctx;
-  Object.assign(ctx, { letterOf, avatar, shrinkAvatar });
+  Object.assign(ctx, { letterOf, avatar: contactAvatar, shrinkAvatar: shrinkContactAvatar });
     ctx.contacts = [];
+    ctx.groups = [];
     // The list and a contact's card take turns in the holder (renderView).
     // The index and the sheets stay beside it: they are laid out against the
     // screen, which a view sliding in would stand in for while it moves.
@@ -27,7 +62,8 @@ function contactsSetup(ctx) {
         </span>
       </div>
       <input id="contactSearch" class="ios-search" placeholder="${t('common.search')}">
-      <div id="contactsList" class="ios-list"></div>
+      ${contactsViewTabs()}
+      <div id="contactsList" class="ios-list card-list"></div>
     `;
 
     const app = root.querySelector('.contacts-app');
@@ -41,39 +77,6 @@ function contactsSetup(ctx) {
     function letterOf(name) {
       const letter = String(name || '').trim().charAt(0).toUpperCase();
       return ALPHABET.includes(letter) ? letter : '#';
-    }
-
-    function initials(name) {
-      return String(name || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(part => part[0]).join('').toUpperCase() || '?';
-    }
-
-    function avatar(contact, large = false) {
-      if (contact.avatar) {
-        return `<span class="contact-avatar ${large ? 'large' : ''}" style="background-image:url('${escapeHtml(contact.avatar)}')"></span>`;
-      }
-      return `<span class="contact-avatar ${large ? 'large' : ''}">${escapeHtml(initials(contact.name))}</span>`;
-    }
-
-    // A contact's photo comes from the gallery, shrunk to the size an avatar
-    // is drawn at: the list carries every avatar each time it loads, and a
-    // gallery thumbnail is ten times what a 92px circle needs.
-    function shrinkAvatar(src) {
-      return new Promise(resolve => {
-        const img = new Image();
-        img.onload = () => {
-          const size = 128;
-          const canvas = document.createElement('canvas');
-          canvas.width = size;
-          canvas.height = size;
-          const side = Math.min(img.width, img.height);
-          const ctx = canvas.getContext('2d');
-          ctx.imageSmoothingQuality = 'high';
-          ctx.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, size, size);
-          resolve(canvas.toDataURL('image/jpeg', 0.82));
-        };
-        img.onerror = () => resolve('');
-        img.src = src;
-      });
     }
 
   Object.assign(ctx, { app, holder, listScreen, list, indexEl, panel, search, ALPHABET });

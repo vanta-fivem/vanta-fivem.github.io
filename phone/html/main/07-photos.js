@@ -186,17 +186,11 @@ function loadGalleryThumbs(ids, onThumb, keepGoing) {
 // away on grey squares, then fills them as the thumbnails land.
 async function pickPhotoFromGallery(panel, onPick) {
   presentSheet(panel, () => {
-    panel.innerHTML = `
-      <div class="ios-sheet ember-sheet">
-        <div class="ios-sheet__bar"></div>
-        <div class="ember-sheet__head">
-          <strong>${t('photo.pick')}</strong>
-          <button id="pickClose" class="ember-sheet__close" aria-label="${t('common.close')}"><svg class="i" viewBox="0 0 24 24"><use href="#icon-close"></use></svg></button>
-        </div>
-        <div class="photo-grid" id="pickGrid" aria-busy="true">${'<span class="photo-cell is-loading"></span>'.repeat(9)}</div>
-      </div>
-    `;
-    panel.querySelector('#pickClose').onclick = () => dismissSheet(panel);
+    panel.innerHTML = sheetHtml('photo', {
+      title: t('photo.pick'),
+      sub: t('photo.pickHint'),
+      body: `<div class="photo-grid" id="pickGrid" aria-busy="true">${'<span class="photo-cell is-loading"></span>'.repeat(9)}</div>`
+    });
   });
 
   const grid = panel.querySelector('#pickGrid');

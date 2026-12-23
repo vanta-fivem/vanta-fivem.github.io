@@ -6,11 +6,11 @@ function formatTime() {
   document.getElementById('statusTime').textContent = text;
   document.getElementById('homeTime').textContent = text;
   document.getElementById('lockTime').textContent = text;
-  document.getElementById('lockDate').textContent = d.toLocaleDateString(dateLocale(), {
+  document.getElementById('lockDate').textContent = sentenceCase(d.toLocaleDateString(dateLocale(), {
     weekday: 'long',
     day: 'numeric',
     month: 'long'
-  });
+  }));
   // The pulled-down notifications wear the lock screen's clock. They are put
   // in by 12-notif-center.js, which loads after 09-input.js first calls this.
   const ncTime = document.getElementById('ncTime');
@@ -46,6 +46,7 @@ function boot(data) {
   notifUseSim(Phone.state.sim && Phone.state.sim.number);
   setTheme();
   loadWallpapers();
+  PhoneSounds.prepare(Phone.state.settings.ringtone);
   // Back on the first page, still: the jiggle never outlives the phone.
   resetHome();
   renderHome();
@@ -63,6 +64,10 @@ function boot(data) {
   lockScreen.classList.remove('hidden');
   homeScreen.classList.add('hidden');
   appScreen.classList.add('hidden');
+
+  // A first phone is set up before anything else (24-setup.js).
+  hideSetup();
+  if (data && data.setup) startSetup();
 
   // Opening the phone while it rings, or mid-call, goes straight to the call,
   // the way a phone shows an incoming call over its own lock screen.
@@ -97,6 +102,7 @@ function keepAppForUnlock() {
 }
 
 function closePhoneUI() {
+  PhoneSounds.stopPreview();   // a ringtone being listened to in Settings
   keepAppForUnlock();
   // Asked again next time, if the SIM has a passcode (23-phone-lock.js).
   if (typeof lockRelock === 'function') lockRelock();

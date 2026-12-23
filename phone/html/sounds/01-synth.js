@@ -1,7 +1,8 @@
 // Every sound the phone makes: ringtones, the ringback a caller hears, the
 // vibration of a phone on silent, the chime of a text. All of it synthesised -
-// the resource ships no audio files - so a ringtone is a short melody written
-// out below and played on a small voice: a marimba, a bell, a beeper.
+// the resource ships no audio files - so a ringtone is a short tune written
+// out in 02-ringtones.js and played on the small voices below. The players'
+// own, imported, are in 03-own-ringtones.js.
 //
 // Two kinds of ringing. This phone's own, at a fixed level; and the phones of
 // players nearby, which the client asks for by key with a volume it keeps
@@ -30,59 +31,129 @@ const PhoneSoundsKit = {};
 
   const midi = (note) => 440 * Math.pow(2, (note - 69) / 12);
 
-  // [MIDI note, start in seconds]. `loop` is how long one pass lasts, silence
-  // at the end included - which is what makes it sound like a ringtone rather
-  // than a tune.
-  const RINGTONES = {
-    opening: {
-      voice: 'marimba',
-      loop: 2.6,
-      notes: [[72, 0], [76, 0.14], [79, 0.28], [84, 0.42], [79, 0.7], [84, 0.84], [88, 0.98], [91, 1.12]]
+  // The ringtones, filled in by 02-ringtones.js.
+  const RINGTONES = {};
+
+  // The voices. A struck one (decay) rings out by itself; a held one lasts as
+  // long as its note, or `hold`. partials: [times the pitch, how loud].
+  const VOICES = {
+    marimba: { partials: [[1, 1], [4, 0.14], [10, 0.03]], decay: 0.55 },
+    bell: { partials: [[1, 1], [2.76, 0.28], [5.4, 0.08]], decay: 1.5 },
+    glass: { partials: [[1, 1], [3, 0.2], [6.2, 0.08]], decay: 0.95 },
+    keys: { partials: [[1, 1], [2, 0.34], [3, 0.12], [7, 0.04]], decay: 1.3 },
+    pluck: { type: 'sawtooth', partials: [[1, 0.6]], decay: 0.8, filter: [3400, 420] },
+    bass: { type: 'sawtooth', partials: [[1, 0.8], [0.5, 0.5]], decay: 0.42, filter: [620, 130] },
+    beep: { type: 'triangle', partials: [[1, 1]], hold: 0.09 },
+    chip: { type: 'square', partials: [[1, 0.34]], hold: 0.09 },
+    pad: { type: 'sawtooth', partials: [[0.997, 0.22], [1.003, 0.22]], hold: 1, attack: 0.09, filter: [1500, 1100] }
+  };
+
+  let noise = null;
+  function noiseBuffer(ac) {
+    if (!noise) {
+      noise = ac.createBuffer(1, Math.round(ac.sampleRate * 0.4), ac.sampleRate);
+      const data = noise.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+    }
+    return noise;
+  }
+
+  // The drums, and the two bells of an old telephone.
+  const HITS = {
+    kick(ac, env, at) {
+      const osc = ac.createOscillator();
+      osc.frequency.setValueAtTime(150, at);
+      osc.frequency.exponentialRampToValueAtTime(46, at + 0.11);
+      osc.connect(env);
+      osc.start(at);
+      osc.stop(at + 0.3);
+      return 0.26;
     },
-    radar: {
-      voice: 'beep',
-      loop: 1.9,
-      notes: [[96, 0], [96, 0.11], [96, 0.22], [91, 0.55], [91, 0.66], [91, 0.77]]
-    },
-    silk: {
-      voice: 'bell',
-      loop: 3.2,
-      notes: [[88, 0], [83, 0.32], [79, 0.64], [76, 0.96], [79, 1.6], [83, 1.92]]
+    hat: (ac, env, at) => hiss(ac, env, at, 'highpass', 7500, 0.05),
+    clap: (ac, env, at) => hiss(ac, env, at, 'bandpass', 1500, 0.16),
+    ringer(ac, env, at, dur) {
+      // Struck twenty times a second for as long as it lasts.
+      const beat = ac.createOscillator();
+      const depth = ac.createGain();
+      const body = ac.createGain();
+      beat.type = 'square';
+      beat.frequency.value = 20;
+      depth.gain.value = 0.32;
+      body.gain.value = 0.55;
+      beat.connect(depth);
+      depth.connect(body.gain);
+      body.connect(env);
+      [[1180, 0.5], [1480, 0.5], [2960, 0.16], [4100, 0.08]].forEach(([freq, level]) => {
+        const osc = ac.createOscillator();
+        const g = ac.createGain();
+        osc.frequency.value = freq;
+        g.gain.value = level;
+        osc.connect(g);
+        g.connect(body);
+        osc.start(at);
+        osc.stop(at + dur + 0.2);
+      });
+      beat.start(at);
+      beat.stop(at + dur + 0.2);
+      return dur;
     }
   };
 
+  function hiss(ac, env, at, type, freq, length) {
+    const source = ac.createBufferSource();
+    const filter = ac.createBiquadFilter();
+    source.buffer = noiseBuffer(ac);
+    filter.type = type;
+    filter.frequency.value = freq;
+    source.connect(filter);
+    filter.connect(env);
+    source.start(at);
+    source.stop(at + length + 0.05);
+    return length;
+  }
+
   // One note on one voice, into `out`, starting at `at` (audio clock).
-  function voiceNote(ac, out, voice, freq, at) {
+  function voiceNote(ac, out, voice, freq, at, dur = 0, level = 1) {
     const env = ac.createGain();
     env.connect(out);
-
-    const partials = voice === 'bell'
-      ? [[1, 1], [2.76, 0.28], [5.4, 0.08]]
-      : voice === 'marimba'
-        ? [[1, 1], [4, 0.14], [10, 0.03]]
-        : [[1, 1]];
-    const decay = voice === 'bell' ? 1.5 : voice === 'marimba' ? 0.55 : 0.09;
-    const type = voice === 'beep' ? 'triangle' : 'sine';
-
     env.gain.setValueAtTime(0.0001, at);
-    env.gain.exponentialRampToValueAtTime(1, at + 0.006);
-    if (voice === 'beep') {
-      env.gain.setValueAtTime(1, at + decay);
-      env.gain.exponentialRampToValueAtTime(0.0001, at + decay + 0.03);
-    } else {
-      env.gain.exponentialRampToValueAtTime(0.0001, at + decay);
+
+    if (HITS[voice]) {
+      env.gain.exponentialRampToValueAtTime(level, at + 0.004);
+      const length = HITS[voice](ac, env, at, dur || 0.4);
+      if (voice === 'ringer') env.gain.setValueAtTime(level, at + length);
+      env.gain.exponentialRampToValueAtTime(0.0001, at + length + (voice === 'ringer' ? 0.16 : 0));
+      return;
     }
 
-    partials.forEach(([ratio, level]) => {
+    const { type = 'sine', partials, decay, hold, attack = 0.006, filter } = VOICES[voice] || VOICES.marimba;
+    const length = decay || dur || hold;
+    env.gain.exponentialRampToValueAtTime(level, at + attack);
+    if (decay) {
+      env.gain.exponentialRampToValueAtTime(0.0001, at + length);
+    } else {
+      env.gain.setValueAtTime(level, at + Math.max(attack, length));
+      env.gain.exponentialRampToValueAtTime(0.0001, at + length + (attack > 0.05 ? 0.25 : 0.03));
+    }
+
+    let into = env;
+    if (filter) {
+      into = ac.createBiquadFilter();
+      into.type = 'lowpass';
+      into.frequency.setValueAtTime(filter[0], at);
+      into.frequency.exponentialRampToValueAtTime(filter[1], at + length);
+      into.connect(env);
+    }
+    partials.forEach(([ratio, loud]) => {
       const osc = ac.createOscillator();
       osc.type = type;
       osc.frequency.value = freq * ratio;
       const g = ac.createGain();
-      g.gain.value = level;
+      g.gain.value = loud;
       osc.connect(g);
-      g.connect(env);
+      g.connect(into);
       osc.start(at);
-      osc.stop(at + decay + 0.1);
+      osc.stop(at + length + 0.3);
     });
   }
 
@@ -122,9 +193,11 @@ const PhoneSoundsKit = {};
   }
 
   function ringtonePattern(id) {
-    const tone = RINGTONES[id] || RINGTONES.opening;
+    const tone = RINGTONES[id] || RINGTONES[Object.keys(RINGTONES)[0]];
     const pattern = (ac, out, at) => {
-      tone.notes.forEach(([note, offset]) => voiceNote(ac, out, tone.voice, midi(note), at + offset));
+      tone.parts.forEach(({ voice, level = 1, notes }) => {
+        notes.forEach(([note, offset, dur]) => voiceNote(ac, out, voice, midi(note), at + offset, dur, level * tone.level));
+      });
     };
     pattern.loop = tone.loop;
     return pattern;

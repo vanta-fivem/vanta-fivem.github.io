@@ -27,6 +27,7 @@ function contactsCard(ctx) {
     // from a call, or redrawn after a change).
     function showCard(contact, direction) {
       const favorite = isFavorite(contact);
+      const group = ctx.groups.find(entry => Number(entry.id) === Number(contact.group_id));
       if (ctx.cardId === null) ctx.listScroll = appContent.scrollTop;
       ctx.cardId = contact.id;
       app.classList.add('is-card');
@@ -42,6 +43,7 @@ function contactsCard(ctx) {
               ${avatar(contact, true)}
               <h2>${escapeHtml(contact.name)}</h2>
               <div class="contact-card__number">${escapeHtml(contact.number)}</div>
+              ${group ? `<span class="group-pill" style="--group:${groupColors(group.color)[0]}">${escapeHtml(group.name)}</span>` : ''}
             </div>
             <div class="contact-card__actions">
               ${ACTIONS.map(([action, icon, label]) => `<button class="contact-card__action" data-action="${action}">

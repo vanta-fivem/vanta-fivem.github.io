@@ -35,6 +35,167 @@
   font-weight: 600;
   color: var(--ios-muted);
   white-space: nowrap;
-  text-transform: capitalize;
 }
 
+/* ==========================================================================
+   DarkChat (apps/darkchat.js): a terminal, whatever the phone's theme. One
+   dark green under everything, header included - the app used to be a black
+   box laid on the screen, whose edges are lighter - and one tone for cards.
+   ========================================================================== */
+
+.app-screen[data-app="darkchat"] {
+  --dc-green: #4dff88;
+  --dc-mono: Consolas, "Cascadia Mono", ui-monospace, monospace;
+  --ios-bg: #060c08;
+  --ios-card: #0f1c14;
+  --ios-text: #e8fff0;
+  --ios-text-2: #b9dcc4;
+  --ios-muted: #8fbf9f;
+  --ios-faint: #4a7558;
+  --ios-line: rgba(77, 255, 136, .16);
+  --ios-fill: rgba(77, 255, 136, .1);
+  --ios-fill-strong: rgba(77, 255, 136, .18);
+  --ios-blue: var(--dc-green);
+  --text: var(--ios-text);
+  --muted: var(--ios-muted);
+  --hairline: var(--ios-line);
+}
+
+.app-screen[data-app="darkchat"],
+.app-screen[data-app="darkchat"]::before { background: var(--ios-bg); }
+/* The light on the screen's edges (02-phone-frame.css) made several blacks. */
+.app-screen[data-app="darkchat"]::after { content: none; }
+.app-screen[data-app="darkchat"] .back-btn { color: var(--dc-green); }
+
+.darkchat-app .ios-circle-btn { color: #04130a; background: var(--dc-green); box-shadow: none; }
+.darkchat-app .ios-circle-btn.subtle { color: var(--ios-text); background: var(--ios-fill-strong); }
+.darkchat-app :is(button, textarea):focus-visible { outline: 2px solid var(--dc-green); outline-offset: 2px; }
+
+/* --- The way in: the room this phone is in, or how to enter one ------------- */
+
+.dc-home { display: grid; gap: 14px; }
+
+.dc-card { display: grid; justify-items: center; gap: 6px; padding: 26px 18px 18px; border-radius: 22px; background: var(--ios-card); text-align: center; }
+
+.dc-card__glyph {
+  width: 76px;
+  height: 76px;
+  margin-bottom: 8px;
+  display: grid;
+  place-items: center;
+  border-radius: 22px;
+  color: var(--dc-green);
+  background: var(--ios-fill);
+  box-shadow: inset 0 0 0 1px var(--ios-line);
+}
+
+.dc-card__glyph svg { width: 38px; height: 38px; }
+.dc-card > strong { font-size: 20px; font-weight: 750; }
+.dc-card > small { max-width: 240px; font-size: 14px; line-height: 1.4; color: var(--ios-muted); }
+
+.dc-live { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 650; color: var(--dc-green); }
+.dc-live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+
+.dc-card .dc-card__code { font: 700 40px/1.15 var(--dc-mono); letter-spacing: .14em; padding-left: .14em; }
+
+.dc-go {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 15px;
+  color: #04130a;
+  background: var(--dc-green);
+  font: inherit;
+  font-size: 16.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dc-pair { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.dc-pair button { min-height: 44px; border: 0; border-radius: 13px; color: var(--ios-text); background: var(--ios-fill); font: inherit; font-size: 15px; font-weight: 650; cursor: pointer; }
+.dc-pair button.is-leave { color: #ff8078; background: rgba(255, 105, 97, .14); }
+.dc-go:active, .dc-pair button:active { transform: scale(.98); }
+
+/* How it works, in three lines. */
+.dc-facts { display: grid; margin: 0; padding: 4px 16px; border-radius: 22px; background: var(--ios-card); list-style: none; }
+.dc-facts li { display: flex; align-items: center; gap: 14px; padding: 12px 0; }
+.dc-facts li + li { border-top: 1px solid var(--ios-line); }
+.dc-facts svg { width: 22px; height: 22px; flex-shrink: 0; color: var(--dc-green); }
+.dc-facts span { display: grid; gap: 1px; }
+.dc-facts strong { font-size: 15px; font-weight: 650; }
+.dc-facts small { font-size: 13px; line-height: 1.3; color: var(--ios-muted); }
+
+/* --- In a room --------------------------------------------------------------- */
+
+.dark-header strong { font: 700 19px/1.2 var(--dc-mono); letter-spacing: .1em; }
+.dark-header .dc-live { justify-content: center; font-size: 12px; color: var(--dc-green); }
+
+.darkchat-app .message-compose { grid-template-columns: 1fr 44px; align-items: end; gap: 8px; }
+
+.darkchat-app .message-input {
+  height: 44px;
+  min-height: 44px;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 22px;
+  color: var(--ios-text);
+  background: var(--ios-card);
+  box-shadow: inset 0 0 0 1px var(--ios-line);
+  line-height: 1.35;
+  scrollbar-width: none;
+}
+
+.darkchat-app .message-input::placeholder { color: var(--ios-faint); }
+.darkchat-app .message-input:focus { outline: 0; box-shadow: inset 0 0 0 1.5px var(--dc-green); }
+.darkchat-app .ios-circle-btn.send { width: 44px; height: 44px; transition: opacity .15s ease; }
+.darkchat-app .message-compose:not(.is-ready) .send { opacity: .4; }
+
+/* Closer to an IRC client than to a texting app: a coloured name per speaker,
+   and one width for every letter, so that codes stay readable. */
+.chat[data-variant="dark"] { padding: 4px 4px 6px; }
+.chat[data-variant="dark"] .chat-line { max-width: 88%; }
+.chat[data-variant="dark"] .chat-row--start { margin-top: 14px; }
+
+.chat[data-variant="dark"] .bubble {
+  border-radius: 16px;
+  color: var(--ios-text);
+  background: var(--ios-card);
+  font-family: var(--dc-mono);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.chat[data-variant="dark"] .bubble.me { color: #eafff1; background: #17613a; }
+.chat[data-variant="dark"] .chat-row--them .bubble--tail { border-bottom-left-radius: 5px; }
+.chat[data-variant="dark"] .chat-row--me .bubble--tail { border-bottom-right-radius: 5px; }
+.chat[data-variant="dark"] .chat-day span { color: var(--ios-muted); background: var(--ios-fill); }
+.chat[data-variant="dark"] .chat-empty__glyph { color: var(--dc-green); background: var(--ios-fill); }
+
+/* --- Entering a room (sheetHtml) ---------------------------------------------- */
+
+.ios-sheet.sheet.sheet--dark,
+.theme-light .ios-sheet.sheet.sheet--dark { --sheet-accent: var(--dc-green); color: var(--ios-text); }
+
+.sheet--dark .sheet-top { color: var(--dc-green); border-bottom: 1px solid var(--ios-line); }
+.sheet--dark .sheet-top__icon { background: rgba(77, 255, 136, .12); box-shadow: inset 0 0 0 1px rgba(77, 255, 136, .35); }
+.sheet--dark .sheet-top__text small { color: #a9d9b8; }
+.sheet--dark .sheet-go { color: #04130a; background: var(--dc-green); }
+.sheet--dark .sheet-more { box-shadow: inset 0 0 0 1px var(--ios-line); }
+
+.dc-code { display: grid; gap: 8px; justify-items: center; padding: 14px; border-radius: 16px; background: var(--ios-card); cursor: text; }
+.dc-code span { font-size: 12.5px; font-weight: 600; color: var(--ios-muted); }
+.dc-code:focus-within { box-shadow: inset 0 0 0 1.5px var(--dc-green); }
+
+.dc-code input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  padding: 0 0 0 .3em;
+  color: var(--dc-green);
+  background: none;
+  font: 700 34px/1.2 var(--dc-mono);
+  letter-spacing: .3em;
+  text-align: center;
+  text-transform: uppercase;
+}

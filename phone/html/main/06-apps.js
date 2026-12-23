@@ -224,6 +224,7 @@ function openApp(appId) {
   // A call is answered without unlocking, as on an iPhone.
   const forCall = appId === 'phone' && typeof phoneCall !== 'undefined' && phoneCall;
   if (!forCall && !lockScreen.classList.contains('hidden') && typeof lockHold === 'function' && lockHold(() => openApp(appId))) return;
+  hideSetup();   // the assistant steps aside for a call or an alarm (24-setup.js)
   // The kept app asked for again comes back as it was; any other replaces it.
   if (Resume.app === appId) return resumeApp();
   forgetResume();

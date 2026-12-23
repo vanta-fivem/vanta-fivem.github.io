@@ -122,7 +122,7 @@ body.camera-live .notif-pull { display: none; }
 
 .notif-center__clock { padding: 6px 0 18px; text-align: center; }
 .notif-center__time { font-size: 64px; font-weight: 800; line-height: 1; }
-.notif-center__date { margin-top: 6px; font-size: 16px; font-weight: 650; opacity: .8; text-transform: capitalize; }
+.notif-center__date { margin-top: 6px; font-size: 16px; font-weight: 650; opacity: .8; }
 .notif-center__bar { display: flex; align-items: center; justify-content: space-between; padding: 0 4px 8px; }
 .notif-center__bar strong { font-size: 19px; font-weight: 800; }
 

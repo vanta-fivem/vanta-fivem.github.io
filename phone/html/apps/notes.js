@@ -173,21 +173,11 @@ registerPhoneApp('notes', {
       }
 
       function confirmDelete() {
-        presentSheet(panel, () => {
-          panel.innerHTML = `
-            <div class="ios-sheet" role="dialog" aria-label="${t('notes.deleteTitle')}">
-              <div class="ios-sheet__bar"></div>
-              <div class="ios-large-title compact">${t('notes.deleteTitle')}</div>
-              <p class="muted">${t('notes.deleteText')}</p>
-              <div class="ios-list inset">
-                <button class="ios-row danger" data-act="confirm">${t('common.delete')}</button>
-                <button class="ios-row" data-act="cancel">${t('common.cancel')}</button>
-              </div>
-            </div>
-          `;
-          panel.querySelector('[data-act="cancel"]').onclick = () => dismissSheet(panel);
-          panel.querySelector('[data-act="confirm"]').onclick = async () => {
-            dismissSheet(panel);
+        confirmSheet(panel, {
+          title: t('notes.deleteTitle'),
+          text: t('notes.deleteText'),
+          confirm: t('common.delete'),
+          async onConfirm() {
             clearTimeout(editor.timer);
             editor.closed = true;
             state.editor = null;
@@ -196,7 +186,7 @@ registerPhoneApp('notes', {
             state.notes = state.notes.filter(note => note.id !== editor.id);
             showList('back');
             load();
-          };
+          }
         });
       }
 

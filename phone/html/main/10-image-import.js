@@ -72,31 +72,24 @@ const IMPORT_ICONS = {
 // the sheet has gone.
 function openImportSheet(panel, { filter = 'normal', onSaved } = {}) {
   presentSheet(panel, (host) => {
-    host.innerHTML = `
-      <div class="ios-sheet ember-sheet import-sheet">
-        <div class="ios-sheet__bar"></div>
-        <div class="ember-sheet__head">
-          <strong>${t('import.title')}</strong>
-          <button id="importClose" class="ember-sheet__close" aria-label="${t('common.close')}"><svg class="i" viewBox="0 0 24 24"><use href="#icon-close"></use></svg></button>
-        </div>
+    host.innerHTML = sheetHtml('import', {
+      title: t('import.title'),
+      sub: t('import.sheetHint'),
+      cls: 'import-sheet',
+      body: `
         <button id="importFile" class="import-option">
           <span class="import-option__icon"><svg class="i" viewBox="0 0 24 24">${IMPORT_ICONS.file}</svg></span>
           <span class="import-option__text"><strong>${t('import.fromPc')}</strong><small>${t('import.fromPcHint')}</small></span>
         </button>
         <input id="importFileInput" type="file" accept="${IMPORT_TYPES.join(',')}" hidden>
         <div class="import-or"><span>${t('common.or')}</span></div>
-        <label class="ember-field">
-          <span>${t('import.link')}</span>
-          <div class="import-link">
-            <svg class="i" viewBox="0 0 24 24">${IMPORT_ICONS.link}</svg>
-            <input id="importLink" type="url" placeholder="https://..." autocomplete="off" spellcheck="false" data-enter="#importLinkGo">
-          </div>
-        </label>
-        <button id="importLinkGo" class="ios-btn primary">${t('import.linkGo')}</button>
-        <p class="import-hint">${t('import.hint')}</p>
+        <div class="sheet-group">
+          <label class="sheet-row"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IMPORT_ICONS.link}</svg><span>${t('import.link')}<input id="importLink" type="url" placeholder="https://..." autocomplete="off" spellcheck="false" data-enter="#importLinkGo"></span></label>
+        </div>
+        <button id="importLinkGo" class="sheet-go">${t('import.linkGo')}</button>
         <p id="importStatus" class="import-status" role="status" aria-live="polite"></p>
-      </div>
-    `;
+        <p class="import-hint">${t('import.hint')}</p>`
+    });
 
     const sheet = host.querySelector('.import-sheet');
     const status = host.querySelector('#importStatus');
@@ -145,10 +138,6 @@ function openImportSheet(panel, { filter = 'normal', onSaved } = {}) {
     }
     document.addEventListener('paste', onPaste);
 
-    host.querySelector('#importClose').onclick = () => {
-      document.removeEventListener('paste', onPaste);
-      dismissSheet(panel);
-    };
     // The game blocks Windows' file dialog for its pages: in game this points
     // at pasting instead - the field takes the focus, so the page gets the
     // keyboard and Ctrl+V lands here. The browser preview can still pick one.
